@@ -1,0 +1,59 @@
+# ---------- OS / editors ----------
+.DS_Store
+*.swp
+.idea/
+.vscode/
+*.sln.DotSettings.user
+
+# ---------- Secrets & local config (never commit) ----------
+.env
+.env.*
+!.env.example
+*.local.json
+appsettings.*.local.json
+**/PhotonAppSettings.local.*
+secrets/
+.claude/settings.local.json
+
+# ---------- Unity (project lives in /unity) ----------
+/unity/[Ll]ibrary/
+/unity/[Tt]emp/
+/unity/[Oo]bj/
+/unity/[Bb]uild/
+/unity/[Bb]uilds/
+/unity/[Ll]ogs/
+/unity/[Uu]ser[Ss]ettings/
+/unity/[Mm]emoryCaptures/
+/unity/[Rr]ecordings/
+/unity/*.csproj
+/unity/*.sln
+/unity/*.slnx
+/unity/*.unityproj
+/unity/*.pidb
+/unity/*.booproj
+/unity/*.user
+/unity/*.userprefs
+/unity/.utmp/
+/unity/Assets/AssetStoreTools*
+/unity/Assets/Plugins/Editor/JetBrains*
+*.apk
+*.aab
+*.unitypackage
+crashlytics-build.properties
+sysinfo.txt
+
+# ---------- .NET backend ----------
+[Bb]in/
+[Oo]bj/
+TestResults/
+*.trx
+coverage*.xml
+
+# ---------- Art pipeline ----------
+*.blend1
+*.blend2
+/art/**/work/
+/art/**/paid/
+
+# ---------- Build / test output ----------
+/build/
