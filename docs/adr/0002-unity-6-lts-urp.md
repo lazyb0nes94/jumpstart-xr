@@ -13,3 +13,4 @@ Use the **latest Unity 6 LTS** editor (currently **6000.3.29f1**, Intel/x86_64 b
 - The editor version is pinned and upgraded only on purpose (each upgrade gets an ADR note).
 - GameCI must use the Personal-licence activation flow (verify in Week 0).
 - Unity 6.2 stays installed but this project doesn't use it.
+- Why URP rather than the other pipelines: see [ADR-0004](0004-urp-render-pipeline.md).

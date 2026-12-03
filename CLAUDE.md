@@ -5,7 +5,7 @@ Co-op trainer for **jump-starting a car from a donor car**. A trainee (Meta Ques
 Non-commercial showcase project.
 
 ## Stack
-- Unity 6 LTS, URP · XR Interaction Toolkit 3 + OpenXR (Meta Quest) · Input System
+- Unity 6 LTS, URP ([ADR-0004](docs/adr/0004-urp-render-pipeline.md)) · XR Interaction Toolkit 3 + OpenXR (Meta Quest) · Input System
 - Photon Fusion 2, Shared Mode (see [ADR-0001](docs/adr/0001-photon-fusion-2-shared-mode.md))
 - Backend: ASP.NET Core minimal API (.NET 10 LTS) + EF Core + PostgreSQL + Blazor admin, Docker
 - Art: AI-generated 3D (Meshy/Tripo), optimized by a Claude-driven Blender pipeline. Precise interactive parts are built procedurally.
