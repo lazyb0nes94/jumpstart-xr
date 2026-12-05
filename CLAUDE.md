@@ -19,6 +19,11 @@ Non-commercial showcase project.
 /docs       content spec, UX flows, ADRs, devlog, case-study drafts
 ```
 
+## Task management
+- Backlog and tickets live on Trello: https://trello.com/b/cDVGuERC/jump-start (use the Trello MCP connector).
+- Columns: Backlog → To do → In progress → Ready for review → Ready for QA → Done.
+- Each card is one ticket that fits in one session. Bigger topics are split into subtasks (checklists or child cards).
+
 ## Dev environment
 - **Intel Mac** (i9, 32 GB, macOS 15) with no Quest Link. VR logic is built in the XR Device Simulator and the edit-mode tests. Build-and-run to the Quest 3/3S over USB 1–2×/week.
 - Unity Personal licence. Unity is installed via Hub at `/Applications/Unity/Hub/Editor/<version>/`.
@@ -46,7 +51,7 @@ docker compose -f backend/docker-compose.yml up   # API + Postgres
 - **Devlog:** at the end of every session, append to `docs/devlog.md`: what was done, what AI did well, where it failed, time spent.
 - **Unity tooling:** use the Unity MCP server / official Claude Code plugin for live editor work. Scenes and prefabs are YAML, so prefer editor tools to hand-editing them.
 - Briefly explain non-obvious technical choices.
-- **Every week ends with a playable build** and a devlog entry. When time runs short, cut scope and keep the date.
+- **Every week ends with a playable build** and a devlog entry. When time runs short, cut scope to keep each weekly build playable. There are no delivery deadlines ([BRD §1](docs/brd.md#1-business-goal-)).
 - UX principles are the bar for every feature: diegetic first, one clear next action, the same verbs on every platform, + / − symbols as well as colour.
 
 ## Guardrails (non-negotiable)
