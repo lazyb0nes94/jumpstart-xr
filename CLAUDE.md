@@ -13,9 +13,10 @@ Non-commercial showcase project.
 
 ## Repo layout
 ```
-/unity      Unity 6 project (procedure engine + electrical model are pure C#, no MonoBehaviour deps)
+/unity      Unity 6 project (procedure engine + electrical model are pure C#, no MonoBehaviour deps).
+            Exported models live in unity/Assets/Art/Models only
 /backend    ASP.NET Core API + Blazor admin + tests
-/art        source models, Blender scripts, optimization reports (no paid assets)
+/art        Blender scripts, source files, preview renders and reports (no paid assets, no exported copies)
 /docs       content spec, UX flows, ADRs, devlog, case-study drafts
 ```
 
@@ -38,6 +39,15 @@ UNITY=/Applications/Unity/Hub/Editor/6000.3.29f1/Unity.app/Contents/MacOS/Unity
 
 # Unity WebGL build (build script TBD in M1)
 "$UNITY" -batchmode -nographics -quit -projectPath unity -executeMethod JumpStart.Editor.BuildScript.WebGL -logFile -
+
+# Procedural art (Blender 4.5 LTS, headless; any working directory).
+# The FBX goes straight into unity/Assets/Art/Models/<Asset>/ (the only copy of the model).
+# Preview renders + the triangle report go to art/previews/<asset>/ (outside Unity).
+# Import settings (Bake Axis Conversion, no animation) are applied on first import by
+# unity/Assets/Editor/ArtModelImportDefaults.cs.
+blender -b --factory-startup --python art/blender/build_battery.py
+blender -b --factory-startup --python art/blender/build_clamp.py -- --color red   # and --color black
+blender -b --factory-startup --python art/blender/compose_preview.py              # fit check, reads the FBX files in Unity
 
 # Backend (once /backend exists)
 dotnet test backend/

@@ -1,0 +1,28 @@
+{
+  "asset": "Clamp_Black",
+  "triangles": 1200,
+  "triangles_per_object": {
+    "Lever_Lower": 460,
+    "Lever_Upper": 552,
+    "Pin": 188
+  },
+  "size_m": [
+    0.233,
+    0.0402,
+    0.0834
+  ],
+  "objects": [
+    "Clamp_Black",
+    "Lever_Lower",
+    "Lever_Upper",
+    "CableAttach",
+    "Pin",
+    "Socket_Jaw"
+  ],
+  "materials": [
+    "Clamp_Copper",
+    "Plastic_Black",
+    "Steel"
+  ],
+  "budget_triangles": 1500
+}

@@ -1,0 +1,32 @@
+{
+  "asset": "Battery",
+  "triangles": 1240,
+  "triangles_per_object": {
+    "Battery_Body": 680,
+    "Terminal_Neg": 280,
+    "Terminal_Pos": 280
+  },
+  "size_m": [
+    0.281,
+    0.1781,
+    0.212
+  ],
+  "objects": [
+    "Battery",
+    "Battery_Body",
+    "Terminal_Neg",
+    "Socket_Neg",
+    "Terminal_Pos",
+    "Socket_Pos"
+  ],
+  "materials": [
+    "Battery_Case",
+    "Battery_Label",
+    "Battery_Lid",
+    "Lead_Metal",
+    "Plastic_Black",
+    "Plastic_Red",
+    "Print_White"
+  ],
+  "budget_triangles": 2000
+}

@@ -1,0 +1,14 @@
+{
+  "defaults": {
+    "model": "gemini-nano-banana-3",
+    "aspect_ratio": "16:9",
+    "image_size": "1K",
+    "style_prefix": "Storyboard frame for a training simulation about jump-starting a car. Clean, slightly stylised 3D game look (not photoreal), soft evening light, readable shapes. No text, no logos, no brand names, no people's faces in close-up. All cars, tools and buildings are generic and unbranded: no real-world car model, badge or grille design should be recognisable. Unless the frame says otherwise, the camera is a first-person view from a standing adult's eye height (about 1.7 m), looking slightly down, with a natural field of view (about 60 degrees horizontal) and no hands or body visible."
+  },
+  "images": [
+    {
+      "id": "TEST01",
+      "prompt": "Evening, a quiet suburban parking lot under street lamps, dusky blue sky. Two cars are parked nose to nose with their front bumpers about half a metre apart, not touching, both hoods closed: on the left a small grey hatchback (the car that won't start), on the right a blue sedan (the neighbour's donor car). The viewer stands about three metres from the gap between the two cars, to one side, so both front ends and the gap between them are clearly visible. On the ground near the viewer's feet: a coiled pair of red and black jumper cables, a pair of work gloves and safety glasses."
+    }
+  ]
+}

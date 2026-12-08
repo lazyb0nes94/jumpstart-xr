@@ -1,0 +1,151 @@
+# Storyboard beats (frames). Built into storyboard.drawio by tools/storyboard/build_storyboard.py:
+#   python3 tools/storyboard/build_storyboard.py
+#
+# Each [[beat]] fills the {{tokens}} of the "frame" page in frame-template.drawio.
+# [meta] values (like storyboard) fill tokens on every frame unless a beat sets its own.
+# - Text values may use simple HTML (<b>, <i>, <br>).
+# - A list becomes bullet lines ("• item").
+# - image: path relative to this file; it is fitted into the fpv_image slot.
+# - highlights: overlays on the image, in 0–1 fractions of the image (x, y = top-left corner).
+#   callout_x / callout_y place the label box (top-left), joined to the outline by an arrow.
+# - minimap: items placed on the minimap, in metres from the top-left (north-west) corner.
+#   x, y = item centre (or bottom-centre when the symbol has anchor = bottom).
+#   rot = clockwise rotation in degrees. label replaces the symbol's {{label}}.
+
+[meta]
+storyboard = "Trainee storyboard"
+
+[minimap]
+size_m = 12            # the minimap slot shows a 12 m × 12 m square
+
+# Items drawn on every frame, under the beat's own items.
+[[minimap.scene]]
+symbol = "bay_line"
+x = 2.26
+y = 3.89
+[[minimap.scene]]
+symbol = "bay_line"
+x = 5.04
+y = 3.89
+[[minimap.scene]]
+symbol = "bay_line"
+x = 7.82
+y = 3.89
+[[minimap.scene]]
+symbol = "bay_line"
+x = 10.6
+y = 3.89
+[[minimap.scene]]
+symbol = "north_arrow"
+x = 11.36
+y = 0.47
+[[minimap.scene]]
+symbol = "scale_bar"
+x = 1.39
+y = 11.44
+
+# =====================================================================
+[[beat]]
+id = "T-A01"
+title = "Put on the gloves"
+phase = "Phase A: Safety check"
+step = "Step S01 (1 of 2: gloves)"
+lo = "LO1"
+prev = "T-A00 Scenario intro"
+next = "T-A02 Put on safety glasses"
+fpv_note = "eye height 1.7 m · Learn mode shown"
+image = "img/TEST01.png"
+image_caption = "Placeholder image (TEST01). The car layout in the image is not final, see open decisions."
+positions = [
+  "Trainee: ~3 m south of the car fronts",
+  "Gear: ~1 m in front of the trainee",
+  "Cars: side by side, ~1 m apart, both facing the trainee",
+]
+what_happens = "The scenario intro has ended and control is handed to the trainee. They stand about 3 m in front of the two cars, with the safety gear on the ground at their feet. They pick up the work gloves and put them on."
+sees = [
+  "Both cars, hoods closed, partner standing by the donor car",
+  "Gloves, glasses and coiled cables on the ground ~1 m ahead",
+  "<b>Learn:</b> gloves pulse with a green outline",
+  "Desktop: PPE slots (gloves, glasses) empty in the HUD corner",
+]
+hears = [
+  "Evening ambience: distant traffic, light wind",
+  "<b>Learn:</b> voice-over (see Learn mode)",
+  "On pick-up: short fabric rustle + soft confirm chime",
+]
+does = [
+  "<b>VR:</b> touch the gloves → they go on instantly",
+  "<b>Desktop:</b> click the gloves (cursor shows <i>Put on</i>)",
+  "Gloves and glasses can go on in either order; nothing is locked",
+]
+done_when = [
+  "Gloves are worn: both hands show gloves (VR) / glove icon fills its PPE slot (desktop)",
+  "No time limit",
+  "Next: T-A02 (or T-A03 if the glasses are already on)",
+]
+learn = [
+  "Green outline on the gloves (highlighted first, even though the order is free)",
+  "VO: <i>“Before we touch anything: gloves and glasses on. They're right by your feet.”</i>",
+  "After 20 s idle: <i>“Gloves first.”</i>",
+]
+practice = [
+  "No outline, no VO",
+  "<i>Ask partner</i> hint plays the Learn VO and counts 1 hint",
+]
+check = [
+  "No outline, VO or hints",
+  "<b>Failure:</b> a clamp is picked up before the gloves are on → <b>M09</b> (Minor, LO1 −10): partner reminder, no pause, shown in the debrief",
+]
+partner = [
+  "Console checklist ticks <i>PPE: gloves ✓</i>; no action needed",
+  "Solo: the scripted partner speaks the Learn VO",
+]
+open_decisions = [
+  "Car layout for all frames: side by side (as in the image) or nose to nose?",
+]
+
+[[beat.highlights]]
+x = 0.5
+y = 0.745
+w = 0.091
+h = 0.102
+label = "<b>① Gloves:</b> pulsing green outline<br>(Learn mode only)"
+callout_x = 0.714
+callout_y = 0.579
+
+[[beat.minimap]]
+symbol = "car_dead"
+x = 3.6
+y = 4.64
+[[beat.minimap]]
+symbol = "car_donor"
+x = 6.375
+y = 4.31
+[[beat.minimap]]
+symbol = "partner"
+x = 8.22
+y = 6.0
+[[beat.minimap]]
+symbol = "cables"
+x = 4.25
+y = 8.5
+[[beat.minimap]]
+symbol = "gloves"
+x = 5.56
+y = 8.5
+[[beat.minimap]]
+symbol = "highlight_ring"
+x = 5.56
+y = 8.5
+[[beat.minimap]]
+symbol = "glasses"
+x = 6.56
+y = 8.53
+[[beat.minimap]]
+symbol = "view_cone"
+x = 5.56
+y = 10.69
+[[beat.minimap]]
+symbol = "trainee"
+x = 5.56
+y = 10.69
