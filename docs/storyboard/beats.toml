@@ -1,19 +1,40 @@
 # Storyboard beats (frames). Built into storyboard.drawio by tools/storyboard/build_storyboard.py:
 #   python3 tools/storyboard/build_storyboard.py
 #
-# Each [[beat]] fills the {{tokens}} of the "frame" page in frame-template.drawio.
-# [meta] values (like storyboard) fill tokens on every frame unless a beat sets its own.
+# Each [[beat]] fills the {{tokens}} of the "frame" page in frame-template.drawio, and all frames
+# go on one board page: one row per phase, frames left to right.
+# [meta] values fill the board's title block ("board" page) and are defaults for every beat.
+# - open_decisions: a list; it becomes a note outside the board, on its own layer.
+# - Every id (LO1, S01, M09, T-A02, ...) is followed by its name: "M09 Not prepared". The build warns
+#   about a bare id. Names come from docs/content-spec.md.
+# - "VR" and "Web client" are the platforms. The web client is WebGL in a desktop or mobile browser,
+#   so describe web input as click or tap, never desktop-only.
 # - Text values may use simple HTML (<b>, <i>, <br>).
 # - A list becomes bullet lines ("• item").
 # - image: path relative to this file; it is fitted into the fpv_image slot.
-# - highlights: overlays on the image, in 0–1 fractions of the image (x, y = top-left corner).
-#   callout_x / callout_y place the label box (top-left), joined to the outline by an arrow.
+# - The image and the minimap show the moment the frame starts, the same in every mode. Never draw
+#   mode-specific visuals (Learn outlines, hint arrows) on them: the mode boxes describe those.
+# - highlights (optional): reader annotations on the image, in 0–1 fractions of the image
+#   (x, y = top-left corner). callout_x / callout_y place the label box, joined by an arrow.
 # - minimap: items placed on the minimap, in metres from the top-left (north-west) corner.
 #   x, y = item centre (or bottom-centre when the symbol has anchor = bottom).
 #   rot = clockwise rotation in degrees. label replaces the symbol's {{label}}.
+#   label_pos = top / bottom / left / right moves the label (default: as drawn on the symbols page).
 
 [meta]
 storyboard = "Trainee storyboard"
+board_intro = "What the trainee experiences, one atomic event per frame. Platforms: VR (Meta Quest) and the web client (WebGL in a desktop or mobile browser). The partner is a person in the browser or the scripted solo partner."
+reading_guide = [
+  "One row per phase; read frames left to right",
+  "Header: frame id + title, then phase · procedure step · learning objective",
+  "First-person view and minimap: the moment the frame starts, the same in every mode",
+  "Minimap: the darker end of a car is its front",
+  "<b>Sees &amp; hears</b> and <b>Does</b> apply to every mode; mode-only behaviour is in <b>Learn</b> / <b>Practice</b> / <b>Check</b>",
+  "<b>Learn:</b> guided, highlights + voice-over · <b>Practice:</b> no guidance, hints via <i>Ask partner</i> · <b>Check:</b> no help, mistakes scored",
+  "<b>VR</b> / <b>Web client</b>: platform-specific lines. The web client runs in desktop and mobile browsers (click or tap); on mobile there is no cursor and no hover",
+  "Every id comes with its name; ids and names are from docs/content-spec.md",
+  "Yellow notes outside the board: open decisions (layer <i>Open decisions</i>)",
+]
 
 [minimap]
 size_m = 12            # the minimap slot shows a 12 m × 12 m square
@@ -49,43 +70,32 @@ y = 11.44
 id = "T-A01"
 title = "Put on the gloves"
 phase = "Phase A: Safety check"
-step = "Step S01 (1 of 2: gloves)"
-lo = "LO1"
+step = "Step S01 Put on PPE (gloves)"
+lo = "LO1 Decide if it's safe"
 prev = "T-A00 Scenario intro"
-next = "T-A02 Put on safety glasses"
-fpv_note = "eye height 1.7 m · Learn mode shown"
+next = "T-A02 Put on safety glasses (skipped if the glasses are already on)"
+fpv_note = "eye height 1.7 m"
 image = "img/TEST01.png"
-image_caption = "Placeholder image (TEST01). The car layout in the image is not final, see open decisions."
-positions = [
-  "Trainee: ~3 m south of the car fronts",
-  "Gear: ~1 m in front of the trainee",
-  "Cars: side by side, ~1 m apart, both facing the trainee",
-]
 what_happens = "The scenario intro has ended and control is handed to the trainee. They stand about 3 m in front of the two cars, with the safety gear on the ground at their feet. They pick up the work gloves and put them on."
-sees = [
+sees_hears = [
   "Both cars, hoods closed, partner standing by the donor car",
   "Gloves, glasses and coiled cables on the ground ~1 m ahead",
-  "<b>Learn:</b> gloves pulse with a green outline",
-  "Desktop: PPE slots (gloves, glasses) empty in the HUD corner",
-]
-hears = [
-  "Evening ambience: distant traffic, light wind",
-  "<b>Learn:</b> voice-over (see Learn mode)",
-  "On pick-up: short fabric rustle + soft confirm chime",
+  "Web client: PPE slots (gloves, glasses) empty in the HUD corner",
+  "Sound: evening ambience (distant traffic, light wind)",
+  "Sound on pick-up: short fabric rustle + soft confirm chime",
 ]
 does = [
   "<b>VR:</b> touch the gloves → they go on instantly",
-  "<b>Desktop:</b> click the gloves (cursor shows <i>Put on</i>)",
+  "<b>Web client:</b> click or tap the gloves → they go on instantly. Desktop: the cursor shows <i>Put on</i> on hover. Mobile: no cursor, no hover",
   "Gloves and glasses can go on in either order; nothing is locked",
 ]
 done_when = [
-  "Gloves are worn: both hands show gloves (VR) / glove icon fills its PPE slot (desktop)",
+  "Gloves are worn: both hands show gloves (VR) / glove icon fills its PPE slot (web client)",
   "No time limit",
-  "Next: T-A02 (or T-A03 if the glasses are already on)",
 ]
 learn = [
   "Green outline on the gloves (highlighted first, even though the order is free)",
-  "VO: <i>“Before we touch anything: gloves and glasses on. They're right by your feet.”</i>",
+  "VO: <i>“Before we touch anything: gloves and glasses on, and take off any rings or watch. The gear is right by your feet.”</i>",
   "After 20 s idle: <i>“Gloves first.”</i>",
 ]
 practice = [
@@ -94,24 +104,12 @@ practice = [
 ]
 check = [
   "No outline, VO or hints",
-  "<b>Failure:</b> a clamp is picked up before the gloves are on → <b>M09</b> (Minor, LO1 −10): partner reminder, no pause, shown in the debrief",
+  "<b>Failure:</b> a clamp is picked up before the gloves are on → <b>M09 Not prepared (no PPE)</b> (Minor, −10 on LO1 Decide if it's safe): partner reminder, no pause, shown in the debrief",
 ]
-partner = [
-  "Console checklist ticks <i>PPE: gloves ✓</i>; no action needed",
-  "Solo: the scripted partner speaks the Learn VO",
-]
+partner = "Observes from the donor car; no action needed. Their console checklist ticks <i>PPE: gloves ✓</i>. Solo: the scripted partner speaks the Learn VO."
 open_decisions = [
   "Car layout for all frames: side by side (as in the image) or nose to nose?",
 ]
-
-[[beat.highlights]]
-x = 0.5
-y = 0.745
-w = 0.091
-h = 0.102
-label = "<b>① Gloves:</b> pulsing green outline<br>(Learn mode only)"
-callout_x = 0.714
-callout_y = 0.579
 
 [[beat.minimap]]
 symbol = "car_dead"
@@ -129,18 +127,16 @@ y = 6.0
 symbol = "cables"
 x = 4.25
 y = 8.5
+label_pos = "left"
 [[beat.minimap]]
 symbol = "gloves"
-x = 5.56
-y = 8.5
-[[beat.minimap]]
-symbol = "highlight_ring"
 x = 5.56
 y = 8.5
 [[beat.minimap]]
 symbol = "glasses"
 x = 6.56
 y = 8.53
+label_pos = "right"
 [[beat.minimap]]
 symbol = "view_cone"
 x = 5.56
