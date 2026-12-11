@@ -12,26 +12,33 @@
 # - Text values may use simple HTML (<b>, <i>, <br>).
 # - A list becomes bullet lines ("• item").
 # - image: path relative to this file; it is fitted into the fpv_image slot.
+#   shot: the planned first-person image, shown in the slot while there is no image.
 # - The image and the minimap show the moment the frame starts, the same in every mode. Never draw
 #   mode-specific visuals (Learn outlines, hint arrows) on them: the mode boxes describe those.
 # - highlights (optional): reader annotations on the image, in 0–1 fractions of the image
 #   (x, y = top-left corner). callout_x / callout_y place the label box, joined by an arrow.
 # - minimap: items placed on the minimap, in metres from the top-left (north-west) corner.
 #   x, y = item centre (or bottom-centre when the symbol has anchor = bottom).
-#   rot = clockwise rotation in degrees. label replaces the symbol's {{label}}.
+#   rot = clockwise rotation in degrees (0 = facing north). label replaces the symbol's {{label}}.
 #   label_pos = top / bottom / left / right moves the label (default: as drawn on the symbols page).
+#   minimap_use = ["set", ...] adds the named [minimap.sets.<name>] items before the beat's own.
+#
+# Frame ids: T-G shared mechanics · T-P before the scenario · T-A..T-D procedure phases A–D ·
+# T-E after the scenario · T-X mistakes (T-X01 = M01 ... T-X13 = M13) · T-F faults (v1.1).
 
 [meta]
-storyboard = "Trainee storyboard"
-board_intro = "What the trainee experiences, one atomic event per frame. Platforms: VR (Meta Quest) and the web client (WebGL in a desktop or mobile browser). The partner is a person in the browser or the scripted solo partner."
+storyboard = "Trainee storyboard v0.1"
+board_intro = "What the trainee experiences, one atomic event per frame, from the start screen to the real-world card. Platforms: VR (Meta Quest) and the web client (WebGL in a desktop or mobile browser). The partner is a person in the browser or the scripted solo partner. v0.1 (2026-12-11): every frame drafted; images not made yet."
 reading_guide = [
-  "One row per phase; read frames left to right",
+  "One row per phase; read frames left to right. The first row, <b>Shared mechanics</b>, defines the verbs (move, inspect, pick up, attach, ask, wait) that the other frames use",
   "Header: frame id + title, then phase · procedure step · learning objective",
-  "First-person view and minimap: the moment the frame starts, the same in every mode",
-  "Minimap: the darker end of a car is its front",
+  "First-person view and minimap: the moment the frame starts, the same in every mode. Frames without an image show the planned shot",
+  "Minimap: the darker end of a car is its front; small black tags note state (hood up, engine on)",
   "<b>Sees &amp; hears</b> and <b>Does</b> apply to every mode; mode-only behaviour is in <b>Learn</b> / <b>Practice</b> / <b>Check</b>",
   "<b>Learn:</b> guided, highlights + voice-over · <b>Practice:</b> no guidance, hints via <i>Ask partner</i> · <b>Check:</b> no help, mistakes scored",
+  "The Learn voice-over always comes from the partner's avatar (recorded voice), solo or with a human partner. Subtitles are on by default",
   "<b>VR</b> / <b>Web client</b>: platform-specific lines. The web client runs in desktop and mobile browsers (click or tap); on mobile there is no cursor and no hover",
+  "Nothing is locked: steps can be done in any order; the frames show the ideal path, and the Mistakes row shows what happens otherwise",
   "Every id comes with its name; ids and names are from docs/content-spec.md",
   "Yellow notes outside the board: open decisions (layer <i>Open decisions</i>)",
 ]
@@ -39,7 +46,7 @@ reading_guide = [
 [minimap]
 size_m = 12            # the minimap slot shows a 12 m × 12 m square
 
-# Items drawn on every frame, under the beat's own items.
+# ---------------------------------------------------------------- drawn on every frame
 [[minimap.scene]]
 symbol = "bay_line"
 x = 2.26
@@ -64,7 +71,1007 @@ y = 0.47
 symbol = "scale_bar"
 x = 1.39
 y = 11.44
+[[minimap.scene]]
+symbol = "car_dead"
+x = 3.6
+y = 4.64
+[[minimap.scene]]
+symbol = "car_donor"
+x = 6.375
+y = 4.31
 
+# ---------------------------------------------------------------- reusable sets (minimap_use)
+# Layout (side by side, fronts facing south, open decision on T-A01): dead car x 2.7–4.5, donor x 5.5–7.3,
+# fronts at y ≈ 6.65. Dead battery on the dead car's east side (near the donor), donor battery on its west
+# side. Terminals: dead + (4.2, 5.95), dead − (3.9, 5.95), donor + (5.8, 5.95), donor − (6.1, 5.95).
+# Ground point: bare bracket on the dead car's engine block (3.25, 5.75), 0.8 m from the battery.
+
+[[minimap.sets.gear_all]]
+symbol = "cables"
+x = 4.25
+y = 8.5
+label_pos = "left"
+[[minimap.sets.gear_all]]
+symbol = "gloves"
+x = 5.56
+y = 8.5
+[[minimap.sets.gear_all]]
+symbol = "glasses"
+x = 6.56
+y = 8.53
+label_pos = "right"
+
+[[minimap.sets.coil_at_gear]]
+symbol = "cables"
+x = 4.25
+y = 8.5
+label_pos = "left"
+
+[[minimap.sets.hood_dead]]
+symbol = "tag"
+label = "hood up"
+x = 3.6
+y = 3.35
+[[minimap.sets.hood_dead]]
+symbol = "battery"
+label = ""
+x = 4.05
+y = 5.95
+[[minimap.sets.hood_dead]]
+symbol = "ground_point"
+label = "Ground"
+label_pos = "left"
+x = 3.25
+y = 5.75
+
+[[minimap.sets.hood_donor]]
+symbol = "tag"
+label = "hood up"
+x = 6.375
+y = 2.75
+[[minimap.sets.hood_donor]]
+symbol = "battery"
+label = ""
+x = 5.95
+y = 5.95
+
+[[minimap.sets.engine_dead]]
+symbol = "tag"
+label = "engine on"
+x = 3.6
+y = 2.95
+
+[[minimap.sets.engine_donor]]
+symbol = "tag"
+label = "engine on"
+x = 6.375
+y = 2.3
+
+[[minimap.sets.fan_zone]]
+symbol = "tag"
+label = "fan + belts"
+x = 3.0
+y = 6.35
+
+# Clamp states. Laid out = all four on the ground between the fronts.
+[[minimap.sets.clamps_laid]]
+symbol = "clamp_red"
+x = 4.6
+y = 7.05
+[[minimap.sets.clamps_laid]]
+symbol = "clamp_red"
+x = 5.4
+y = 7.05
+[[minimap.sets.clamps_laid]]
+symbol = "clamp_black"
+x = 4.6
+y = 7.55
+[[minimap.sets.clamps_laid]]
+symbol = "clamp_black"
+x = 5.4
+y = 7.55
+
+# c1: red on dead +
+[[minimap.sets.c1]]
+symbol = "clamp_red"
+x = 4.2
+y = 5.95
+[[minimap.sets.c1]]
+symbol = "clamp_red"
+x = 5.4
+y = 7.05
+[[minimap.sets.c1]]
+symbol = "clamp_black"
+x = 4.6
+y = 7.55
+[[minimap.sets.c1]]
+symbol = "clamp_black"
+x = 5.4
+y = 7.55
+
+# c2: + red on donor +
+[[minimap.sets.c2]]
+symbol = "clamp_red"
+x = 4.2
+y = 5.95
+[[minimap.sets.c2]]
+symbol = "clamp_red"
+x = 5.8
+y = 5.95
+[[minimap.sets.c2]]
+symbol = "clamp_black"
+x = 4.6
+y = 7.55
+[[minimap.sets.c2]]
+symbol = "clamp_black"
+x = 5.4
+y = 7.55
+
+# c3: + black on donor −
+[[minimap.sets.c3]]
+symbol = "clamp_red"
+x = 4.2
+y = 5.95
+[[minimap.sets.c3]]
+symbol = "clamp_red"
+x = 5.8
+y = 5.95
+[[minimap.sets.c3]]
+symbol = "clamp_black"
+x = 6.1
+y = 5.95
+[[minimap.sets.c3]]
+symbol = "clamp_black"
+x = 4.6
+y = 7.55
+
+# c4: all four on (last black on the ground point)
+[[minimap.sets.c4]]
+symbol = "clamp_red"
+x = 4.2
+y = 5.95
+[[minimap.sets.c4]]
+symbol = "clamp_red"
+x = 5.8
+y = 5.95
+[[minimap.sets.c4]]
+symbol = "clamp_black"
+x = 6.1
+y = 5.95
+[[minimap.sets.c4]]
+symbol = "clamp_black"
+x = 3.25
+y = 5.75
+
+# d1: black off the ground
+[[minimap.sets.d1]]
+symbol = "clamp_red"
+x = 4.2
+y = 5.95
+[[minimap.sets.d1]]
+symbol = "clamp_red"
+x = 5.8
+y = 5.95
+[[minimap.sets.d1]]
+symbol = "clamp_black"
+x = 6.1
+y = 5.95
+[[minimap.sets.d1]]
+symbol = "clamp_black"
+x = 4.6
+y = 7.55
+
+# d2: both blacks off
+[[minimap.sets.d2]]
+symbol = "clamp_red"
+x = 4.2
+y = 5.95
+[[minimap.sets.d2]]
+symbol = "clamp_red"
+x = 5.8
+y = 5.95
+[[minimap.sets.d2]]
+symbol = "clamp_black"
+x = 4.6
+y = 7.55
+[[minimap.sets.d2]]
+symbol = "clamp_black"
+x = 5.4
+y = 7.55
+
+# d3: red off donor + (only red on dead + is left)
+[[minimap.sets.d3]]
+symbol = "clamp_red"
+x = 4.2
+y = 5.95
+[[minimap.sets.d3]]
+symbol = "clamp_red"
+x = 5.4
+y = 7.05
+[[minimap.sets.d3]]
+symbol = "clamp_black"
+x = 4.6
+y = 7.55
+[[minimap.sets.d3]]
+symbol = "clamp_black"
+x = 5.4
+y = 7.55
+
+# Partner positions
+[[minimap.sets.partner_by_donor]]
+symbol = "partner"
+x = 8.22
+y = 6.0
+[[minimap.sets.partner_front]]
+symbol = "partner"
+x = 7.7
+y = 7.6
+[[minimap.sets.partner_in_donor]]
+symbol = "partner"
+label = "Partner (in car)"
+x = 6.85
+y = 4.3
+
+# Trainee standpoints (view cone + trainee). The 7 work spots are also the web client's move targets.
+[[minimap.sets.at_start]]
+symbol = "view_cone"
+x = 5.56
+y = 10.69
+[[minimap.sets.at_start]]
+symbol = "trainee"
+x = 5.56
+y = 10.69
+
+[[minimap.sets.at_front_centre]]
+symbol = "view_cone"
+x = 5.0
+y = 7.9
+[[minimap.sets.at_front_centre]]
+symbol = "trainee"
+x = 5.0
+y = 7.9
+label_pos = "bottom"
+
+[[minimap.sets.at_dead_front]]
+symbol = "view_cone"
+x = 4.0
+y = 7.4
+[[minimap.sets.at_dead_front]]
+symbol = "trainee"
+x = 4.0
+y = 7.4
+label_pos = "left"
+
+[[minimap.sets.at_donor_front]]
+symbol = "view_cone"
+x = 6.0
+y = 7.4
+[[minimap.sets.at_donor_front]]
+symbol = "trainee"
+x = 6.0
+y = 7.4
+label_pos = "right"
+
+[[minimap.sets.at_dead_driver_door]]
+symbol = "view_cone"
+x = 5.0
+y = 4.6
+rot = 270
+[[minimap.sets.at_dead_driver_door]]
+symbol = "trainee"
+x = 5.0
+y = 4.6
+label_pos = "bottom"
+
+[[minimap.sets.at_dead_passenger_door]]
+symbol = "view_cone"
+x = 2.15
+y = 4.4
+rot = 90
+[[minimap.sets.at_dead_passenger_door]]
+symbol = "trainee"
+x = 2.15
+y = 4.4
+label_pos = "left"
+
+[[minimap.sets.at_donor_window]]
+symbol = "view_cone"
+x = 7.85
+y = 4.3
+rot = 270
+[[minimap.sets.at_donor_window]]
+symbol = "trainee"
+x = 7.85
+y = 4.3
+
+[[minimap.sets.in_dead_seat]]
+symbol = "view_cone"
+x = 4.05
+y = 4.3
+rot = 180
+[[minimap.sets.in_dead_seat]]
+symbol = "trainee"
+x = 4.05
+y = 4.3
+label = "Seated"
+label_pos = "top"
+
+[[minimap.sets.standpoints]]
+symbol = "standpoint"
+x = 5.56
+y = 10.69
+[[minimap.sets.standpoints]]
+symbol = "standpoint"
+x = 5.0
+y = 7.9
+[[minimap.sets.standpoints]]
+symbol = "standpoint"
+x = 4.0
+y = 7.4
+[[minimap.sets.standpoints]]
+symbol = "standpoint"
+x = 6.0
+y = 7.4
+[[minimap.sets.standpoints]]
+symbol = "standpoint"
+x = 5.0
+y = 4.6
+[[minimap.sets.standpoints]]
+symbol = "standpoint"
+x = 2.15
+y = 4.4
+[[minimap.sets.standpoints]]
+symbol = "standpoint"
+x = 7.85
+y = 4.3
+
+[[minimap.sets.panel]]
+symbol = "ui_panel"
+label = "Panel"
+x = 5.56
+y = 9.65
+
+# =====================================================================
+# Shared mechanics
+# =====================================================================
+[[beat]]
+id = "T-G01"
+title = "Move to a standpoint"
+phase = "Shared mechanics (used by every frame)"
+step = "Any step"
+lo = "No learning objective (mechanic)"
+prev = "Used by any frame"
+next = "Back to the frame that used it"
+fpv_note = "eye height 1.7 m"
+shot = "Standing at the gear spot facing the two cars; flat white rings on the asphalt at the work spots; in VR a teleport arc lands on the ring in front of the grey hatchback."
+what_happens = "The trainee moves to another spot around the cars. There are 7 fixed work spots (standpoints). In VR the trainee can also teleport anywhere on the ground and walk within their play space."
+sees_hears = [
+  "Standpoint rings: flat white rings on the ground at the 7 work spots (gear spot, front centre, front of each car, dead car's driver door and passenger door, donor's driver window)",
+  "VR: teleport arc; the landing spot shows a ring when valid",
+  "Sound: footsteps on asphalt on arrival",
+]
+does = [
+  "<b>VR:</b> push the thumbstick forward, aim the arc, release to teleport; snap turn 45° with the thumbstick left / right; walk freely in the play space",
+  "<b>Web client:</b> click or tap a ring → the camera glides there in 0.5 s; drag to look around (mouse drag on desktop, one-finger drag on mobile)",
+]
+done_when = [
+  "The trainee is at the new spot (VR: teleport landed; web: glide finished)",
+]
+learn = [
+  "The next standpoint's ring pulses green; the others stay white",
+  "First move of the session: a control hint card (VR: thumbstick picture; web: <i>“Click or tap a ring to move”</i>) until the trainee moves once",
+]
+practice = [
+  "All rings white",
+  "The first-move control hint still shows: it teaches controls, not the procedure",
+]
+check = [
+  "All rings white; the first-move control hint still shows",
+  "No mistake can happen while moving",
+]
+partner = "Human partner: sees the trainee's avatar move in their own 3D view. Scripted partner: turns to face the trainee when they come within 3 m."
+open_decisions = [
+  "Web client movement: the 7 standpoints only (as here), or free movement too (WASD on desktop, a joystick on mobile)?",
+]
+minimap_use = ["gear_all", "partner_by_donor", "standpoints", "at_start"]
+
+[[beat]]
+id = "T-G02"
+title = "Inspect something"
+phase = "Shared mechanics (used by every frame)"
+step = "S02 Secure both cars to S05 Inspect the battery, and any time"
+lo = "LO1 Decide if it's safe"
+prev = "Used by any frame"
+next = "Back to the frame that used it"
+fpv_note = "eye height 1.7 m · close-up"
+shot = "A close-up of the coiled jumper cables held at chest height in a gloved hand: red and black insulation, clean copper-toothed clamps."
+what_happens = "The trainee takes a close look at something: the cables, a battery, a label, the gap between the cars or a car's controls. An inspection is how the sim knows a check was done."
+sees_hears = [
+  "The object up close; a held object (cables, manual) is in the hand",
+  "Damage shows only up close (e.g. a crack in a battery case)",
+  "Sound: a soft tick when the inspection registers (all modes; no visual tick)",
+]
+does = [
+  "<b>VR:</b> look at the object from within 1 m, or hold it in a hand, for 1.5 s",
+  "<b>Web client:</b> click or tap the object → close-up view (drag to orbit); it registers after 1.5 s; <i>Back</i>, or click / tap outside, returns",
+]
+done_when = [
+  "The object has been in view up close for 1.5 s (registered once per object)",
+]
+learn = [
+  "Objects still to inspect in the current step have a green outline",
+  "The VO says what to look for (e.g. <i>“Look for cuts or bare wire.”</i>)",
+]
+practice = [
+  "No outlines; a hint (T-G06 Get a hint) says what to inspect",
+]
+check = [
+  "No outlines, no hints",
+  "Skipping an inspection is not a mistake (D17 Skipped safety checks); it shows in the debrief's path comparison",
+]
+partner = "Human partner: their console checklist ticks the inspection. Scripted partner: no reaction."
+open_decisions = [
+  "VR: is a 1.5 s look reliable enough, or should inspecting need a button (look + trigger)?",
+]
+minimap_use = ["coil_at_gear", "partner_by_donor", "at_start"]
+
+[[beat]]
+id = "T-G03"
+title = "Pick up, carry and put down"
+phase = "Shared mechanics (used by every frame)"
+step = "Any step"
+lo = "No learning objective (mechanic)"
+prev = "Used by any frame"
+next = "Back to the frame that used it"
+fpv_note = "eye height 1.7 m"
+shot = "Looking down at the asphalt between the two car fronts; a gloved hand holding a red clamp, its lead trailing on the ground."
+what_happens = "The trainee picks up a loose object (gloves, glasses, the cable coil, a free clamp, the manual), carries it, and puts it down or uses it."
+sees_hears = [
+  "VR: the object in the virtual hand; a clamp's lead trails on the ground",
+  "Web client: the held object in a hand slot at the lower right of the view",
+  "Sound: pick-up and drop sounds per material (fabric, rubber, metal)",
+]
+does = [
+  "<b>VR:</b> grip button to grab, release to drop where the hand is; one object per hand",
+  "<b>Web client:</b> click or tap an object → it goes to the hand slot (one at a time; picking another swaps them); click or tap the ground or a target to put it down or use it",
+]
+done_when = [
+  "The object is in hand, or has been put down or used",
+]
+learn = [
+  "Valid targets for the held object get a green outline (e.g. the right terminal)",
+]
+practice = [
+  "No outlines",
+]
+check = [
+  "No outlines",
+  "A held clamp touching a clamp of the other colour while any clamp is attached: T-X02 M02 Clamps touching",
+]
+partner = "Human partner: sees the object in the trainee's avatar's hand. Scripted partner: no reaction."
+minimap_use = ["hood_dead", "hood_donor", "clamps_laid", "partner_by_donor", "at_front_centre"]
+
+[[beat]]
+id = "T-G04"
+title = "Attach or remove a clamp"
+phase = "Shared mechanics (used by every frame)"
+step = "Any connect or disconnect step"
+lo = "LO2 Connect correctly · LO4 Disconnect safely"
+prev = "Used by any frame"
+next = "Back to the frame that used it"
+fpv_note = "eye height 1.7 m"
+shot = "Close-up over an open engine bay: a gloved hand squeezing a red clamp open just above a battery terminal with a red cap and a plus sign."
+what_happens = "The trainee opens a clamp's jaws, puts it on a terminal or a metal point and lets go; or takes an attached clamp off."
+sees_hears = [
+  "The clamp snaps onto the nearest valid point within 5 cm when the jaws close",
+  "Terminals show + / − symbols as well as red / black caps",
+  "Sound: spring snap and a metal click; VR: haptic pulse",
+  "A small spark is normal on the very last connection (S09 Black clamp → unpainted metal)",
+]
+does = [
+  "<b>VR:</b> hold the clamp (grip), squeeze the trigger to open the jaws, release the trigger over the point; to remove: grip the clamp, squeeze the trigger, pull away",
+  "<b>Web client:</b> with a clamp in the hand slot, click or tap a point to attach it; click or tap an attached clamp to take it back into the hand slot",
+]
+done_when = [
+  "The clamp is on a point (attached) or back in hand (removed)",
+]
+learn = [
+  "The correct point for the next step has a green outline; wrong points are not marked",
+]
+practice = [
+  "No outlines",
+]
+check = [
+  "No outlines",
+  "Wrong points start the matching mistake: T-X01 M01 Reversed polarity, T-X03 M03 Last clamp on the dead battery's −, T-X04 M04 Ground on painted metal, T-X10 M10 Ground on a fuel line, T-X11 M11 Ground on a moving part",
+]
+partner = "Human partner: their console shows each connection as it happens. Scripted partner: comments only on mistakes (and in Learn)."
+minimap_use = ["hood_dead", "hood_donor", "clamps_laid", "partner_by_donor", "at_dead_front"]
+
+[[beat]]
+id = "T-G05"
+title = "Ask the partner"
+phase = "Shared mechanics (used by every frame)"
+step = "S10 Start the donor, and any time"
+lo = "LO3 Start correctly"
+prev = "Used by any frame"
+next = "Back to the frame that used it"
+fpv_note = "eye height 1.7 m"
+shot = "The neighbour standing by the blue sedan's front corner, turned toward the viewer; a small floating menu next to them with three large buttons."
+what_happens = "The trainee asks the partner for something. v1 requests: <i>Start your engine</i>, <i>Move your car back</i> (only while the cars touch), <i>What's next?</i> (Practice only)."
+sees_hears = [
+  "A request menu next to the partner; only the requests that make sense now are shown",
+  "The partner answers out loud (recorded voice) with subtitles",
+]
+does = [
+  "<b>VR:</b> point a controller at the partner and pull the trigger → menu → poke or point at a request",
+  "<b>Web client:</b> click or tap the partner → menu → click or tap a request",
+]
+done_when = [
+  "A request is sent: the menu closes and the partner answers",
+]
+learn = [
+  "When a request is the next step, the partner has a green outline and that request is highlighted",
+]
+practice = [
+  "No highlight; <i>What's next?</i> is in the menu (T-G06 Get a hint)",
+]
+check = [
+  "No highlight; no <i>What's next?</i>",
+]
+partner = "Human partner: the request pops up on their console with an <i>OK</i> button (e.g. start the engine); they can decline with a fixed reason (<i>“Cables first”</i>). Scripted partner: answers after 1 s with a fixed line."
+open_decisions = [
+  "Voice chat between the trainee and a human partner in v1, or only request buttons and recorded lines (as here)?",
+]
+minimap_use = ["hood_dead", "hood_donor", "c4", "partner_by_donor", "at_donor_front"]
+
+[[beat]]
+id = "T-G06"
+title = "Get a hint (Practice)"
+phase = "Shared mechanics (used by every frame)"
+step = "Any step"
+lo = "No learning objective (mechanic)"
+prev = "Used by any frame"
+next = "Back to the frame that used it"
+fpv_note = "eye height 1.7 m"
+shot = "The neighbour by the blue sedan, mid-sentence, one hand pointing toward the grey hatchback's open hood."
+what_happens = "In Practice mode the trainee asks the partner what to do next. The partner says the Learn line for the current step."
+sees_hears = [
+  "The partner's recorded answer with subtitles",
+  "Hints used so far are shown in the pause menu (T-G10 Pause menu)",
+]
+does = [
+  "Ask the partner (T-G05 Ask the partner) → <i>What's next?</i>",
+]
+done_when = [
+  "The partner has finished the line",
+]
+learn = [
+  "Not available: Learn already guides every step",
+]
+practice = [
+  "Each hint counts 1 in the debrief (Practice is scored with a hints-used count)",
+  "A second hint on the same step also shows the Learn outline for 10 s",
+]
+check = [
+  "Not available",
+]
+partner = "Human partner: sees <i>“Trainee asked for a hint”</i> with the current step; the recorded line plays by itself. Scripted partner: plays the line."
+open_decisions = [
+  "Second hint on the same step: show the Learn outline for 10 s (as here), or only repeat the line?",
+]
+minimap_use = ["hood_dead", "hood_donor", "clamps_laid", "partner_by_donor", "at_dead_front"]
+
+[[beat]]
+id = "T-G07"
+title = "Compressed wait"
+phase = "Shared mechanics (used by every frame)"
+step = "S10 Start the donor, S11 Start the dead car, S12 Run connected"
+lo = "LO3 Start correctly"
+prev = "Used by any frame"
+next = "Back to the frame that used it"
+fpv_note = "eye height 1.7 m"
+shot = "Both hoods up, cables connected, the blue sedan idling with light exhaust vapour; a round clock floating above its hood showing 1:20 with a ring two-thirds full."
+what_happens = "Some steps take minutes in real life: the donor runs 3–5 min, 2 min between tries, both cars run connected. The sim compresses them: 1 sim minute = 5 real seconds."
+sees_hears = [
+  "A clock above the relevant car's hood: sim time (m:ss) and a ring that fills toward the target",
+  "The partner calls out time: <i>“That's two minutes.”</i> · <i>“Three minutes, give it a go.”</i>",
+  "Sound: engine idle throughout",
+]
+does = [
+  "Nothing special: wait, or do something else; the clock runs either way",
+]
+done_when = [
+  "The clock reaches the step's target, or the trainee acts early (the step frame judges that)",
+]
+learn = [
+  "The ring turns green at the target; VO: <i>“Now you can try.”</i>",
+]
+practice = [
+  "The ring stays white; the partner still calls out time",
+]
+check = [
+  "The clock shows time but no target; the partner calls out each full minute only",
+  "Acting early is judged by T-C02 Wait for the donor to charge and T-C05 Wait before the next try",
+]
+partner = "Human partner: the same clock in their view and a countdown on the console. Scripted partner: says the time lines."
+open_decisions = [
+  "Time compression: 1 sim minute = 5 s (a 3 min wait = 15 s), or different?",
+  "The floating clock isn't diegetic. Alternative: the partner holds up a phone timer?",
+]
+minimap_use = ["hood_dead", "hood_donor", "c4", "engine_donor", "partner_front", "at_front_centre"]
+
+[[beat]]
+id = "T-G08"
+title = "Mistake in Learn or Practice"
+phase = "Shared mechanics (used by every frame)"
+step = "Any step"
+lo = "The mistake's objective"
+prev = "Any frame where a mistake happens"
+next = "Back to the same step"
+fpv_note = "eye height 1.7 m"
+shot = "The scene frozen and dimmed; a clean white card floating in front with a title, two short lines of text and a Got it button."
+what_happens = "The trainee makes a mistake from the catalogue. Its one consequence plays, then the sim explains it. Critical mistakes pause play; Major and Minor ones don't."
+sees_hears = [
+  "The mistake's consequence (one per mistake: see the Mistakes row)",
+  "<b>Critical:</b> the world freezes and dims; a why-card in front: what happened · why it matters in real life · objective",
+  "<b>Major / Minor:</b> a small why-card at the edge of the view for 8 s; play goes on",
+  "If PPE is missing during a spark or acid mistake, the card adds a PPE line",
+]
+does = [
+  "Critical: read the card, then <i>Got it</i> (VR: poke or point; web: click or tap)",
+  "Major / Minor: nothing; the card fades",
+]
+done_when = [
+  "Critical: <i>Got it</i> pressed → the wrong action is undone (e.g. the clamp is back in hand) and play resumes",
+  "Major / Minor: the card has faded; the trainee fixes it themselves",
+]
+learn = [
+  "Not scored; the debrief still lists every mistake",
+  "After the card, the VO repeats the correct action",
+]
+practice = [
+  "Scored: Critical −50, Major −25, Minor −10 on the mistake's objective (floor 0)",
+]
+check = [
+  "Not used: see T-G09 Mistake in Check",
+]
+partner = "Human partner: the console shows the mistake (id, name, severity) as it happens. Scripted partner: reacts as the mistake defines (shout, reminder)."
+minimap_use = ["hood_dead", "hood_donor", "c1", "partner_by_donor", "at_dead_front"]
+
+[[beat]]
+id = "T-G09"
+title = "Mistake in Check"
+phase = "Shared mechanics (used by every frame)"
+step = "Any step"
+lo = "The mistake's objective"
+prev = "Any frame where a mistake happens"
+next = "Back to the same step"
+fpv_note = "eye height 1.7 m"
+shot = "A spark at a battery terminal in an open engine bay, no card or overlay; the neighbour in the background flinching."
+what_happens = "In Check mode the consequence plays, but nothing is explained until the debrief. A Critical mistake fails the step."
+sees_hears = [
+  "The consequence only; no why-card",
+  "The partner's reaction, if the mistake has one",
+]
+does = [
+  "Carry on; the trainee has to notice and fix the situation themselves",
+]
+done_when = [
+  "Critical: the step is marked failed; 3 s after the consequence the wrong action is undone so the run can go on",
+  "Major / Minor: logged; play goes on unchanged",
+]
+learn = [
+  "Not used: see T-G08 Mistake in Learn or Practice",
+]
+practice = [
+  "Not used: see T-G08 Mistake in Learn or Practice",
+]
+check = [
+  "Scored: Critical −50, Major −25, Minor −10 on the objective (floor 0)",
+  "Every mistake appears in the debrief with its why-card",
+]
+partner = "Human partner: the console shows the mistake. Scripted partner: reacts as the mistake defines."
+open_decisions = [
+  "Check mode, Critical: undo the action and go on (as here), or end the run?",
+]
+minimap_use = ["hood_dead", "hood_donor", "c1", "partner_by_donor", "at_dead_front"]
+
+[[beat]]
+id = "T-G10"
+title = "Pause menu"
+phase = "Shared mechanics (used by every frame)"
+step = "Any step"
+lo = "No learning objective (mechanic)"
+prev = "Any frame"
+next = "Back to the same frame, T-P06 Scenario intro (restart) or T-P01 Start screen (quit)"
+fpv_note = "eye height 1.7 m · panel"
+shot = "A light-blue panel floating in front of the dimmed parking lot with Resume, Restart, Settings and Quit buttons."
+what_happens = "The trainee pauses the session."
+sees_hears = [
+  "Panel: <i>Resume</i> · <i>Restart</i> · <i>Settings</i> (snap or smooth turn, comfort vignette, volume, subtitles) · <i>Quit</i>",
+  "Practice: hints used so far",
+  "The sim clock stops while paused",
+]
+does = [
+  "<b>VR:</b> menu button on the left controller",
+  "<b>Web client:</b> pause button (top right), or Esc on desktop",
+]
+done_when = [
+  "Resume, Restart or Quit chosen",
+]
+learn = [
+  "Same in every mode",
+]
+practice = [
+  "Shows hints used",
+]
+check = [
+  "Same in every mode; pausing is not scored",
+]
+partner = "Human partner: sees <i>“Trainee paused”</i>; their clock stops too. Restart restarts for both. Scripted partner: idles."
+minimap_use = ["hood_dead", "hood_donor", "clamps_laid", "partner_by_donor", "at_dead_front"]
+
+[[beat]]
+id = "T-G11"
+title = "Partner leaves the room"
+phase = "Shared mechanics (used by every frame)"
+step = "Any step (multiplayer)"
+lo = "No learning objective (mechanic)"
+prev = "Any frame (multiplayer)"
+next = "Back to the same frame"
+fpv_note = "eye height 1.7 m"
+shot = "The neighbour by the blue sedan, a small notice at the top of the view reading Your partner left."
+what_happens = "The human partner disconnects or closes the tab mid-session. The scripted partner takes over so the trainee can finish."
+sees_hears = [
+  "A notice for 4 s: <i>“Your partner left. A scripted partner takes over.”</i>",
+  "The partner avatar stays where it is and switches to scripted behaviour",
+]
+does = [
+  "Nothing; carry on",
+]
+done_when = [
+  "The notice has faded",
+]
+learn = [
+  "Same in every mode",
+]
+practice = [
+  "Same in every mode",
+]
+check = [
+  "Same in every mode",
+]
+partner = "If the human partner rejoins with the room code, they take over again from the scripted partner."
+open_decisions = [
+  "Rejoin: allowed for the whole session (as here), or only within 2 minutes?",
+]
+minimap_use = ["hood_dead", "hood_donor", "clamps_laid", "partner_by_donor", "at_dead_front"]
+
+# =====================================================================
+# Before the scenario
+# =====================================================================
+[[beat]]
+id = "T-P01"
+title = "Start screen"
+phase = "Before the scenario"
+step = "Before the procedure"
+lo = "No learning objective"
+prev = "App launch (VR) or page load (web client)"
+next = "T-P02 Choose how to play"
+fpv_note = "eye height 1.7 m · panel"
+shot = "Dusk parking lot, the two cars ahead with hoods closed, the gear on the ground; a light-blue panel floating at chest height reading JumpStart with a Start button and a one-line disclaimer."
+what_happens = "The app opens in the parking lot at dusk. The trainee stands at the gear spot facing the two cars, with a start panel in front of them."
+sees_hears = [
+  "Panel: title, <i>Start</i>, and the disclaimer <i>“This is a training simulation. Always follow your vehicle's owner's manual.”</i>",
+  "The two cars, the gear on the ground; no partner yet",
+  "Web client: the same panel as a 2D overlay on the 3D scene",
+  "Sound: evening ambience (distant traffic, light wind)",
+]
+does = [
+  "<b>VR:</b> poke <i>Start</i>, or point at it and pull the trigger",
+  "<b>Web client:</b> click or tap <i>Start</i>",
+]
+done_when = [
+  "<i>Start</i> pressed",
+]
+learn = [
+  "The mode isn't chosen yet",
+]
+practice = [
+  "The mode isn't chosen yet",
+]
+check = [
+  "The mode isn't chosen yet",
+]
+partner = "No partner yet."
+open_decisions = [
+  "Web client: is the 3D scene loaded behind the start panel (must be playable within 30 s, BRD success metric), or a light 2D start page first while it loads?",
+]
+minimap_use = ["gear_all", "panel", "at_start"]
+
+[[beat]]
+id = "T-P02"
+title = "Choose how to play"
+phase = "Before the scenario"
+step = "Before the procedure"
+lo = "No learning objective"
+prev = "T-P01 Start screen"
+next = "T-P03 Join a room (with a partner) or T-P04 Choose the mode (solo)"
+fpv_note = "eye height 1.7 m · panel"
+shot = "The same floating panel, now with two large buttons: Solo and With a partner, each with a small icon."
+what_happens = "The trainee chooses to play alone with a scripted partner, or with a person who joins from a browser."
+sees_hears = [
+  "Panel: <i>Solo</i> (<i>“A scripted neighbour helps you”</i>) · <i>With a partner</i> (<i>“A friend joins from a browser”</i>)",
+]
+does = [
+  "Choose one (VR: poke or point; web: click or tap)",
+]
+done_when = [
+  "<i>Solo</i> → T-P04 Choose the mode",
+  "<i>With a partner</i> → T-P03 Join a room",
+]
+learn = [
+  "The mode isn't chosen yet",
+]
+practice = [
+  "The mode isn't chosen yet",
+]
+check = [
+  "The mode isn't chosen yet",
+]
+partner = "No partner yet."
+minimap_use = ["gear_all", "panel", "at_start"]
+
+[[beat]]
+id = "T-P03"
+title = "Join a room"
+phase = "Before the scenario"
+step = "Before the procedure (multiplayer)"
+lo = "No learning objective"
+prev = "T-P02 Choose how to play"
+next = "T-P04 Choose the mode"
+fpv_note = "eye height 1.7 m · panel"
+shot = "The floating panel showing a large four-character room code, K7QD, and the line Ask your partner to enter this code; the neighbour's avatar just appearing by the blue sedan."
+what_happens = "The trainee creates a room and shares its short code, or enters a code from their partner. They wait until both are in."
+sees_hears = [
+  "Panel: <i>Create a room</i> · <i>Enter a code</i>",
+  "Create: a 4-character code in large letters (no 0 / O or 1 / I) + <i>“Ask your partner to open the link and enter this code”</i>",
+  "Enter a code: an on-panel keypad (letters and digits)",
+  "When the partner joins: <i>“Partner connected”</i> and their avatar appears by the donor car",
+]
+does = [
+  "Create a room, or type the code and confirm (VR: poke keys; web: type or tap keys)",
+]
+done_when = [
+  "Both people are in the room with their roles set",
+  "Roles: VR is always the trainee. In the browser, whoever creates the room picks a role; the other person gets the other one",
+]
+learn = [
+  "The mode isn't chosen yet",
+]
+practice = [
+  "The mode isn't chosen yet",
+]
+check = [
+  "The mode isn't chosen yet",
+]
+partner = "Human partner: opens the web client, creates a room or enters the code, and gets the partner role. Their view: the donor owner's avatar by the blue sedan, plus a console panel."
+open_decisions = [
+  "Room code: are 4 characters enough? Codes get reused over time (BRD open question: trainer dashboard lookup by room code).",
+]
+minimap_use = ["gear_all", "panel", "partner_by_donor", "at_start"]
+
+[[beat]]
+id = "T-P04"
+title = "Choose the mode"
+phase = "Before the scenario"
+step = "Before the procedure"
+lo = "No learning objective"
+prev = "T-P02 Choose how to play (solo) or T-P03 Join a room"
+next = "T-P05 Pre-quiz"
+fpv_note = "eye height 1.7 m · panel"
+shot = "Three large cards side by side on the floating panel: Learn (green), Practice (blue), Check (orange), each with a one-line description."
+what_happens = "The mode is chosen: Learn, Practice or Check. Solo: the trainee picks. Multiplayer: the partner picks, and the trainee sees the choice."
+sees_hears = [
+  "Three cards: <b>Learn</b> <i>“Guided: highlights and a voice tell you every step”</i> · <b>Practice</b> <i>“On your own; ask your partner for hints”</i> · <b>Check</b> <i>“No help; your score counts”</i>",
+  "Multiplayer: <i>“Your partner chose Practice”</i> + <i>OK</i>",
+]
+does = [
+  "Solo: choose a card. Multiplayer: press <i>OK</i>",
+]
+done_when = [
+  "A mode is chosen (solo) or acknowledged (multiplayer)",
+]
+learn = [
+  "Sets highlights + VO on, scoring off",
+]
+practice = [
+  "Sets highlights and VO off, hints on, scoring on with a hints-used count",
+]
+check = [
+  "Sets all help off, scoring on",
+]
+partner = "Human partner: picks the mode on their console (the same three cards). Solo: not used."
+open_decisions = [
+  "Multiplayer: who picks the mode, the partner (as here) or the trainee?",
+]
+minimap_use = ["gear_all", "panel", "partner_by_donor", "at_start"]
+
+[[beat]]
+id = "T-P05"
+title = "Pre-quiz (optional)"
+phase = "Before the scenario"
+step = "Before the procedure"
+lo = "All objectives (baseline for learning gain)"
+prev = "T-P04 Choose the mode"
+next = "T-P06 Scenario intro"
+fpv_note = "eye height 1.7 m · panel"
+shot = "The floating panel with a question, You open the hood and the dead battery's case is cracked. What do you do?, four answer buttons and a smaller Skip (I don't know) button; 1/5 at the top."
+what_happens = "Before the scenario the trainee answers the 5 quiz questions (Q1 Cracked battery to Q5 After the jump). Any question can be skipped; skipping the whole quiz counts as 0 / 5."
+sees_hears = [
+  "One question at a time with answer buttons and <i>Skip (I don't know)</i>; progress 1/5 … 5/5",
+  "No right / wrong feedback before the scenario",
+  "<i>Skip the quiz</i> link → notice <i>“Skipping counts as 0 — as if every answer were wrong.”</i> + <i>Skip anyway</i> / <i>Back</i>",
+]
+does = [
+  "Answer or skip each question (VR: poke or point; web: click or tap)",
+]
+done_when = [
+  "All 5 answered or skipped, or the whole quiz skipped after the notice",
+  "A skipped question counts as incorrect",
+]
+learn = [
+  "Same in every mode",
+]
+practice = [
+  "Same in every mode",
+]
+check = [
+  "Same in every mode",
+]
+partner = "Human partner: sees <i>“Trainee is taking the pre-quiz (3/5)”</i>; the answers are hidden. Scripted partner: waits."
+open_decisions = [
+  "Answer format: 4 multiple-choice options per question, and Q2 Connection order as drag-to-order or as options?",
+]
+minimap_use = ["gear_all", "panel", "partner_by_donor", "at_start"]
+
+[[beat]]
+id = "T-P06"
+title = "Scenario intro"
+phase = "Before the scenario"
+step = "Before the procedure"
+lo = "No learning objective"
+prev = "T-P05 Pre-quiz"
+next = "T-A01 Put on the gloves"
+fpv_note = "eye height 1.7 m"
+shot = "The neighbour walking from the blue sedan toward the viewer, waving; the grey hatchback's headlights glowing dimly; the gear on the ground."
+what_happens = "The story is set: the trainee's grey hatchback won't start because its headlights were left on. The neighbour has parked the blue sedan beside it and brought cables. Then control passes to the trainee."
+sees_hears = [
+  "The partner walks from the donor's driver door to its front corner and waves",
+  "The dead car's headlights glow dimly",
+  "Partner: <i>“Hey! Your car won't start? Looks like the lights were on all night. Mine's right here and I've got cables. Let's do it properly.”</i>",
+]
+does = [
+  "Listen; <i>Skip</i> (VR: B button; web: Skip button) jumps to the end",
+]
+done_when = [
+  "The line has ended (about 12 s) or <i>Skip</i> pressed",
+]
+learn = [
+  "The partner adds: <i>“I'll tell you each step as we go.”</i>",
+]
+practice = [
+  "The partner adds: <i>“Ask me if you get stuck.”</i>",
+]
+check = [
+  "The partner adds: <i>“Show me what you know. I won't help this time.”</i>",
+]
+partner = "Human partner: their avatar plays the intro walk; they get control when it ends. Scripted partner: as above."
+minimap_use = ["gear_all", "partner_front", "at_start"]
+
+# =====================================================================
+# Phase A: Safety check
 # =====================================================================
 [[beat]]
 id = "T-A01"
@@ -72,22 +1079,23 @@ title = "Put on the gloves"
 phase = "Phase A: Safety check"
 step = "Step S01 Put on PPE (gloves)"
 lo = "LO1 Decide if it's safe"
-prev = "T-A00 Scenario intro"
-next = "T-A02 Put on safety glasses (skipped if the glasses are already on)"
+prev = "T-P06 Scenario intro"
+next = "T-A02 Put on the safety glasses (or the next piece of PPE still missing)"
 fpv_note = "eye height 1.7 m"
 image = "img/TEST01.png"
 what_happens = "The scenario intro has ended and control is handed to the trainee. They stand about 3 m in front of the two cars, with the safety gear on the ground at their feet. They pick up the work gloves and put them on."
 sees_hears = [
   "Both cars, hoods closed, partner standing by the donor car",
   "Gloves, glasses and coiled cables on the ground ~1 m ahead",
-  "Web client: PPE slots (gloves, glasses) empty in the HUD corner",
+  "VR: a metal watch on the left wrist",
+  "Web client: PPE slots in the HUD corner: gloves and glasses empty, watch shown as on",
   "Sound: evening ambience (distant traffic, light wind)",
   "Sound on pick-up: short fabric rustle + soft confirm chime",
 ]
 does = [
   "<b>VR:</b> touch the gloves → they go on instantly",
   "<b>Web client:</b> click or tap the gloves → they go on instantly. Desktop: the cursor shows <i>Put on</i> on hover. Mobile: no cursor, no hover",
-  "Gloves and glasses can go on in either order; nothing is locked",
+  "Gloves, glasses and the watch can be done in any order; nothing is locked",
 ]
 done_when = [
   "Gloves are worn: both hands show gloves (VR) / glove icon fills its PPE slot (web client)",
@@ -104,30 +1112,1644 @@ practice = [
 ]
 check = [
   "No outline, VO or hints",
-  "<b>Failure:</b> a clamp is picked up before the gloves are on → <b>M09 Not prepared (no PPE)</b> (Minor, −10 on LO1 Decide if it's safe): partner reminder, no pause, shown in the debrief",
+  "<b>Failure:</b> a clamp is picked up before the gloves are on → <b>T-X09 M09 Not prepared (no PPE)</b> (Minor, −10 on LO1 Decide if it's safe): partner reminder, no pause, shown in the debrief",
 ]
-partner = "Observes from the donor car; no action needed. Their console checklist ticks <i>PPE: gloves ✓</i>. Solo: the scripted partner speaks the Learn VO."
+partner = "Observes from the donor car; no action needed. Their console checklist ticks <i>PPE: gloves ✓</i>."
 open_decisions = [
-  "Car layout for all frames: side by side (as in the image) or nose to nose?",
+  "Car layout for all frames: side by side (as in the image and the minimaps) or nose to nose?",
 ]
+minimap_use = ["gear_all", "partner_by_donor", "at_start"]
 
-[[beat.minimap]]
-symbol = "car_dead"
-x = 3.6
-y = 4.64
-[[beat.minimap]]
-symbol = "car_donor"
-x = 6.375
-y = 4.31
-[[beat.minimap]]
-symbol = "partner"
-x = 8.22
-y = 6.0
+[[beat]]
+id = "T-A02"
+title = "Put on the safety glasses"
+phase = "Phase A: Safety check"
+step = "Step S01 Put on PPE (glasses)"
+lo = "LO1 Decide if it's safe"
+prev = "T-A01 Put on the gloves"
+next = "T-A03 Take off the watch"
+fpv_note = "eye height 1.7 m"
+shot = "Looking down at the asphalt: clear safety glasses next to the coiled red and black cables; gloved hands at the bottom of the view."
+what_happens = "The trainee picks up the safety glasses and puts them on."
+sees_hears = [
+  "Glasses on the ground ~1 m ahead",
+  "When on: a thin frame edge at the top of the view and a slight tint",
+  "Web client: the glasses slot fills in the HUD",
+  "Sound: plastic click",
+]
+does = [
+  "<b>VR:</b> touch the glasses → they go on instantly",
+  "<b>Web client:</b> click or tap the glasses → they go on instantly",
+]
+done_when = [
+  "Glasses are worn (frame edge visible; HUD slot filled on the web client)",
+]
+learn = [
+  "Green outline on the glasses once the gloves are on",
+  "VO: <i>“Now the glasses. Battery acid and sparks go for the eyes.”</i>",
+]
+practice = [
+  "No outline, no VO; a hint plays the Learn VO",
+]
+check = [
+  "No outline, VO or hints",
+  "<b>Failure:</b> a clamp picked up without the glasses → T-X09 M09 Not prepared (Minor, −10 on LO1 Decide if it's safe)",
+]
+partner = "Console checklist ticks <i>PPE: glasses ✓</i>; no action needed."
+minimap_use = ["partner_by_donor", "at_start"]
 [[beat.minimap]]
 symbol = "cables"
 x = 4.25
 y = 8.5
 label_pos = "left"
+[[beat.minimap]]
+symbol = "glasses"
+x = 6.56
+y = 8.53
+label_pos = "right"
+
+[[beat]]
+id = "T-A03"
+title = "Take off the watch"
+phase = "Phase A: Safety check"
+step = "Step S01 Put on PPE (jewellery off)"
+lo = "LO1 Decide if it's safe"
+prev = "T-A02 Put on the safety glasses"
+next = "T-A04 Check the gap between the cars"
+fpv_note = "eye height 1.7 m"
+shot = "Looking down at the left wrist: a metal wristwatch over the cuff of a work glove; the right gloved hand reaching for it."
+what_happens = "The trainee takes off their metal wristwatch."
+sees_hears = [
+  "VR: the metal watch on the left wrist, over the glove cuff",
+  "Web client: the watch slot in the HUD shows the watch as on",
+  "Sound: clasp click; the watch goes into a pocket (disappears)",
+]
+does = [
+  "<b>VR:</b> touch the watch with the other hand → it comes off instantly",
+  "<b>Web client:</b> click or tap the watch slot in the HUD → off",
+]
+done_when = [
+  "The watch is off (gone from the wrist; HUD slot empty)",
+]
+learn = [
+  "Green outline on the watch once gloves and glasses are on",
+  "VO: <i>“And the watch comes off. Metal on a battery terminal can short and burn you.”</i>",
+]
+practice = [
+  "No outline, no VO; a hint plays the Learn VO",
+]
+check = [
+  "No outline, VO or hints",
+  "<b>Failure:</b> a clamp picked up with the watch on → T-X09 M09 Not prepared (Minor, −10 on LO1 Decide if it's safe)",
+]
+partner = "Console checklist ticks <i>Jewellery off ✓</i>. When all three are done: <i>PPE done</i>."
+open_decisions = [
+  "Jewellery: a watch only (as here), or a ring too (hard to show under a glove in VR)?",
+  "Web client: the watch exists only as a HUD slot. Is that acceptable, or show the trainee's hands at the bottom of the view?",
+]
+minimap_use = ["coil_at_gear", "partner_by_donor", "at_start"]
+
+[[beat]]
+id = "T-A04"
+title = "Check the gap between the cars"
+phase = "Phase A: Safety check"
+step = "Step S02 Secure both cars (not touching)"
+lo = "LO1 Decide if it's safe"
+prev = "T-A03 Take off the watch"
+next = "T-A05 Check the dead car's controls"
+fpv_note = "eye height 1.7 m"
+shot = "From in front of the two cars, looking along the narrow gap between the grey hatchback's right side and the blue sedan's left side, about a metre wide; mirrors clear of each other."
+what_happens = "The trainee checks that the two cars are close but not touching."
+sees_hears = [
+  "The gap between the cars, about 1 m, clear all along (mirrors included)",
+  "Cars-touching set-up only: the mirrors touch (T-X05 M05 Cars touching)",
+]
+does = [
+  "Move to the front-centre standpoint (T-G01 Move to a standpoint)",
+  "Inspect the gap (T-G02 Inspect something)",
+]
+done_when = [
+  "The gap has been inspected",
+]
+learn = [
+  "Green ring on the front-centre standpoint, then a green outline along the gap",
+  "VO: <i>“First, the cars. Close is fine, but they must not touch.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "No help",
+  "Not checking is not a mistake (D17 Skipped safety checks)",
+]
+partner = "Console checklist ticks <i>Cars not touching ✓</i>. Cars-touching set-up: see T-X05 M05 Cars touching."
+minimap_use = ["coil_at_gear", "partner_by_donor", "at_front_centre"]
+
+[[beat]]
+id = "T-A05"
+title = "Check the dead car's controls"
+phase = "Phase A: Safety check"
+step = "Step S02 Secure both cars (dead car)"
+lo = "LO1 Decide if it's safe"
+prev = "T-A04 Check the gap between the cars"
+next = "T-A06 Turn off the headlights (tip)"
+fpv_note = "eye height 1.7 m · leaning in"
+shot = "Looking into the grey hatchback through its open driver door: key in the ignition at OFF, parking brake lever up, automatic gear lever at P, a headlight switch turned on."
+what_happens = "The trainee opens the dead car's driver door and checks that the ignition is off, the parking brake is on and the gear lever is in Park."
+sees_hears = [
+  "Key at OFF, parking brake up, gear lever at P (all already correct)",
+  "Headlight switch at ON: the reason the battery is flat",
+  "Sound: door click; no door chime (battery flat)",
+]
+does = [
+  "Move to the dead car's driver door (T-G01 Move to a standpoint)",
+  "Open the door (VR: grab the handle and pull; web: click or tap the door)",
+  "Inspect the key, the parking brake and the gear lever (T-G02 Inspect something)",
+]
+done_when = [
+  "All three controls inspected",
+]
+learn = [
+  "Green outlines on the key, the brake and the gear lever, one after another",
+  "VO: <i>“Engine off, handbrake on, and in Park. Check all three.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "No help; not checking is not a mistake (D17 Skipped safety checks)",
+]
+partner = "Console checklist ticks <i>Dead car secured ✓</i> when all three are inspected."
+open_decisions = [
+  "Should one control start wrong (e.g. parking brake off) so the trainee has to fix it, not just look?",
+  "Manual gearbox (Neutral) variant: v1 or later?",
+]
+minimap_use = ["coil_at_gear", "partner_by_donor", "at_dead_driver_door"]
+
+[[beat]]
+id = "T-A06"
+title = "Turn off the headlights (tip)"
+phase = "Phase A: Safety check"
+step = "Step S02 Secure both cars (tip: lights off)"
+lo = "LO1 Decide if it's safe"
+prev = "T-A05 Check the dead car's controls"
+next = "T-A07 Check the donor car's controls"
+fpv_note = "eye height 1.7 m · leaning in"
+shot = "Close-up of the grey hatchback's headlight switch next to the steering wheel, set to on; the dim glow of the headlights on the asphalt in front."
+what_happens = "The trainee switches off the dead car's headlights. Good practice, not required, never penalised."
+sees_hears = [
+  "Headlight switch beside the steering wheel; the dim glow on the ground ahead goes out",
+  "Sound: switch click",
+]
+does = [
+  "<b>VR:</b> twist the switch (grab or poke)",
+  "<b>Web client:</b> click or tap the switch",
+]
+done_when = [
+  "Lights off, or the trainee moves on (optional)",
+]
+learn = [
+  "Green outline on the switch",
+  "VO: <i>“Tip: lights off too, so all the power goes to starting.”</i>",
+]
+practice = [
+  "No outline; hints skip it (optional)",
+]
+check = [
+  "No help; no penalty either way; the debrief lists it as a tip",
+]
+partner = "Console checklist shows <i>Tip: lights off</i>, ticked or not."
+minimap_use = ["coil_at_gear", "partner_by_donor", "at_dead_driver_door"]
+
+[[beat]]
+id = "T-A07"
+title = "Check the donor car's controls"
+phase = "Phase A: Safety check"
+step = "Step S02 Secure both cars (donor)"
+lo = "LO1 Decide if it's safe"
+prev = "T-A06 Turn off the headlights (tip)"
+next = "T-A08 Inspect the jumper cables"
+fpv_note = "eye height 1.7 m · leaning in"
+shot = "Looking through the blue sedan's open driver window: key at OFF, parking brake lever up, gear lever at P; the neighbour's arm resting on the roof."
+what_happens = "The trainee looks into the donor car through its open driver window and checks that the ignition is off, the parking brake is on and it is in Park."
+sees_hears = [
+  "The donor's driver window is down; key OFF, parking brake on, P",
+  "The partner stands by the donor",
+]
+does = [
+  "Move to the donor's driver window (T-G01 Move to a standpoint)",
+  "Inspect the three controls (T-G02 Inspect something)",
+]
+done_when = [
+  "All three inspected",
+]
+learn = [
+  "Green ring on the standpoint, then outlines on the three controls",
+  "VO: <i>“Same for my car. Have a look through the window.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "No help; not checking is not a mistake (D17 Skipped safety checks)",
+]
+partner = "Console checklist ticks <i>Donor secured ✓</i>. Scripted partner after the check: <i>“All set on my side.”</i>"
+open_decisions = [
+  "Should the trainee ask the partner instead of looking (a second request type)?",
+]
+minimap_use = ["coil_at_gear", "partner_by_donor", "at_donor_window"]
+
+[[beat]]
+id = "T-A08"
+title = "Inspect the jumper cables"
+phase = "Phase A: Safety check"
+step = "Step S03 Inspect the cables"
+lo = "LO1 Decide if it's safe"
+prev = "T-A07 Check the donor car's controls"
+next = "T-A09 Open the dead car's hood"
+fpv_note = "eye height 1.7 m · close-up"
+shot = "The coiled red and black jumper cables held at chest height in gloved hands: four clean clamps, intact insulation."
+what_happens = "The trainee picks up the cable coil and checks it for fraying, cuts and corroded clamps."
+sees_hears = [
+  "The coil in hand: a red lead and a black lead, four clamps",
+  "v1: the cables are always fine",
+]
+does = [
+  "Move to the gear spot; pick up the coil (T-G03 Pick up, carry and put down)",
+  "Inspect it (T-G02 Inspect something); put it down or keep holding it for T-B01 Lay out the cables",
+]
+done_when = [
+  "The coil has been inspected",
+]
+learn = [
+  "Green outline on the coil",
+  "VO: <i>“Check the cables: no cuts, no bare wire, clean clamps.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "No help; not checking is not a mistake (D17 Skipped safety checks)",
+]
+partner = "Console checklist ticks <i>Cables inspected ✓</i>."
+open_decisions = [
+  "Add a damaged-cable variant (frayed insulation) as a future fault?",
+]
+minimap_use = ["coil_at_gear", "partner_by_donor", "at_start"]
+
+[[beat]]
+id = "T-A09"
+title = "Open the dead car's hood"
+phase = "Phase A: Safety check"
+step = "Step S04 Open hoods + manual (dead car)"
+lo = "LO1 Decide if it's safe"
+prev = "T-A08 Inspect the jumper cables"
+next = "T-A10 Open the donor car's hood"
+fpv_note = "eye height 1.7 m"
+shot = "At the front of the grey hatchback, gloved hands under the hood's front edge, the hood starting to rise."
+what_happens = "The trainee lifts the dead car's hood; it stays up on its prop rod."
+sees_hears = [
+  "The hood rises and stays open",
+  "Engine bay: battery on the right (near the donor), engine block, radiator fan and belts at the front",
+  "Sound: latch clunk, hinge creak",
+]
+does = [
+  "Move to the dead car's front (T-G01 Move to a standpoint)",
+  "<b>VR:</b> grab the hood's front edge and lift it past halfway → it opens fully",
+  "<b>Web client:</b> click or tap the hood",
+]
+done_when = [
+  "The hood is open",
+]
+learn = [
+  "Green ring on the standpoint, then an outline on the hood's front edge",
+  "VO: <i>“Now the hoods. Yours first.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "No help; no mistake possible here",
+]
+partner = "Console checklist ticks <i>Dead car hood open ✓</i>."
+open_decisions = [
+  "Model the hood release lever inside the car, or open the hood from the front only (as here)?",
+]
+minimap_use = ["coil_at_gear", "partner_by_donor", "at_dead_front"]
+
+[[beat]]
+id = "T-A10"
+title = "Open the donor car's hood"
+phase = "Phase A: Safety check"
+step = "Step S04 Open hoods + manual (donor)"
+lo = "LO1 Decide if it's safe"
+prev = "T-A09 Open the dead car's hood"
+next = "T-A11 Read the owner's manual"
+fpv_note = "eye height 1.7 m"
+shot = "At the front of the blue sedan, its hood rising; the grey hatchback's hood already open on the left."
+what_happens = "The trainee lifts the donor car's hood."
+sees_hears = [
+  "The hood rises and stays open; the donor's battery is on the left (near the dead car)",
+  "Sound: latch clunk, hinge creak",
+]
+does = [
+  "Move to the donor's front; open the hood as in T-A09 Open the dead car's hood",
+]
+done_when = [
+  "The hood is open",
+]
+learn = [
+  "Green ring on the standpoint, then an outline on the hood",
+  "VO: <i>“And mine. It's unlatched.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "No help; no mistake possible here",
+]
+partner = "Console checklist ticks <i>Donor hood open ✓</i>."
+minimap_use = ["coil_at_gear", "hood_dead", "partner_by_donor", "at_donor_front"]
+
+[[beat]]
+id = "T-A11"
+title = "Read the owner's manual"
+phase = "Phase A: Safety check"
+step = "Step S04 Open hoods + manual (manual)"
+lo = "LO1 Decide if it's safe"
+prev = "T-A10 Open the donor car's hood"
+next = "T-A12 Inspect the dead battery"
+fpv_note = "eye height 1.7 m · close-up"
+shot = "Inside the grey hatchback from the open passenger door: the glovebox open, and a booklet held open at a page with a battery diagram and 12 V."
+what_happens = "The trainee takes the dead car's owner's manual from the glovebox. It opens at the jump-starting page."
+sees_hears = [
+  "Glovebox on the passenger side with the manual inside",
+  "The page: a diagram of the battery and the ground point, <i>“12 V”</i>, and <i>“Hybrid or electric? Don't jump-start; see the hybrid section.”</i>",
+  "Sound: door, glovebox latch, page flip",
+]
+does = [
+  "Move to the dead car's passenger door; open the door, then the glovebox",
+  "Pick up the manual (T-G03 Pick up, carry and put down) → it opens at the page. VR: hold it to read; web: close-up page view, <i>Back</i> to close",
+]
+done_when = [
+  "The manual has been opened at least once",
+]
+learn = [
+  "Green ring on the standpoint, then outlines on the glovebox and the manual",
+  "VO: <i>“Always check the manual first. It shows where to connect on this car.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "No help; not reading it is not a mistake (D17 Skipped safety checks)",
+  "With F04 Remote jump points under a cover (v1.1) the manual is the only way to find the posts (T-F04 Remote jump points under a cover)",
+]
+partner = "Console checklist ticks <i>Manual checked ✓</i>."
+open_decisions = [
+  "Does the manual's diagram show this car's exact ground point (makes T-B05 Last black clamp → ground easier), or only the general rule?",
+]
+minimap_use = ["coil_at_gear", "hood_dead", "hood_donor", "partner_by_donor", "at_dead_passenger_door"]
+[[beat.minimap]]
+symbol = "manual"
+x = 3.05
+y = 4.0
+
+[[beat]]
+id = "T-A12"
+title = "Inspect the dead battery"
+phase = "Phase A: Safety check"
+step = "Step S05 Inspect the battery (dead battery + label)"
+lo = "LO1 Decide if it's safe"
+prev = "T-A11 Read the owner's manual"
+next = "T-A13 Check the donor battery's label"
+fpv_note = "eye height 1.7 m · close-up"
+shot = "Close-up over the grey hatchback's open engine bay: a black battery with a red-capped + terminal and a black-capped − terminal, a clean case, a label reading 12V."
+what_happens = "The trainee looks closely at the dead battery: no cracks, leaks, swelling or ice, no rotten-egg smell, and a 12 V label."
+sees_hears = [
+  "The battery case, both terminals (+ red cap, − black cap), a <i>“12 V”</i> label on top",
+  "v1: always healthy (damage comes with F02 Cracked or frozen battery, v1.1)",
+  "With F02 Cracked or frozen battery: a crack or frost, a faint haze and a hiss (the smell cue)",
+]
+does = [
+  "Move to the dead car's front; inspect the battery (T-G02 Inspect something). The label counts when it is in view during the same inspection",
+]
+done_when = [
+  "The battery and its label have been inspected",
+]
+learn = [
+  "Green outline on the battery",
+  "VO: <i>“Check the battery: no cracks, leaks or bulges, and no rotten-egg smell. And it must say 12 volts.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "No help; not checking is not a mistake (D17 Skipped safety checks)",
+  "Connecting to a damaged battery (v1.1): T-X07 M07 Jumping a damaged/frozen battery (Critical)",
+]
+partner = "Console checklist ticks <i>Dead battery inspected ✓</i>."
+open_decisions = [
+  "How is the rotten-egg smell shown: haze + hiss + the trainee's own line (<i>“Ugh, rotten eggs”</i>), or a text cue?",
+]
+minimap_use = ["coil_at_gear", "hood_dead", "hood_donor", "partner_by_donor", "at_dead_front"]
+
+[[beat]]
+id = "T-A13"
+title = "Check the donor battery's label"
+phase = "Phase A: Safety check"
+step = "Step S05 Inspect the battery (donor label)"
+lo = "LO1 Decide if it's safe"
+prev = "T-A12 Inspect the dead battery"
+next = "T-B01 Lay out the cables"
+fpv_note = "eye height 1.7 m · close-up"
+shot = "Close-up into the blue sedan's engine bay: its battery with a 12V label, terminals with red and black caps."
+what_happens = "The trainee checks that the donor battery is also 12 V."
+sees_hears = [
+  "The donor battery with a <i>“12 V”</i> label",
+]
+does = [
+  "Move to the donor's front; inspect the label (T-G02 Inspect something)",
+]
+done_when = [
+  "The label has been inspected",
+]
+learn = [
+  "Green outline on the label",
+  "VO: <i>“Both batteries must be 12 volts. Check mine too.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "No help; not checking is not a mistake (D17 Skipped safety checks)",
+]
+partner = "Console checklist ticks <i>Both 12 V ✓</i>; the console marks Phase A Safety check done when all its checks are ticked (nothing is locked)."
+minimap_use = ["coil_at_gear", "hood_dead", "hood_donor", "partner_by_donor", "at_donor_front"]
+
+# =====================================================================
+# Phase B: Connect
+# =====================================================================
+[[beat]]
+id = "T-B01"
+title = "Lay out the cables"
+phase = "Phase B: Connect"
+step = "Before S06 Red clamp → dead +"
+lo = "LO2 Connect correctly"
+prev = "T-A13 Check the donor battery's label"
+next = "T-B02 Red clamp → dead +"
+fpv_note = "eye height 1.7 m"
+shot = "Standing between the two open hoods, looking down: the red and black leads laid out on the asphalt, four clamps lying apart, none touching."
+what_happens = "The trainee carries the cable coil to the front of the cars and puts it down. It uncoils by itself with the four clamps lying apart."
+sees_hears = [
+  "The coil drops and uncoils: the two red clamps toward the cars, the two black clamps nearer the trainee, about 0.5 m apart",
+  "Sound: rubber thud, cable rattle",
+]
+does = [
+  "Pick up the coil (T-G03 Pick up, carry and put down) and put it down on the ground within 2 m of both car fronts",
+  "Web client: click or tap the ground near the fronts",
+]
+done_when = [
+  "The coil is down within reach of both batteries → laid out",
+]
+learn = [
+  "Green outline on the coil, then a green drop area between the fronts",
+  "VO: <i>“Bring the cables over and lay them out. Keep the clamps apart.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "No help; no mistake possible here (the clamps are laid out apart)",
+]
+partner = "Console checklist: <i>Cables laid out ✓</i>."
+open_decisions = [
+  "Should the trainee lay the clamps out by hand (more room for T-X02 M02 Clamps touching), or does the coil uncoil itself (as here)?",
+]
+minimap_use = ["coil_at_gear", "hood_dead", "hood_donor", "partner_by_donor", "at_donor_front"]
+
+[[beat]]
+id = "T-B02"
+title = "Red clamp → dead +"
+phase = "Phase B: Connect"
+step = "Step S06 Red clamp → dead battery +"
+lo = "LO2 Connect correctly"
+prev = "T-B01 Lay out the cables"
+next = "T-B03 Red clamp → donor +"
+fpv_note = "eye height 1.7 m"
+shot = "Looking down into the grey hatchback's engine bay, a gloved hand holding a red clamp with open jaws just above the battery's + terminal (red cap, plus sign)."
+what_happens = "The trainee takes a red clamp and attaches it to the dead battery's + terminal."
+sees_hears = [
+  "Terminals marked + / − with red / black caps; a cap flips open when a clamp comes near",
+  "Sound: clamp snap",
+]
+does = [
+  "Pick up either red clamp (T-G03 Pick up, carry and put down)",
+  "Attach it to the dead battery's + (T-G04 Attach or remove a clamp)",
+]
+done_when = [
+  "A red clamp is on the dead battery's +",
+]
+learn = [
+  "Green outline on a red clamp, then on the dead + terminal",
+  "VO: <i>“Red goes on plus. Start with your battery, the dead one.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "Red on a − terminal: T-X01 M01 Reversed polarity (Critical, −50 on LO2 Connect correctly)",
+  "Clamps of opposite colour touching while any is attached: T-X02 M02 Clamps touching (Critical)",
+  "Picked up without full PPE: T-X09 M09 Not prepared (Minor)",
+  "Out of order (e.g. black first): no mistake defined (see open decision)",
+]
+partner = "Console shows the connection: <i>Red → dead + ✓</i>."
+open_decisions = [
+  "Connecting out of order (e.g. black first) has no mistake in the catalogue. Add one (e.g. M14 Wrong connect order), or show it only in the debrief's path comparison?",
+]
+minimap_use = ["hood_dead", "hood_donor", "clamps_laid", "partner_by_donor", "at_dead_front"]
+
+[[beat]]
+id = "T-B03"
+title = "Red clamp → donor +"
+phase = "Phase B: Connect"
+step = "Step S07 Other red clamp → donor battery +"
+lo = "LO2 Connect correctly"
+prev = "T-B02 Red clamp → dead +"
+next = "T-B04 Black clamp → donor −"
+fpv_note = "eye height 1.7 m"
+shot = "Looking into the blue sedan's engine bay, a red clamp in hand above the battery's + terminal; the red lead runs across the gap to the grey hatchback's battery."
+what_happens = "The trainee takes the other red clamp and attaches it to the donor battery's + terminal."
+sees_hears = [
+  "The red lead (3.5 m) reaches across the gap between the cars",
+  "Sound: clamp snap",
+]
+does = [
+  "Pick up the free red clamp; attach it to the donor battery's + (T-G04 Attach or remove a clamp)",
+]
+done_when = [
+  "The other red clamp is on the donor battery's +",
+]
+learn = [
+  "Green outline on the free red clamp, then on the donor + terminal",
+  "VO: <i>“Other red end on my battery's plus.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "Red on a − terminal: T-X01 M01 Reversed polarity (Critical)",
+  "Clamps touching: T-X02 M02 Clamps touching (Critical)",
+]
+partner = "Console: <i>Red → donor + ✓</i>."
+minimap_use = ["hood_dead", "hood_donor", "c1", "partner_by_donor", "at_donor_front"]
+
+[[beat]]
+id = "T-B04"
+title = "Black clamp → donor −"
+phase = "Phase B: Connect"
+step = "Step S08 Black clamp → donor battery −"
+lo = "LO2 Connect correctly"
+prev = "T-B03 Red clamp → donor +"
+next = "T-B05 Last black clamp → ground"
+fpv_note = "eye height 1.7 m"
+shot = "The blue sedan's engine bay with a red clamp on the + terminal; a gloved hand bringing a black clamp to the − terminal (black cap, minus sign)."
+what_happens = "The trainee takes a black clamp and attaches it to the donor battery's − terminal."
+sees_hears = [
+  "Sound: clamp snap",
+]
+does = [
+  "Pick up either black clamp; attach it to the donor battery's − (T-G04 Attach or remove a clamp)",
+]
+done_when = [
+  "A black clamp is on the donor battery's −",
+]
+learn = [
+  "Green outline on a black clamp, then on the donor − terminal",
+  "VO: <i>“Now black, on my battery's minus.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "Black on a + terminal: T-X01 M01 Reversed polarity (Critical)",
+  "Clamps touching: T-X02 M02 Clamps touching (Critical)",
+]
+partner = "Console: <i>Black → donor − ✓</i>."
+minimap_use = ["hood_dead", "hood_donor", "c2", "partner_by_donor", "at_donor_front"]
+
+[[beat]]
+id = "T-B05"
+title = "Last black clamp → ground"
+phase = "Phase B: Connect"
+step = "Step S09 Last black clamp → unpainted metal on the dead car"
+lo = "LO2 Connect correctly"
+prev = "T-B04 Black clamp → donor −"
+next = "T-B06 Check the cable route"
+fpv_note = "eye height 1.7 m"
+shot = "The grey hatchback's engine bay: an unpainted metal bracket on the engine block about 0.8 m from the battery, a gloved hand bringing the last black clamp to it."
+what_happens = "The trainee attaches the last black clamp to a bare metal point on the dead car's engine, away from the battery."
+sees_hears = [
+  "Valid ground: the bare metal bracket on the engine block, 0.8 m from the battery",
+  "A small spark on contact is normal: it's the last connection, which is why it's made away from the battery",
+  "Sound: snap + a tiny crackle",
+]
+does = [
+  "Pick up the free black clamp; attach it to unpainted metal (T-G04 Attach or remove a clamp)",
+]
+done_when = [
+  "The last black clamp is on unpainted metal on the dead car",
+]
+learn = [
+  "Green outline on the bracket",
+  "VO: <i>“Last one: bare metal on your engine, away from the battery. Not the minus terminal.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "On the dead battery's −: T-X03 M03 Last clamp on the dead battery's − (Major)",
+  "On paint (fender, strut tower): T-X04 M04 Ground on painted metal (Major)",
+  "On the fuel line: T-X10 M10 Ground on a fuel line (Critical)",
+  "On the fan, belt or pulley: T-X11 M11 Ground on a moving part (Critical, fires when the engine starts)",
+  "On a + terminal: T-X01 M01 Reversed polarity (Critical)",
+]
+partner = "Console: <i>Black → ground ✓</i>; Phase B Connect done."
+open_decisions = [
+  "Valid ground points: one bare bracket (as here), or any unpainted metal (more realistic, harder to build and to teach)?",
+]
+minimap_use = ["hood_dead", "hood_donor", "c3", "partner_by_donor", "at_dead_front"]
+
+[[beat]]
+id = "T-B06"
+title = "Check the cable route"
+phase = "Phase B: Connect"
+step = "Rule for every connection: cables clear of the fan and belts"
+lo = "LO2 Connect correctly"
+prev = "T-B05 Last black clamp → ground"
+next = "T-C01 Ask the partner to start the donor"
+fpv_note = "eye height 1.7 m"
+shot = "The grey hatchback's engine bay with all four clamps on; the red and black leads draped over the front edge, clear of the radiator fan and the drive belt."
+what_happens = "Before any engine runs, the trainee makes sure no cable hangs near the fan or belts."
+sees_hears = [
+  "The leads run over the front of both engine bays",
+  "The fan and belts are at the front of the dead car's engine",
+]
+does = [
+  "Inspect the route (T-G02 Inspect something)",
+  "To move a lead: VR: grab it mid-way and lift it clear; web: click or tap the lead → <i>Move clear</i>",
+]
+done_when = [
+  "No cable is inside the fan and belt zone (checked whenever an engine runs)",
+]
+learn = [
+  "The fan and belt zone shows as a red-hatched volume; a cable inside it is outlined red",
+  "VO: <i>“Keep the cables away from the fan and belts. They can catch.”</i>",
+]
+practice = [
+  "No zone shown; a hint plays the Learn VO",
+]
+check = [
+  "A cable in the zone while an engine runs: T-X13 M13 Cable near the fan or belts (Major)",
+]
+partner = "Console shows live: <i>Cables clear</i> (green) or <i>Cable near fan</i> (orange)."
+open_decisions = [
+  "Cable physics: do the leads drape freely (so they can end up in the zone by chance), or snap to fixed routes?",
+]
+minimap_use = ["hood_dead", "hood_donor", "c4", "fan_zone", "partner_by_donor", "at_dead_front"]
+
+# =====================================================================
+# Phase C: Start
+# =====================================================================
+[[beat]]
+id = "T-C01"
+title = "Ask the partner to start the donor"
+phase = "Phase C: Start"
+step = "Step S10 Start the donor (ask)"
+lo = "LO3 Start correctly"
+prev = "T-B06 Check the cable route"
+next = "T-C02 Wait for the donor to charge"
+fpv_note = "eye height 1.7 m"
+shot = "The neighbour by the blue sedan's front corner, turned toward the viewer; a floating menu next to them with the button Start your engine."
+what_happens = "With all four clamps on, the trainee asks the partner to start the donor car's engine."
+sees_hears = [
+  "Request menu (T-G05 Ask the partner) with <i>Start your engine</i>",
+  "The partner gets in the donor and starts it: starter whirr, engine catches, steady idle",
+  "A clock appears above the donor's hood (T-G07 Compressed wait)",
+]
+does = [
+  "Ask the partner → <i>Start your engine</i>",
+]
+done_when = [
+  "The donor engine is running",
+]
+learn = [
+  "Green outline on the partner; the request is highlighted",
+  "VO: <i>“All four on. Now ask me to start my car first.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "Asked before all four clamps are on: the partner declines (<i>“Cables first?”</i>); not a mistake, logged for the debrief",
+]
+partner = "Human partner: the request pops up → <i>Start engine</i> → their avatar gets in and starts the car (animation). Scripted partner: <i>“Starting it now.”</i>, then the same."
+minimap_use = ["hood_dead", "hood_donor", "c4", "partner_by_donor", "at_dead_front"]
+
+[[beat]]
+id = "T-C02"
+title = "Wait for the donor to charge"
+phase = "Phase C: Start"
+step = "Step S10 Start the donor (let it run 3–5 min)"
+lo = "LO3 Start correctly"
+prev = "T-C01 Ask the partner to start the donor"
+next = "T-C03 Sit in the dead car"
+fpv_note = "eye height 1.7 m"
+shot = "Both hoods up, cables connected, the blue sedan idling with light exhaust vapour in the cool evening air; a clock above its hood at 1:20."
+what_happens = "The donor runs for 3–5 minutes (compressed) to put some charge into the dead battery."
+sees_hears = [
+  "The donor idling, exhaust vapour",
+  "The clock above the donor's hood (T-G07 Compressed wait)",
+  "The partner gets out and stands at the donor's front",
+]
+does = [
+  "Wait (3 sim minutes = 15 s); the trainee can go to the dead car's driver door meanwhile",
+]
+done_when = [
+  "The donor has run at least 2 sim minutes when the first crank starts (3–5 is what's taught)",
+]
+learn = [
+  "The clock's target is 3:00; the ring turns green",
+  "VO: <i>“Give it three to five minutes.”</i> … <i>“That's three. Now try yours.”</i>",
+]
+practice = [
+  "The partner calls <i>“Two minutes.”</i> and <i>“Three minutes.”</i>",
+]
+check = [
+  "No target shown; cranking before 2:00 has no mistake yet (see open decision)",
+]
+partner = "Human partner: countdown on the console; nothing to do. Scripted partner: the time lines."
+open_decisions = [
+  "Cranking before the donor has run 2 minutes, or before it is started at all, has no mistake in the catalogue. Extend M12 Cranking too long or too soon to cover it?",
+]
+minimap_use = ["hood_dead", "hood_donor", "c4", "engine_donor", "partner_front", "at_dead_front"]
+
+[[beat]]
+id = "T-C03"
+title = "Sit in the dead car"
+phase = "Phase C: Start"
+step = "Step S11 Start the dead car (get in)"
+lo = "LO3 Start correctly"
+prev = "T-C02 Wait for the donor to charge"
+next = "T-C04 Crank the dead car"
+fpv_note = "seated eye height 1.2 m"
+shot = "From the grey hatchback's driver seat: steering wheel, key in the ignition, the raised hood filling most of the windscreen."
+what_happens = "The trainee opens the dead car's driver door and sits in the driver's seat."
+sees_hears = [
+  "Seated view: steering wheel, key at OFF, the raised hood through the windscreen",
+  "VR: seated; the play space is pinned to the seat (no walking while seated)",
+]
+does = [
+  "<b>VR:</b> open the door (handle), then touch the seat → seated",
+  "<b>Web client:</b> click or tap the open door → seated",
+  "Leaving: VR: touch the door frame; web: <i>Get out</i> button",
+]
+done_when = [
+  "Seated",
+]
+learn = [
+  "Green ring at the driver door, then an outline on the seat",
+  "VO: <i>“Get in. Short tries only.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "No help; no mistake possible here",
+]
+partner = "Console: <i>Trainee in the driver's seat</i>."
+open_decisions = [
+  "VR comfort: does getting in fade to black for 0.3 s, or move instantly?",
+]
+minimap_use = ["hood_dead", "hood_donor", "c4", "engine_donor", "partner_front", "at_dead_driver_door"]
+
+[[beat]]
+id = "T-C04"
+title = "Crank the dead car"
+phase = "Phase C: Start"
+step = "Step S11 Start the dead car (crank ≤ 5 s)"
+lo = "LO3 Start correctly"
+prev = "T-C03 Sit in the dead car (or T-C05 Wait before the next try)"
+next = "T-C07 Let both cars run connected (it starts) or T-C05 Wait before the next try (it doesn't)"
+fpv_note = "seated eye height 1.2 m · close-up"
+shot = "Close-up from the driver's seat: a gloved hand turning the key in the ignition; dashboard lights lit."
+what_happens = "The trainee turns the key and holds it to crank the engine, for no more than 5 seconds."
+sees_hears = [
+  "The dashboard lights up when the key turns",
+  "The starter sound while held; the engine catches or not",
+  "No crank timer outside Learn: the trainee judges 5 s",
+  "Outcome: Learn always starts on the first try (after 2 s of cranking). Practice and Check: 1 session in 3 needs a second try",
+]
+does = [
+  "<b>VR:</b> grab the key, twist and hold; let go to stop",
+  "<b>Web client:</b> press and hold the key (mouse button or finger); release to stop",
+]
+done_when = [
+  "The engine starts → T-C07 Let both cars run connected",
+  "Released without a start → T-C05 Wait before the next try (3rd failure → T-C06 Stop after three failed tries)",
+]
+learn = [
+  "A ring around the key fills over 5 s",
+  "VO: <i>“Turn and hold, but no more than five seconds.”</i>",
+]
+practice = [
+  "No ring; a hint plays the Learn VO",
+]
+check = [
+  "Held over 5 s: T-X12 M12 Cranking too long or too soon (Minor)",
+  "Not all four clamps on: T-X06 M06 Starting before all clamps are attached (Minor)",
+  "Ground on paint: no crank at all (T-X04 M04 Ground on painted metal)",
+  "Ground on a moving part: T-X11 M11 Ground on a moving part fires when it starts",
+  "Cable in the fan zone: T-X13 M13 Cable near the fan or belts",
+]
+partner = "Console: try 1 of 3 with the crank length live. Scripted partner: <i>“Come on…”</i> while cranking."
+open_decisions = [
+  "Practice and Check: should 1 session in 3 need a second try (as here), so the wait rule is practised in v1 without faults?",
+]
+minimap_use = ["hood_dead", "hood_donor", "c4", "engine_donor", "partner_front", "in_dead_seat"]
+
+[[beat]]
+id = "T-C05"
+title = "Wait before the next try"
+phase = "Phase C: Start"
+step = "Step S11 Start the dead car (wait ≥ 2 min)"
+lo = "LO3 Start correctly"
+prev = "T-C04 Crank the dead car"
+next = "T-C04 Crank the dead car (next try)"
+fpv_note = "seated eye height 1.2 m"
+shot = "From the driver's seat, the raised hood through the windscreen and a clock floating above it at 0:40; the dashboard dim."
+what_happens = "The engine didn't start. The trainee waits at least 2 minutes (compressed) before cranking again."
+sees_hears = [
+  "The engine silent; the dashboard dims",
+  "A clock above the dead car's hood (T-G07 Compressed wait)",
+  "Learn and Practice: the partner says <i>“Didn't catch. Give it a couple of minutes.”</i>",
+]
+does = [
+  "Wait (2 sim minutes = 10 s), then crank again",
+]
+done_when = [
+  "At least 2 sim minutes have passed and the next crank starts → T-C04 Crank the dead car (try 2 or 3)",
+]
+learn = [
+  "The clock's target is 2:00; the ring turns green",
+  "VO: <i>“Wait two minutes between tries. It lets my car charge yours.”</i>",
+]
+practice = [
+  "No target shown; a hint plays the Learn VO",
+]
+check = [
+  "Cranking again before 2:00: T-X12 M12 Cranking too long or too soon (Minor)",
+]
+partner = "Console: countdown to 2:00."
+minimap_use = ["hood_dead", "hood_donor", "c4", "engine_donor", "partner_front", "in_dead_seat"]
+
+[[beat]]
+id = "T-C06"
+title = "Stop after three failed tries"
+phase = "Phase C: Start"
+step = "Step S11 Start the dead car (stop after 3)"
+lo = "LO3 Start correctly"
+prev = "T-C04 Crank the dead car (3rd failed try)"
+next = "T-C04 Crank the dead car (after a fix)"
+fpv_note = "eye height 1.7 m"
+shot = "Standing at the grey hatchback's open hood, looking at the clamps; the black clamp sits on a painted part of the inner fender."
+what_happens = "Three tries failed. The trainee stops cranking and checks the connections. In v1 this happens only when the ground clamp is on paint (M04 Ground on painted metal); in v1.1 also with F01 Corroded terminal or F03 Weak donor."
+sees_hears = [
+  "Partner: <i>“That's three. Let's stop and check the cables.”</i>",
+  "The clamps can be inspected and moved",
+]
+does = [
+  "Get out; inspect the clamps (T-G02 Inspect something); fix the problem (e.g. move the ground clamp to bare metal, T-G04 Attach or remove a clamp)",
+  "Then crank again; the try count resets after a fix",
+]
+done_when = [
+  "A connection has been changed (the try count resets)",
+]
+learn = [
+  "The faulty clamp gets a red outline; the VO explains the cause",
+]
+practice = [
+  "A hint names the faulty clamp",
+]
+check = [
+  "No help",
+  "A fourth try without a fix: no mistake defined yet (see open decision)",
+]
+partner = "Human partner: the console shows <i>3 failed tries</i> and the likely cause (e.g. <i>Ground on paint</i>)."
+open_decisions = [
+  "A fourth try without a fix has no mistake in the catalogue. Extend M12 Cranking too long or too soon, or add a new mistake?",
+]
+minimap_use = ["hood_dead", "hood_donor", "c4", "engine_donor", "partner_front", "at_dead_front"]
+
+[[beat]]
+id = "T-C07"
+title = "Let both cars run connected"
+phase = "Phase C: Start"
+step = "Step S12 Run connected"
+lo = "LO3 Start correctly"
+prev = "T-C04 Crank the dead car"
+next = "T-D01 Black clamp off the ground"
+fpv_note = "seated eye height 1.2 m"
+shot = "From the driver's seat of the grey hatchback, engine running, dashboard lit, the raised hood through the windscreen with a clock above it at 0:30."
+what_happens = "The dead car's engine is running. Both cars keep running, still connected, for a few minutes (compressed)."
+sees_hears = [
+  "The engine catches: rough, then a steady idle; the dashboard lights",
+  "Partner: <i>“It's alive!”</i>",
+  "A clock above the dead car's hood (T-G07 Compressed wait)",
+]
+does = [
+  "Get out and wait (2 sim minutes = 10 s); leave the clamps on",
+]
+done_when = [
+  "Both engines have run connected for 2 sim minutes",
+]
+learn = [
+  "The clock's target is 2:00",
+  "VO: <i>“Leave both running and connected for a couple of minutes.”</i>",
+]
+practice = [
+  "No target shown; a hint plays the Learn VO",
+]
+check = [
+  "Removing a clamp before 2:00: no mistake defined; S12 Run connected is shown as not done in the debrief",
+]
+partner = "Console: <i>Started on try N</i>; countdown."
+open_decisions = [
+  "Removing clamps before the run time is up has no mistake in the catalogue. Is “S12 Run connected not done” in the debrief enough?",
+]
+minimap_use = ["hood_dead", "hood_donor", "c4", "engine_donor", "engine_dead", "partner_front", "in_dead_seat"]
+
+# =====================================================================
+# Phase D: Disconnect
+# =====================================================================
+[[beat]]
+id = "T-D01"
+title = "Black clamp off the ground"
+phase = "Phase D: Disconnect"
+step = "Step S13 Black clamp off the ground (dead car)"
+lo = "LO4 Disconnect safely"
+prev = "T-C07 Let both cars run connected"
+next = "T-D02 Black clamp off donor −"
+fpv_note = "eye height 1.7 m"
+shot = "The running grey hatchback's engine bay: the black clamp on the bare bracket, the drive belt spinning nearby; a gloved hand reaching for the clamp."
+what_happens = "With both engines running, the trainee removes the black clamp from the dead car's engine first."
+sees_hears = [
+  "The fan and belts are moving: keep hands and cables clear",
+  "Sound: both engines idling; the clamp releases with a clack",
+]
+does = [
+  "Remove the clamp from the ground point (T-G04 Attach or remove a clamp) and put it down on the ground (T-G03 Pick up, carry and put down)",
+]
+done_when = [
+  "The black clamp is off the ground point",
+]
+learn = [
+  "Green outline on the ground clamp",
+  "VO: <i>“Now in reverse. Black off the metal first.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "Any other clamp first: T-X08 M08 Wrong disconnect order (Major)",
+  "The free clamp touching a clamp of the other colour: T-X02 M02 Clamps touching (Critical)",
+]
+partner = "Console: <i>Black off ground ✓</i>."
+minimap_use = ["hood_dead", "hood_donor", "c4", "engine_donor", "engine_dead", "partner_front", "at_dead_front"]
+
+[[beat]]
+id = "T-D02"
+title = "Black clamp off donor −"
+phase = "Phase D: Disconnect"
+step = "Step S14 Black clamp off donor −"
+lo = "LO4 Disconnect safely"
+prev = "T-D01 Black clamp off the ground"
+next = "T-D03 Red clamp off donor +"
+fpv_note = "eye height 1.7 m"
+shot = "The running blue sedan's engine bay: black clamp on the − terminal, red clamp on the +; a gloved hand on the black clamp."
+what_happens = "The trainee removes the black clamp from the donor battery's −."
+sees_hears = [
+  "Sound: engines idling; clamp clack",
+]
+does = [
+  "Remove it and put it down away from the other clamps",
+]
+done_when = [
+  "The black clamp is off the donor −",
+]
+learn = [
+  "Green outline on the clamp",
+  "VO: <i>“Then black off my minus.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "Wrong order: T-X08 M08 Wrong disconnect order (Major)",
+  "Clamps touching: T-X02 M02 Clamps touching (Critical)",
+]
+partner = "Console: <i>Black off donor − ✓</i>."
+minimap_use = ["hood_dead", "hood_donor", "d1", "engine_donor", "engine_dead", "partner_front", "at_donor_front"]
+
+[[beat]]
+id = "T-D03"
+title = "Red clamp off donor +"
+phase = "Phase D: Disconnect"
+step = "Step S15 Red clamp off donor +"
+lo = "LO4 Disconnect safely"
+prev = "T-D02 Black clamp off donor −"
+next = "T-D04 Red clamp off dead +"
+fpv_note = "eye height 1.7 m"
+shot = "The blue sedan's engine bay with only the red clamp left on the + terminal; a gloved hand on it."
+what_happens = "The trainee removes the red clamp from the donor battery's +."
+sees_hears = [
+  "Sound: engines idling; clamp clack",
+]
+does = [
+  "Remove it and put it down away from the black clamps",
+]
+done_when = [
+  "The red clamp is off the donor +",
+]
+learn = [
+  "Green outline on the clamp",
+  "VO: <i>“Red off my plus.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "Wrong order: T-X08 M08 Wrong disconnect order (Major)",
+  "Clamps touching: T-X02 M02 Clamps touching (Critical)",
+]
+partner = "Console: <i>Red off donor + ✓</i>."
+minimap_use = ["hood_dead", "hood_donor", "d2", "engine_donor", "engine_dead", "partner_front", "at_donor_front"]
+
+[[beat]]
+id = "T-D04"
+title = "Red clamp off dead +"
+phase = "Phase D: Disconnect"
+step = "Step S16 Red clamp off dead +"
+lo = "LO4 Disconnect safely"
+prev = "T-D03 Red clamp off donor +"
+next = "T-D05 Procedure complete"
+fpv_note = "eye height 1.7 m"
+shot = "The running grey hatchback's engine bay with the last red clamp on the battery's + terminal; a gloved hand on it."
+what_happens = "The trainee removes the last clamp, the red one on the dead battery's +. The revived engine keeps running."
+sees_hears = [
+  "Sound: engines idling; clamp clack",
+]
+does = [
+  "Remove it and put it down",
+]
+done_when = [
+  "All four clamps are off",
+]
+learn = [
+  "Green outline on the clamp",
+  "VO: <i>“And last, red off your plus. Keep the clamps apart.”</i>",
+]
+practice = [
+  "No help; a hint plays the Learn VO",
+]
+check = [
+  "Clamps touching: T-X02 M02 Clamps touching (Critical)",
+]
+partner = "Console: <i>Red off dead + ✓</i>; Phase D Disconnect done."
+minimap_use = ["hood_dead", "hood_donor", "d3", "engine_donor", "engine_dead", "partner_front", "at_dead_front"]
+
+[[beat]]
+id = "T-D05"
+title = "Procedure complete"
+phase = "Phase D: Disconnect"
+step = "After S16 Red clamp off dead +"
+lo = "LO5 Aftercare (told here, not practised)"
+prev = "T-D04 Red clamp off dead +"
+next = "T-E01 Post-quiz"
+fpv_note = "eye height 1.7 m"
+shot = "Both hoods up, the grey hatchback running, the cables lying on the asphalt, the neighbour giving a thumbs-up."
+what_happens = "All clamps are off and the revived engine is running. The partner gives the aftercare advice and the scenario ends."
+sees_hears = [
+  "Partner: <i>“Nice work. Drive it for twenty minutes or so, not just idling, and get the battery tested.”</i>",
+  "Then a 1 s fade; the trainee is placed back at the gear spot facing the cars",
+]
+does = [
+  "Nothing",
+]
+done_when = [
+  "The line has ended (about 6 s) → T-E01 Post-quiz",
+]
+learn = [
+  "Same in every mode",
+]
+practice = [
+  "Same in every mode",
+]
+check = [
+  "Same in every mode",
+]
+partner = "Human partner: their console shows <i>Procedure complete</i>."
+open_decisions = [
+  "End when the last clamp is off (as here), or also require closing both hoods?",
+]
+minimap_use = ["hood_dead", "hood_donor", "clamps_laid", "engine_dead", "partner_front", "at_dead_front"]
+
+# =====================================================================
+# After the scenario
+# =====================================================================
+[[beat]]
+id = "T-E01"
+title = "Post-quiz"
+phase = "After the scenario"
+step = "After the procedure"
+lo = "All objectives (Q5 After the jump is the only measure of LO5 Aftercare)"
+prev = "T-D05 Procedure complete"
+next = "T-E02 Debrief"
+fpv_note = "eye height 1.7 m · panel"
+shot = "The floating panel in front of the two cars, question 5/5, The car started and the cables are off. What should you do now?, with four answer buttons and no skip button."
+what_happens = "The same 5 questions as the pre-quiz. Required, no skip."
+sees_hears = [
+  "One question at a time; no <i>Skip</i>",
+  "No right / wrong feedback here: the debrief shows it",
+]
+does = [
+  "Answer each question (VR: poke or point; web: click or tap)",
+]
+done_when = [
+  "All 5 answered → T-E02 Debrief",
+]
+learn = [
+  "Same in every mode",
+]
+practice = [
+  "Same in every mode",
+]
+check = [
+  "Same in every mode",
+]
+partner = "Human partner: sees <i>“Trainee is taking the post-quiz (2/5)”</i>. The anonymous session record is uploaded when the quiz ends."
+minimap_use = ["clamps_laid", "hood_dead", "hood_donor", "engine_dead", "partner_front", "panel", "at_start"]
+
+[[beat]]
+id = "T-E02"
+title = "Debrief"
+phase = "After the scenario"
+step = "After the procedure"
+lo = "All objectives"
+prev = "T-E01 Post-quiz"
+next = "T-E03 Real-world card"
+fpv_note = "eye height 1.7 m · panel"
+shot = "A larger floating panel with five score bars, one per learning objective, a list of two mistakes with short why lines, and a pre vs post quiz score 2/5 → 5/5."
+what_happens = "The results: a score per objective, every mistake with its why-card, the trainee's path next to the ideal one, and the quiz before vs after."
+sees_hears = [
+  "Scores 0–100 for LO1 Decide if it's safe to LO4 Disconnect safely; LO5 Aftercare shows the Q5 After the jump answer",
+  "Mistakes: time · what happened · why · objective",
+  "Path: the ideal steps (S01 Put on PPE to S16 Red clamp off dead +) next to the trainee's order; skipped checks greyed",
+  "Quiz: pre vs post score with the right answers",
+]
+does = [
+  "Scroll (VR: thumbstick or drag; web: scroll or swipe), then <i>Continue</i>",
+]
+done_when = [
+  "<i>Continue</i> → T-E03 Real-world card",
+]
+learn = [
+  "Scores show <i>Not scored (Learn)</i>; mistakes and the path are still listed",
+]
+practice = [
+  "Scores + <i>Hints used: N</i>",
+]
+check = [
+  "Scores; failed steps marked; why-cards for every mistake",
+  "After a correct refusal under F02 Cracked or frozen battery (v1.1): LO1 Decide if it's safe = 100, the others <i>not applicable</i>",
+]
+partner = "Human partner: the same debrief on their console, plus the room code (for the trainer dashboard)."
+open_decisions = [
+  "VR debrief: one scrolling panel, or pages (Scores · Mistakes · Path · Quiz)?",
+]
+minimap_use = ["clamps_laid", "hood_dead", "hood_donor", "engine_dead", "partner_front", "panel", "at_start"]
+
+[[beat]]
+id = "T-E03"
+title = "Real-world card"
+phase = "After the scenario"
+step = "After the procedure"
+lo = "All objectives (LO5 Aftercare is taught here)"
+prev = "T-E02 Debrief"
+next = "T-P06 Scenario intro (play again), T-P04 Choose the mode (change mode) or T-P01 Start screen (quit)"
+fpv_note = "eye height 1.7 m · panel"
+shot = "The floating panel showing a one-page checklist with five numbered sections, red and black clamp icons with + and − symbols, and a QR code in the corner."
+what_happens = "The one-page real-world card to keep (content spec §7), with a QR code or link to open it on a phone. Then play again or quit."
+sees_hears = [
+  "The card: Check · Connect · Start · Disconnect · After, with + / − symbols as well as colour",
+  "VR: a QR code; web client: a link and <i>Download</i>",
+  "Buttons: <i>Play again</i> · <i>Change mode</i> · <i>Quit</i>",
+]
+does = [
+  "Scan the QR code with a phone (VR) or open the link (web); choose a button",
+]
+done_when = [
+  "<i>Play again</i> → T-P06 Scenario intro (no pre-quiz) · <i>Change mode</i> → T-P04 Choose the mode · <i>Quit</i> → T-P01 Start screen",
+]
+learn = [
+  "Same in every mode",
+]
+practice = [
+  "Same in every mode",
+]
+check = [
+  "Same in every mode",
+]
+partner = "Human partner: sees the same card. <i>Play again</i> restarts for both; roles stay."
+open_decisions = [
+  "Play again: skip the pre-quiz (as here, the first one is the baseline), or ask it again?",
+]
+minimap_use = ["clamps_laid", "hood_dead", "hood_donor", "engine_dead", "partner_front", "panel", "at_start"]
+
+# =====================================================================
+# Mistakes: one frame per mistake (T-X01 = M01 ... T-X13 = M13)
+# Learn / Practice follow T-G08 Mistake in Learn or Practice; Check follows T-G09 Mistake in Check.
+# =====================================================================
+[[beat]]
+id = "T-X01"
+title = "M01 Reversed polarity"
+phase = "Mistakes (one frame per mistake)"
+step = "S06 Red clamp → dead + to S09 Black clamp → unpainted metal"
+lo = "LO2 Connect correctly · Critical"
+prev = "T-B02 Red clamp → dead + to T-B05 Last black clamp → ground"
+next = "Back to the same step"
+fpv_note = "eye height 1.7 m"
+shot = "Close-up of the grey hatchback's battery: a red clamp on the minus terminal, a bright spark; through the windscreen the dashboard flickers."
+what_happens = "A red clamp goes on a − terminal, or a black clamp on a + terminal."
+sees_hears = [
+  "Spark at the terminal; the dead car's dashboard flickers; a blown-fuse warning light",
+  "Sound: sharp crack, buzzing",
+  "Partner: <i>“Whoa, wrong terminal!”</i>",
+]
+does = [
+  "Learn / Practice: read the card, <i>Got it</i> (T-G08 Mistake in Learn or Practice)",
+  "Check: carry on (T-G09 Mistake in Check)",
+]
+done_when = [
+  "Learn / Practice: card dismissed; the clamp is back in hand",
+  "Check: 3 s later the clamp is back in hand; the step is marked failed",
+]
+learn = [
+  "Play pauses on the why-card: <i>“Reversed polarity can blow fuses and damage the car's electronics: the ECU, the alternator and the battery.”</i>",
+]
+practice = [
+  "Same card; −50 on LO2 Connect correctly",
+]
+check = [
+  "No card; −50 on LO2 Connect correctly; the card is in the debrief",
+]
+partner = "Console: <i>M01 Reversed polarity · Critical</i>. Scripted partner: the line above."
+minimap_use = ["hood_dead", "hood_donor", "partner_by_donor", "at_dead_front"]
+[[beat.minimap]]
+symbol = "clamp_red"
+x = 3.9
+y = 5.95
+[[beat.minimap]]
+symbol = "tag"
+label = "spark"
+x = 3.9
+y = 6.35
+
+[[beat]]
+id = "T-X02"
+title = "M02 Clamps touching"
+phase = "Mistakes (one frame per mistake)"
+step = "Any connect or disconnect step"
+lo = "LO2 Connect correctly / LO4 Disconnect safely · Critical"
+prev = "Any connect or disconnect frame"
+next = "Back to the same step"
+fpv_note = "eye height 1.7 m"
+shot = "Between the car fronts: a red clamp and a black clamp touching in mid-air, a big shower of sparks, the metal jaws glowing orange."
+what_happens = "Two clamps of opposite colour touch while any clamp is attached."
+sees_hears = [
+  "A big spark and a hiss; the clamp jaws glow orange",
+  "Partner shouts: <i>“Keep them apart!”</i>",
+]
+does = [
+  "Learn / Practice: read the card, <i>Got it</i>",
+  "Check: carry on",
+]
+done_when = [
+  "Learn / Practice: card dismissed; the clamps are apart, the held one back in hand",
+  "Check: 3 s later the clamps are apart; the step is marked failed",
+]
+learn = [
+  "Play pauses on the why-card: <i>“This short-circuits the battery: a huge current, heat and molten metal. It can burn you or make the battery explode.”</i>",
+  "Missing PPE adds a line to the card (content spec §3)",
+]
+practice = [
+  "Same card; −50 on the phase's objective (LO2 Connect correctly or LO4 Disconnect safely)",
+]
+check = [
+  "No card; −50; the card is in the debrief",
+]
+partner = "Console: <i>M02 Clamps touching · Critical</i>. Scripted partner: the shout."
+minimap_use = ["hood_dead", "hood_donor", "partner_by_donor", "at_front_centre"]
+[[beat.minimap]]
+symbol = "clamp_red"
+x = 4.2
+y = 5.95
+[[beat.minimap]]
+symbol = "clamp_red"
+x = 4.92
+y = 7.2
+[[beat.minimap]]
+symbol = "clamp_black"
+x = 5.08
+y = 7.2
+[[beat.minimap]]
+symbol = "clamp_black"
+x = 5.4
+y = 7.55
+[[beat.minimap]]
+symbol = "tag"
+label = "spark"
+x = 5.0
+y = 6.85
+
+[[beat]]
+id = "T-X03"
+title = "M03 Last clamp on the dead battery's −"
+phase = "Mistakes (one frame per mistake)"
+step = "Step S09 Black clamp → unpainted metal"
+lo = "LO2 Connect correctly · Major"
+prev = "T-B05 Last black clamp → ground"
+next = "T-B05 Last black clamp → ground (move the clamp)"
+fpv_note = "eye height 1.7 m"
+shot = "Close-up of the grey hatchback's battery with a red clamp on + and a black clamp just placed on −; a small spark at the minus terminal and a faint shimmer above the battery."
+what_happens = "The last black clamp goes on the dead battery's − terminal instead of bare metal."
+sees_hears = [
+  "A small spark at the terminal",
+  "A hydrogen-hazard callout above the battery for 3 s: <i>“Hydrogen gas”</i>",
+]
+does = [
+  "Move the clamp to unpainted metal; nothing is undone for a Major mistake",
+]
+done_when = [
+  "Learn / Practice: the side card has faded",
+  "All modes: the trainee moves the clamp themselves (T-B05 Last black clamp → ground)",
+]
+learn = [
+  "Side card for 8 s: <i>“Batteries give off hydrogen gas. The last connection sparks, so make it away from the battery.”</i>",
+]
+practice = [
+  "Same card; −25 on LO2 Connect correctly",
+]
+check = [
+  "No card or callout; −25; the card is in the debrief",
+]
+partner = "Console: <i>M03 Last clamp on the dead battery's − · Major</i>."
+open_decisions = [
+  "The hydrogen callout is not diegetic. Keep it in Check mode, or show only the spark?",
+]
+minimap_use = ["hood_dead", "hood_donor", "c3", "partner_by_donor", "at_dead_front"]
+[[beat.minimap]]
+symbol = "clamp_black"
+x = 3.9
+y = 5.95
+
+[[beat]]
+id = "T-X04"
+title = "M04 Ground on painted metal"
+phase = "Mistakes (one frame per mistake)"
+step = "Step S09 Black clamp → unpainted metal"
+lo = "LO2 Connect correctly · Major"
+prev = "T-B05 Last black clamp → ground"
+next = "T-C04 Crank the dead car (it won't crank) → T-C06 Stop after three failed tries"
+fpv_note = "eye height 1.7 m"
+shot = "The grey hatchback's engine bay: the black clamp on the painted grey inner fender instead of the bare bracket; no spark."
+what_happens = "The last black clamp goes on a painted surface (fender, strut tower, bodywork). The circuit isn't completed."
+sees_hears = [
+  "Nothing at first: no spark on contact",
+  "When cranking: a click, no crank (T-C04 Crank the dead car)",
+]
+does = [
+  "Crank, notice nothing happens, check the clamps and move the ground clamp to bare metal",
+]
+done_when = [
+  "The clamp is moved to unpainted metal",
+]
+learn = [
+  "At the first failed crank, a side card: <i>“Paint insulates, so the circuit isn't completed.”</i>, and the clamp gets a red outline",
+]
+practice = [
+  "The card at the first failed crank; −25 on LO2 Connect correctly",
+]
+check = [
+  "No card; −25 logged when the clamp goes on paint; the card is in the debrief",
+]
+partner = "Console: <i>M04 Ground on painted metal · Major</i>."
+minimap_use = ["hood_dead", "hood_donor", "c3", "partner_by_donor", "at_dead_front"]
+[[beat.minimap]]
+symbol = "clamp_black"
+x = 2.95
+y = 6.25
+[[beat.minimap]]
+symbol = "tag"
+label = "on paint"
+x = 2.6
+y = 6.75
+
+[[beat]]
+id = "T-X05"
+title = "M05 Cars touching"
+phase = "Mistakes (one frame per mistake)"
+step = "S02 Secure both cars (set-up), detected at the last connection"
+lo = "LO1 Decide if it's safe · Major"
+prev = "T-A04 Check the gap between the cars (set-up) / T-B05 Last black clamp → ground (detected)"
+next = "Back to the same step"
+fpv_note = "eye height 1.7 m"
+shot = "Looking along the gap between the cars: the blue sedan's left mirror pressed against the grey hatchback's right mirror; a small spark where they meet."
+what_happens = "A scenario set-up: the donor is parked with its mirror touching the dead car. If the circuit is completed while the cars touch, a stray spark jumps at the contact point. Right handling: ask the partner to move their car back."
+sees_hears = [
+  "Set-up (Practice and Check, 1 session in 4; never in Learn): the mirrors touch",
+  "When the last clamp connects with the cars touching: a stray spark at the mirrors",
+  "Right handling: <i>Move your car back</i> appears in the partner menu while the cars touch (T-G05 Ask the partner); the partner reverses 0.5 m",
+]
+does = [
+  "Right: ask the partner to move their car back before connecting",
+  "After the spark: Learn / Practice read the side card; all modes may still ask the partner to move the car",
+]
+done_when = [
+  "The cars no longer touch",
+]
+learn = [
+  "Not set up in Learn",
+]
+practice = [
+  "Side card for 8 s: <i>“Bodies touching create an unintended ground path and can arc.”</i>; −25 on LO1 Decide if it's safe",
+]
+check = [
+  "No card; −25; the card is in the debrief",
+]
+partner = "Human partner: their console marks the set-up (<i>Cars touching</i>); the move request has an <i>OK</i> button and an animation. Scripted partner: <i>“Oops, too close. I'll back up.”</i>"
+open_decisions = [
+  "Cars-touching set-up: 1 session in 4 in Practice and Check (as here)? It isn't one of the v1.1 faults, so it ships in v1.",
+]
+minimap_use = ["hood_dead", "hood_donor", "c4", "partner_by_donor", "at_dead_front"]
+[[beat.minimap]]
+symbol = "tag"
+label = "mirrors touch"
+x = 5.0
+y = 4.0
+
+[[beat]]
+id = "T-X06"
+title = "M06 Starting before all clamps are attached"
+phase = "Mistakes (one frame per mistake)"
+step = "Step S11 Start the dead car"
+lo = "LO3 Start correctly · Minor"
+prev = "T-C04 Crank the dead car"
+next = "Back to the connect step that is missing"
+fpv_note = "seated eye height 1.2 m"
+shot = "From the grey hatchback's driver seat, the key turned; the dashboard dark; through the windscreen only two clamps are on."
+what_happens = "The trainee tries to start the dead car before all four clamps are attached."
+sees_hears = [
+  "Key turns: a click, no crank",
+  "Partner: <i>“Hang on, the cables aren't all on.”</i>",
+]
+does = [
+  "Get out and finish the connections",
+]
+done_when = [
+  "Learn / Practice: the side card has faded",
+]
+learn = [
+  "Side card for 8 s: <i>“No circuit means no help. And finishing the connections with an engine running raises the spark risk.”</i>",
+]
+practice = [
+  "Same card; −10 on LO3 Start correctly",
+]
+check = [
+  "No card; −10; the card is in the debrief",
+]
+partner = "Console: <i>M06 Starting before all clamps are attached · Minor</i>. Scripted partner: the line above."
+minimap_use = ["hood_dead", "hood_donor", "c2", "partner_front", "in_dead_seat"]
+
+[[beat]]
+id = "T-X07"
+title = "M07 Jumping a damaged/frozen battery (v1.1)"
+phase = "Mistakes (one frame per mistake)"
+step = "Any connect step while F02 Cracked or frozen battery is active"
+lo = "LO1 Decide if it's safe · Critical"
+prev = "T-B02 Red clamp → dead + (with F02 Cracked or frozen battery)"
+next = "T-F02 Cracked or frozen battery (refuse) or T-E01 Post-quiz (Check: the run ends)"
+fpv_note = "eye height 1.7 m"
+shot = "Close-up of a cracked grey battery case with a red clamp on its plus terminal; a hiss of vapour and the case bulging at the side."
+what_happens = "A clamp is attached while the dead battery is cracked or frozen (F02 Cracked or frozen battery, v1.1)."
+sees_hears = [
+  "Hiss; the battery case bulges",
+  "A stop prompt: <i>“Stop. This battery is damaged.”</i>",
+]
+does = [
+  "Learn / Practice: read the card, <i>Got it</i>; then refuse (T-F02 Cracked or frozen battery)",
+  "Check: nothing; the run ends",
+]
+done_when = [
+  "Learn / Practice: card dismissed; the clamp is removed; the trainee should now refuse",
+  "Check: 3 s later the scenario ends → T-E01 Post-quiz",
+]
+learn = [
+  "Play pauses on the why-card: <i>“A cracked or frozen battery can leak acid or explode when current is forced through it.”</i>",
+]
+practice = [
+  "Same card; −50 on LO1 Decide if it's safe",
+]
+check = [
+  "No card; −50; the run ends (the battery can't be jumped); the card is in the debrief",
+]
+partner = "Console: <i>M07 Jumping a damaged/frozen battery · Critical</i>."
+open_decisions = [
+  "Check mode: does M07 Jumping a damaged/frozen battery end the run (as here) unlike other Critical mistakes?",
+]
+minimap_use = ["hood_dead", "hood_donor", "c1", "partner_by_donor", "at_dead_front"]
+[[beat.minimap]]
+symbol = "tag"
+label = "case bulges"
+x = 4.05
+y = 6.35
+
+[[beat]]
+id = "T-X08"
+title = "M08 Wrong disconnect order"
+phase = "Mistakes (one frame per mistake)"
+step = "S13 Black clamp off the ground to S16 Red clamp off dead +"
+lo = "LO4 Disconnect safely · Major"
+prev = "T-D01 Black clamp off the ground to T-D04 Red clamp off dead +"
+next = "Back to the next disconnect step"
+fpv_note = "eye height 1.7 m"
+shot = "The running grey hatchback's engine bay: a gloved hand pulling the red clamp off the + terminal while the black clamp is still on the bracket; a spark at the terminal."
+what_happens = "Clamps are removed in any order other than S13 Black clamp off the ground → S16 Red clamp off dead +."
+sees_hears = [
+  "If a red clamp comes off while a black one is still on: a spark at the terminal",
+  "Otherwise: no visible effect; it is logged",
+]
+does = [
+  "Carry on removing the rest",
+]
+done_when = [
+  "Learn / Practice: the side card has faded",
+]
+learn = [
+  "Side card for 8 s: <i>“Removing the ground first keeps the last disconnection away from the battery and avoids shorts.”</i>",
+]
+practice = [
+  "Same card; −25 on LO4 Disconnect safely",
+]
+check = [
+  "No card; −25; the card is in the debrief",
+]
+partner = "Console: <i>M08 Wrong disconnect order · Major</i>."
+minimap_use = ["hood_dead", "hood_donor", "c3", "engine_donor", "engine_dead", "partner_front", "at_dead_front"]
+
+[[beat]]
+id = "T-X09"
+title = "M09 Not prepared"
+phase = "Mistakes (one frame per mistake)"
+step = "Step S01 Put on PPE (detected at the first clamp pick-up)"
+lo = "LO1 Decide if it's safe · Minor"
+prev = "Any frame where a clamp is picked up"
+next = "T-A01 Put on the gloves, T-A02 Put on the safety glasses or T-A03 Take off the watch"
+fpv_note = "eye height 1.7 m"
+shot = "Bare hands picking up a red clamp from the asphalt, a wristwatch visible; a thin orange flash at the edges of the view."
+what_happens = "A clamp is picked up without gloves and glasses on, or with the watch still on."
+sees_hears = [
+  "A brief orange flash at the edge of the view",
+  "Partner: <i>“Gloves and glasses first. And the watch.”</i>",
+]
+does = [
+  "Put on what's missing (the clamp can stay in hand)",
+]
+done_when = [
+  "Learn / Practice: the side card has faded",
+  "Later spark or acid mistakes mention the missing PPE on their cards while it is still missing",
+]
+learn = [
+  "Side card for 8 s: <i>“Battery acid and sparks are a real eye and skin hazard, and metal jewellery can short a terminal and burn.”</i>",
+]
+practice = [
+  "Same card; −10 on LO1 Decide if it's safe",
+]
+check = [
+  "No card; −10; the card is in the debrief",
+]
+partner = "Console: <i>M09 Not prepared · Minor</i>. Scripted partner: the reminder."
+minimap_use = ["hood_dead", "hood_donor", "clamps_laid", "partner_by_donor", "at_front_centre"]
 [[beat.minimap]]
 symbol = "gloves"
 x = 5.56
@@ -137,11 +2759,327 @@ symbol = "glasses"
 x = 6.56
 y = 8.53
 label_pos = "right"
+
+[[beat]]
+id = "T-X10"
+title = "M10 Ground on a fuel line"
+phase = "Mistakes (one frame per mistake)"
+step = "Step S09 Black clamp → unpainted metal"
+lo = "LO2 Connect correctly · Critical"
+prev = "T-B05 Last black clamp → ground"
+next = "T-B05 Last black clamp → ground (try again)"
+fpv_note = "eye height 1.7 m"
+shot = "The grey hatchback's engine bay: a black clamp about to close on a thin metal fuel line running along the engine; the neighbour's hand reaching in from the side."
+what_happens = "The last black clamp goes on the fuel line."
+sees_hears = [
+  "A red fire-hazard warning: <i>“Fuel line: fire risk”</i>",
+  "Partner: <i>“Stop! Not the fuel line!”</i>",
+]
+does = [
+  "Learn / Practice: read the card, <i>Got it</i>",
+  "Check: carry on",
+]
+done_when = [
+  "Learn / Practice: card dismissed; the clamp is back in hand",
+  "Check: 3 s later the clamp is back in hand; the step is marked failed",
+]
+learn = [
+  "Play pauses on the why-card: <i>“A spark near fuel is a fire risk.”</i>",
+]
+practice = [
+  "Same card; −50 on LO2 Connect correctly",
+]
+check = [
+  "No card; −50; the card is in the debrief",
+]
+partner = "Console: <i>M10 Ground on a fuel line · Critical</i>. Scripted partner: the shout."
+open_decisions = [
+  "The fuel line must be a visible, clampable part of the engine bay model: confirm it is in the art list.",
+]
+minimap_use = ["hood_dead", "hood_donor", "c3", "partner_by_donor", "at_dead_front"]
 [[beat.minimap]]
-symbol = "view_cone"
-x = 5.56
-y = 10.69
+symbol = "clamp_black"
+x = 3.0
+y = 5.45
 [[beat.minimap]]
-symbol = "trainee"
-x = 5.56
-y = 10.69
+symbol = "tag"
+label = "fuel line"
+x = 2.9
+y = 5.05
+
+[[beat]]
+id = "T-X11"
+title = "M11 Ground on a moving part"
+phase = "Mistakes (one frame per mistake)"
+step = "Step S09 Black clamp → unpainted metal (fires at S11 Start the dead car)"
+lo = "LO2 Connect correctly · Critical"
+prev = "T-B05 Last black clamp → ground → T-C04 Crank the dead car"
+next = "T-B05 Last black clamp → ground (re-ground), then T-C04 Crank the dead car"
+fpv_note = "seated eye height 1.2 m"
+shot = "From the driver's seat as the engine catches: through the windscreen gap under the raised hood, a black clamp flying up off the belt pulley, the cable whipping."
+what_happens = "The last black clamp was put on the fan, a belt or a pulley. When the dead car's engine starts, the clamp is ripped off."
+sees_hears = [
+  "The clamp is yanked off and bangs against the hood; the cable whips",
+  "The engine stalls",
+]
+does = [
+  "Learn / Practice: read the card, <i>Got it</i>",
+  "Check: carry on",
+]
+done_when = [
+  "Learn / Practice: card dismissed; the clamp is back in hand; re-ground it and crank again",
+  "Check: the clamp lies free (3 s later back in hand); the step is marked failed",
+]
+learn = [
+  "Play pauses on the why-card: <i>“Moving parts can catch and throw the cable.”</i>",
+]
+practice = [
+  "Same card; −50 on LO2 Connect correctly",
+]
+check = [
+  "No card; −50; the card is in the debrief",
+]
+partner = "Console: <i>M11 Ground on a moving part · Critical</i>. Scripted partner: <i>“Whoa! Kill it!”</i>"
+minimap_use = ["hood_dead", "hood_donor", "fan_zone", "engine_donor", "partner_front", "in_dead_seat"]
+[[beat.minimap]]
+symbol = "clamp_red"
+x = 4.2
+y = 5.95
+[[beat.minimap]]
+symbol = "clamp_red"
+x = 5.8
+y = 5.95
+[[beat.minimap]]
+symbol = "clamp_black"
+x = 6.1
+y = 5.95
+[[beat.minimap]]
+symbol = "clamp_black"
+x = 3.6
+y = 6.4
+
+[[beat]]
+id = "T-X12"
+title = "M12 Cranking too long or too soon"
+phase = "Mistakes (one frame per mistake)"
+step = "Step S11 Start the dead car"
+lo = "LO3 Start correctly · Minor"
+prev = "T-C04 Crank the dead car or T-C05 Wait before the next try"
+next = "T-C05 Wait before the next try"
+fpv_note = "seated eye height 1.2 m"
+shot = "From the driver's seat, the key held turned; a small orange temperature icon lit on the dashboard."
+what_happens = "A crank lasts longer than 5 s, or a new try starts less than 2 minutes after the last."
+sees_hears = [
+  "A starter-overheating warning: an orange temperature icon on the dashboard and a rising whine",
+  "Partner: <i>“Easy, you'll cook the starter.”</i>",
+]
+does = [
+  "Let go of the key; wait before the next try",
+]
+done_when = [
+  "Learn / Practice: the side card has faded",
+]
+learn = [
+  "Side card for 8 s: <i>“Long cranking overheats the starter, and waiting lets the donor put charge back into the dead battery.”</i>",
+]
+practice = [
+  "Same card; −10 on LO3 Start correctly",
+]
+check = [
+  "No card; −10; the card is in the debrief",
+]
+partner = "Console: <i>M12 Cranking too long or too soon · Minor</i>. Scripted partner: the line above."
+minimap_use = ["hood_dead", "hood_donor", "c4", "engine_donor", "partner_front", "in_dead_seat"]
+
+[[beat]]
+id = "T-X13"
+title = "M13 Cable near the fan or belts"
+phase = "Mistakes (one frame per mistake)"
+step = "Rule for S06 Red clamp → dead + to S12 Run connected"
+lo = "LO2 Connect correctly · Major"
+prev = "Any frame while an engine runs"
+next = "T-B06 Check the cable route"
+fpv_note = "eye height 1.7 m"
+shot = "The running grey hatchback's engine bay: a loop of the black lead caught near the spinning belt, being tugged in jerks."
+what_happens = "A cable lies in the path of the fan or belts while an engine is running."
+sees_hears = [
+  "The cable snags and is tugged in jerks",
+  "Partner shouts: <i>“Cable! Get it clear of the fan!”</i>",
+]
+does = [
+  "Move the cable clear (T-B06 Check the cable route)",
+]
+done_when = [
+  "The cable is out of the fan and belt zone",
+]
+learn = [
+  "Side card for 8 s: <i>“Fans and belts can catch a cable, damage it and pull the clamps loose.”</i>",
+]
+practice = [
+  "Same card; −25 on LO2 Connect correctly",
+]
+check = [
+  "No card; −25; the card is in the debrief",
+]
+partner = "Console: <i>M13 Cable near the fan or belts · Major</i>. Scripted partner: the shout."
+minimap_use = ["hood_dead", "hood_donor", "c4", "fan_zone", "engine_donor", "engine_dead", "partner_front", "at_dead_front"]
+
+# =====================================================================
+# Faults (v1.1): instructor fault injection, specified so the content is ready
+# =====================================================================
+[[beat]]
+id = "T-F01"
+title = "Corroded terminal (v1.1)"
+phase = "Faults (v1.1)"
+step = "S06 Red clamp → dead + and S11 Start the dead car"
+lo = "LO2 Connect correctly · troubleshooting"
+prev = "T-C04 Crank the dead car (no crank)"
+next = "T-C04 Crank the dead car (after cleaning)"
+fpv_note = "eye height 1.7 m · close-up"
+shot = "Close-up of the grey hatchback's battery: white-green crust around the + terminal under the red clamp; a wire brush in a gloved hand."
+what_happens = "F01 Corroded terminal: the dead battery's + terminal is corroded and makes poor contact. The car won't crank until the trainee cleans it with a wire brush and reconnects."
+sees_hears = [
+  "White-green crust on the + terminal (visible on inspection)",
+  "Cranking: a click, no crank",
+  "A wire brush lies with the gear in every session, so it isn't a clue by itself",
+]
+does = [
+  "Take the red clamp off, brush the terminal (VR: rub the brush on it for 2 s; web: click or tap it with the brush in hand), reattach",
+]
+done_when = [
+  "The terminal is clean and the red clamp is back on → the next crank works",
+]
+learn = [
+  "Solo Learn: only from the preset scenario list; the VO explains after the first failed crank",
+]
+practice = [
+  "A hint names the corroded terminal",
+]
+check = [
+  "No help; three failed tries → T-C06 Stop after three failed tries",
+]
+partner = "Instructor: enables it before the session or during Phase B Connect, or sees it drawn at random. Solo Practice / Check: drawn at random (0 or 1 fault per session)."
+minimap_use = ["hood_dead", "hood_donor", "c4", "engine_donor", "partner_front", "at_dead_front"]
+[[beat.minimap]]
+symbol = "tag"
+label = "corroded +"
+x = 4.6
+y = 6.4
+
+[[beat]]
+id = "T-F02"
+title = "Cracked or frozen battery (v1.1)"
+phase = "Faults (v1.1)"
+step = "Step S05 Inspect the battery"
+lo = "LO1 Decide if it's safe"
+prev = "T-A12 Inspect the dead battery"
+next = "T-E01 Post-quiz (after refusing)"
+fpv_note = "eye height 1.7 m · close-up"
+shot = "Close-up of the grey hatchback's battery: a crack down the side of the case, frost on top, a faint haze."
+what_happens = "F02 Cracked or frozen battery: the dead battery is cracked, frozen or swollen. The right action is to refuse to jump it; that ends the scenario as a success for LO1 Decide if it's safe."
+sees_hears = [
+  "A crack, frost or a bulge on the case; the smell cue (haze + hiss)",
+  "The partner menu offers <i>This battery isn't safe: don't jump it</i>",
+]
+does = [
+  "Ask the partner → <i>Don't jump it</i> (T-G05 Ask the partner)",
+]
+done_when = [
+  "Refused → partner: <i>“Good call. I'll call a tow.”</i> → T-E01 Post-quiz",
+  "Connecting instead → T-X07 M07 Jumping a damaged/frozen battery",
+]
+learn = [
+  "Solo Learn: only from the preset scenario list; the VO points at the crack",
+]
+practice = [
+  "A hint: <i>“Look closely at that battery.”</i>",
+]
+check = [
+  "No help; refusing scores LO1 Decide if it's safe = 100, the other objectives <i>not applicable</i>",
+]
+partner = "Instructor: enables it before the session, or sees it drawn at random. Solo Practice / Check: drawn at random."
+open_decisions = [
+  "Where does the refusal live: in the partner menu (as here), or as an action on the battery itself?",
+]
+minimap_use = ["coil_at_gear", "hood_dead", "hood_donor", "partner_by_donor", "at_dead_front"]
+[[beat.minimap]]
+symbol = "tag"
+label = "cracked"
+x = 4.6
+y = 6.4
+
+[[beat]]
+id = "T-F03"
+title = "Weak donor (v1.1)"
+phase = "Faults (v1.1)"
+step = "Step S11 Start the dead car"
+lo = "LO3 Start correctly"
+prev = "T-C04 Crank the dead car (cranks slowly)"
+next = "T-C04 Crank the dead car (after 5 more minutes)"
+fpv_note = "seated eye height 1.2 m"
+shot = "From the driver's seat, key turned, the dashboard lights dim and flickering; the raised hood through the windscreen."
+what_happens = "F03 Weak donor: the donor battery is low. The dead car cranks slowly and doesn't start. The right action is to let the donor run another 5 minutes before the next try."
+sees_hears = [
+  "A slow, labouring crank; dim dashboard",
+  "The clock above the donor's hood restarts on request",
+]
+does = [
+  "Stop cranking; wait 5 more sim minutes (25 s) with the donor running; try again",
+]
+done_when = [
+  "The donor has run 5 more minutes → the next crank starts the engine",
+]
+learn = [
+  "Solo Learn: only from the preset scenario list; the VO: <i>“It's turning slowly. Give my car five more minutes.”</i>",
+]
+practice = [
+  "A hint plays the Learn VO",
+]
+check = [
+  "No help; trying again too soon: T-X12 M12 Cranking too long or too soon",
+]
+partner = "Instructor: enables it before the session or during Phase C Start, or sees it drawn at random. Solo Practice / Check: drawn at random."
+minimap_use = ["hood_dead", "hood_donor", "c4", "engine_donor", "partner_front", "in_dead_seat"]
+
+[[beat]]
+id = "T-F04"
+title = "Remote jump points under a cover (v1.1)"
+phase = "Faults (v1.1)"
+step = "S04 Open hoods + manual, then the dead-car connections"
+lo = "LO1 Decide if it's safe · LO2 Connect correctly"
+prev = "T-A09 Open the dead car's hood"
+next = "T-B02 Red clamp → dead + (on the jump posts)"
+fpv_note = "eye height 1.7 m"
+shot = "The grey hatchback's engine bay with no battery visible; a black plastic cover marked with a plus sign near the fender, half open, showing a red jump post."
+what_happens = "F04 Remote jump points under a cover: the dead car's battery is not reachable. The manual shows a + jump post under a cover and a ground stud. The trainee opens the cover and uses the posts."
+sees_hears = [
+  "No battery in the engine bay; a plastic cover with a + symbol; a bare ground stud",
+  "The manual's page shows both points (T-A11 Read the owner's manual)",
+]
+does = [
+  "Read the manual; open the cover (VR: flip it up; web: click or tap); connect red to the + post and the last black to the ground stud",
+]
+done_when = [
+  "Both posts are used for the dead-car connections",
+]
+learn = [
+  "Solo Learn: only from the preset scenario list; the VO sends the trainee to the manual",
+]
+practice = [
+  "A hint: <i>“Can't see the battery? Check the manual.”</i>",
+]
+check = [
+  "No help",
+]
+partner = "Instructor: enables it before the session, or sees it drawn at random. Solo Practice / Check: drawn at random."
+minimap_use = ["coil_at_gear", "hood_donor", "partner_by_donor", "at_dead_front"]
+[[beat.minimap]]
+symbol = "tag"
+label = "hood up"
+x = 3.6
+y = 3.35
+[[beat.minimap]]
+symbol = "tag"
+label = "jump post cover"
+x = 3.6
+y = 6.4

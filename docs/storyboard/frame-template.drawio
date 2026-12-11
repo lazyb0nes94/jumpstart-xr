@@ -274,6 +274,73 @@
         <mxCell id="s46" value="decision_link" style="fontFamily=Helvetica;text;html=1;fontSize=11;fontColor=#475569;align=left;" vertex="1" parent="1">
           <mxGeometry x="440" y="640" width="160" height="20" as="geometry" />
         </mxCell>
+        <object id="v01s1" label="{{label}}" symbol="battery" default_label="Battery">
+          <mxCell style="rounded=0;fillColor=#111827;strokeColor=#E5E7EB;strokeWidth=1;fontFamily=Helvetica;html=1;fontSize=11;fontColor=#FFFFFF;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacing=1;" vertex="1" parent="1">
+            <mxGeometry x="40" y="734.0" width="16" height="12" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="v01c1" value="battery" style="fontFamily=Helvetica;text;html=1;fontSize=11;fontColor=#475569;align=center;" vertex="1" parent="1">
+          <mxGeometry x="10" y="770" width="76" height="20" as="geometry" />
+        </mxCell>
+        <object id="v01s2" label="{{label}}" symbol="clamp_red">
+          <mxCell style="ellipse;fillColor=#DC2626;strokeColor=#FFFFFF;strokeWidth=1.5;fontFamily=Helvetica;html=1;fontSize=11;fontColor=#FFFFFF;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=3;" vertex="1" parent="1">
+            <mxGeometry x="160" y="735.0" width="10" height="10" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="v01c2" value="clamp_red" style="fontFamily=Helvetica;text;html=1;fontSize=11;fontColor=#475569;align=center;" vertex="1" parent="1">
+          <mxGeometry x="130" y="770" width="70" height="20" as="geometry" />
+        </mxCell>
+        <object id="v01s3" label="{{label}}" symbol="clamp_black">
+          <mxCell style="ellipse;fillColor=#111827;strokeColor=#FFFFFF;strokeWidth=1.5;fontFamily=Helvetica;html=1;fontSize=11;fontColor=#FFFFFF;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=3;" vertex="1" parent="1">
+            <mxGeometry x="280" y="735.0" width="10" height="10" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="v01c3" value="clamp_black" style="fontFamily=Helvetica;text;html=1;fontSize=11;fontColor=#475569;align=center;" vertex="1" parent="1">
+          <mxGeometry x="250" y="770" width="70" height="20" as="geometry" />
+        </mxCell>
+        <object id="v01s4" label="{{label}}" symbol="ground_point" default_label="Ground">
+          <mxCell style="rhombus;fillColor=#A3A3A3;strokeColor=#FFFFFF;strokeWidth=1;fontFamily=Helvetica;html=1;fontSize=11;fontColor=#FFFFFF;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacing=1;" vertex="1" parent="1">
+            <mxGeometry x="400" y="735.0" width="10" height="10" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="v01c4" value="ground_point" style="fontFamily=Helvetica;text;html=1;fontSize=11;fontColor=#475569;align=center;" vertex="1" parent="1">
+          <mxGeometry x="370" y="770" width="70" height="20" as="geometry" />
+        </mxCell>
+        <object id="v01s5" label="{{label}}" symbol="manual" default_label="Manual">
+          <mxCell style="rounded=0;fillColor=#FFFFFF;strokeColor=#111827;fontFamily=Helvetica;html=1;fontSize=11;fontColor=#FFFFFF;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacing=1;" vertex="1" parent="1">
+            <mxGeometry x="520" y="735.5" width="12" height="9" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="v01c5" value="manual" style="fontFamily=Helvetica;text;html=1;fontSize=11;fontColor=#475569;align=center;" vertex="1" parent="1">
+          <mxGeometry x="490" y="770" width="72" height="20" as="geometry" />
+        </mxCell>
+        <object id="v01s6" label="{{label}}" symbol="tag">
+          <mxCell style="rounded=1;arcSize=40;fillColor=#111827;strokeColor=none;opacity=85;fontFamily=Helvetica;html=1;fontSize=10;fontColor=#FFFFFF;align=center;verticalAlign=middle;whiteSpace=nowrap;" vertex="1" parent="1">
+            <mxGeometry x="640" y="732.0" width="70" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="v01c6" value="tag" style="fontFamily=Helvetica;text;html=1;fontSize=11;fontColor=#475569;align=center;" vertex="1" parent="1">
+          <mxGeometry x="610" y="770" width="130" height="20" as="geometry" />
+        </mxCell>
+        <object id="v01s7" label="{{label}}" symbol="ui_panel" default_label="{{label}}">
+          <mxCell style="rounded=1;arcSize=10;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=2;fontFamily=Helvetica;html=1;fontSize=10;fontColor=#0C4A6E;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+            <mxGeometry x="800" y="729.0" width="86" height="22" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="v01c7" value="ui_panel" style="fontFamily=Helvetica;text;html=1;fontSize=11;fontColor=#475569;align=center;" vertex="1" parent="1">
+          <mxGeometry x="770" y="770" width="146" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="v01h" value="&lt;b&gt;Procedure items&lt;/b&gt; (added for storyboard v0.1): battery, clamps on terminals, ground point, manual, a &lt;i&gt;tag&lt;/i&gt; for short state notes (hood up, engine on) and &lt;i&gt;ui_panel&lt;/i&gt; for a menu or quiz panel in the scene" style="fontFamily=Helvetica;text;html=1;fontSize=12;align=left;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="690" width="1000" height="24" as="geometry" />
+        </mxCell>
+        <object id="v01s8" label="{{label}}" symbol="standpoint">
+          <mxCell style="ellipse;fillColor=none;strokeColor=#FFFFFF;strokeWidth=1.5;opacity=80;fontFamily=Helvetica;html=1;fontSize=11;fontColor=#FFFFFF;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacing=1;" vertex="1" parent="1">
+            <mxGeometry x="970" y="732" width="16" height="16" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="v01c8" value="standpoint" style="fontFamily=Helvetica;text;html=1;fontSize=11;fontColor=#475569;align=center;" vertex="1" parent="1">
+          <mxGeometry x="940" y="770" width="76" height="20" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

@@ -64,6 +64,14 @@ docker compose -f backend/docker-compose.yml up   # API + Postgres
 - **Every week ends with a playable build** and a devlog entry. When time runs short, cut scope to keep each weekly build playable. There are no delivery deadlines ([BRD §1](docs/brd.md#1-business-goal-)).
 - UX principles are the bar for every feature: diegetic first, one clear next action, the same verbs on every platform, + / − symbols as well as colour.
 
+## Product decisions (traceability)
+Every product artifact (content spec, storyboard, UI/UX, scope, art & audio, analytics) is traced in [docs/product-decision-log.md](docs/product-decision-log.md). Code, architecture and tooling decisions are not product decisions: they go to ADRs.
+- **What gets logged:** the first iteration of any product artifact (e.g. the first UI mockups), and every substantial decision from a review (e.g. "add a highlight in step S05"). Skip small tweaks (e.g. "move this button left").
+- **Review mode:** when the maintainer reviews an artifact, their chat notes are the input. Turn the notes into draft log entries (ID, date, target, title, description of ≤ 3 sentences and ≤ 250 characters, shorter is better).
+- **Confirm first, then log, then change.** Show the draft entries and wait for the maintainer's OK. Only after the entries are written to the log, make the changes they describe. The same applies to first-iteration entries.
+- **Ask when unsure** whether a note is a decision, or which target or artifact it applies to.
+- Commits that apply a decision name its ID (`PD-012`). A resolved storyboard `open_decisions` item becomes a log entry.
+
 ## Guardrails (non-negotiable)
 - Original work. **No code, assets, frameworks, documents or know-how-specific material from any employer (current or past) or its clients.**
 - **Never mention any employer, its projects or its clients**, or any personal or career details of the maintainer, in the repo, README, devlog or case study.

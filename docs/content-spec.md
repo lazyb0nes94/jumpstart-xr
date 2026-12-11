@@ -163,6 +163,8 @@ The 403 pages can still be read by hand in a browser if a fourth opinion is need
 
 _Decisions taken by the owner on 2026-12-05 after the source cross-check. New open questions go in a "Decisions needed" list above this log._
 
+_This log is closed. From 2026-12-11, new content decisions go to the [product decision log](product-decision-log.md) (PD-002 is this spec's baseline)._
+
 | ID | Topic | Decision | Basis |
 |---|---|---|---|
 | D1 | Car preparation (S01–S03) | Required: cars not touching, ignitions off, parking brake + Park/Neutral, cable check, jewellery off. Lights/accessories off is a tip with no penalty | Not touching + ignitions off: all sources. Brake + P/N: AAA, RAC. Cable check: AAA, RAC, VSP. Jewellery: AAA, RAC, Interstate, VSP. Lights: RAC only |

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build the storyboard board from the frame template and the beat data, then export PNGs.
+"""Build the storyboard board from the frame template and the beat data, then export a PDF.
 
     docs/storyboard/frame-template.drawio   hand-edited: "frame" layout, "board" title block, "symbols"
   + docs/storyboard/beats.toml              [meta] board-wide values + one [[beat]] per frame
   = docs/storyboard/storyboard.drawio       GENERATED: the board page + a README page
-  → docs/storyboard/export/storyboard.png           the whole board, open decisions included
-  → docs/storyboard/export/storyboard-no-notes.png  the board without the open-decisions layer
+  → docs/storyboard/export/storyboard.pdf           the whole board on one vector page (via the
+                                                     draw.io CLI), open decisions included
 
 The board page:
 - The "board" template page (title block) is copied once. Its cell with data slot=grid marks
@@ -23,8 +23,11 @@ How the frame template is read:
 - Cells with data fit=1 get the height their text needs. Fit cells that share a top edge form a
   row and all get the row's height; everything below a row moves with it. fit=width sizes a
   one-line label to its text instead.
-- slot=fpv_image gets the beat's image (fitted, centred) plus its highlights; slot=minimap gets
-  the minimap items, drawn with the prototypes on the "symbols" page (36 px per metre).
+- slot=fpv_image gets the beat's image (fitted, centred) plus its highlights. A beat without an
+  image shows "No image yet" and its `shot` text (the planned first-person shot) instead.
+- slot=minimap gets the minimap items, drawn with the prototypes on the "symbols" page
+  (36 px per metre): the [minimap] scene items, then each named set in the beat's `minimap_use`
+  list ([minimap.sets.<name>] in the beat data), then the beat's own [[beat.minimap]] items.
 - Cells with data template_only=1 (and anything inside them) are left out.
 - {{minimap_m}} is the minimap size from [minimap] size_m.
 
@@ -34,9 +37,7 @@ Every id in the text (LO1, S01, M09, F02, Q1, D3, T-A02, ...) must be followed b
 macOS only for the image step (uses `sips`). Standard library only otherwise.
 
 Usage:
-    python3 tools/storyboard/build_storyboard.py               # build + export the board
-    python3 tools/storyboard/build_storyboard.py --frames      # also one PNG per frame (export/frames/)
-    python3 tools/storyboard/build_storyboard.py --frames T-A01
+    python3 tools/storyboard/build_storyboard.py               # build + export the board as a PDF
     python3 tools/storyboard/build_storyboard.py --no-export   # build storyboard.drawio only
     python3 tools/storyboard/build_storyboard.py --beats X.toml --out /tmp/x/storyboard.drawio
 """
@@ -71,7 +72,7 @@ NOTES_LAYER = "notes"         # id of the "Open decisions" layer on the board pa
 NOTE_GAP = 40                 # distance between the board and the notes outside it
 TOKEN = re.compile(r"\{\{\s*([A-Za-z0-9_]+)\s*\}\}")
 # Beat keys that are data, not {{tokens}} of the frame.
-STRUCTURAL_KEYS = {"image", "highlights", "minimap"}
+STRUCTURAL_KEYS = {"image", "highlights", "minimap", "minimap_use", "shot"}
 
 
 class BuildError(Exception):
@@ -421,7 +422,11 @@ def fpv_cells(slot: ET.Element, beat: dict, symbols: dict[str, Symbol], base: Pa
     parent = mxcell(slot).get("parent", "1")
     image = beat.get("image")
     if not image:
-        slot.set("label", "No image yet")
+        shot = beat.get("shot")
+        slot.set("label", "<b>No image yet</b>" + (f"<br><br><i>Planned shot:</i> {shot}" if shot else ""))
+        style_set(slot, "whiteSpace", "wrap")
+        style_set(slot, "html", "1")
+        style_set(slot, "spacing", "24")
         return []
     slot.set("label", "")
     data, iw, ih = embed_image((base / image).resolve(), tmp)
@@ -479,6 +484,17 @@ LABEL_POS = {   # minimap item label_pos -> draw.io label placement
     "top": {"labelPosition": "center", "verticalLabelPosition": "top", "align": "center", "verticalAlign": "bottom"},
     "bottom": {"labelPosition": "center", "verticalLabelPosition": "bottom", "align": "center", "verticalAlign": "top"},
 }
+
+
+def minimap_items(beat: dict, scene: list[dict], sets: dict[str, list[dict]]) -> list[dict]:
+    """Scene items, then the named sets the beat uses (in order), then the beat's own items."""
+    items = list(scene)
+    for name in beat.get("minimap_use", []):
+        if name not in sets:
+            raise BuildError(f"beat {beat['id']}: minimap_use names an unknown set '{name}' "
+                             f"(have: {', '.join(sorted(sets))})")
+        items += sets[name]
+    return items + beat.get("minimap", [])
 
 
 def minimap_cells(slot: ET.Element, items: list[dict], size_m: float,
@@ -562,8 +578,8 @@ class Frame:
         mxcell(self.bg).set("parent", layer)
 
 
-def build_frame(frame_root: ET.Element, beat: dict, scene: list[dict], size_m: float,
-                symbols: dict[str, Symbol], base: Path, tmp: Path) -> Frame:
+def build_frame(frame_root: ET.Element, beat: dict, scene: list[dict], sets: dict[str, list[dict]],
+                size_m: float, symbols: dict[str, Symbol], base: Path, tmp: Path) -> Frame:
     cells, layers = page_cells(frame_root)
     used: set[str] = set()
     fill_all(cells, beat, used, f"beat {beat['id']}")
@@ -578,7 +594,7 @@ def build_frame(frame_root: ET.Element, beat: dict, scene: list[dict], size_m: f
         if slot == "fpv_image":
             out.extend(fpv_cells(c, beat, symbols, base, tmp))
         elif slot == "minimap":
-            out.extend(minimap_cells(c, scene + beat.get("minimap", []), size_m, symbols, beat["id"]))
+            out.extend(minimap_cells(c, minimap_items(beat, scene, sets), size_m, symbols, beat["id"]))
     # Everything on the frame page becomes a child of the background, in coordinates relative to it.
     bx, by, _, _ = geo_box(bg)
     for c in out:
@@ -715,7 +731,7 @@ def readme_root(beats: list[dict], storyboard: str, beats_path: Path) -> ET.Elem
             "<b>GENERATED FILE · do not edit.</b> Changes made here are lost on the next build.<br><br>"
             "• Layout and look: edit <i>docs/storyboard/frame-template.drawio</i><br>"
             f"• Frame content: edit <i>{beats_path.name}</i><br>"
-            "• Rebuild + export PNGs: <i>python3 tools/storyboard/build_storyboard.py</i><br>"
+            "• Rebuild + export the PDF: <i>python3 tools/storyboard/build_storyboard.py</i><br>"
             "• Open decisions are on the layer <i>Open decisions</i> (View → Layers): hide it to see "
             "the board without them.<br><br>"
             f"<b>Frames ({len(beats)})</b>{rows}")
@@ -753,35 +769,31 @@ def drawio_cli() -> str:
     raise BuildError("draw.io CLI not found (brew install --cask drawio)")
 
 
-def export_png(src: Path, page_index: int, out: Path, layers: str | None = None) -> None:
-    """page_index is 1-based, as the draw.io CLI expects. layers: e.g. "0" (0-based indexes)."""
-    cmd = [drawio_cli(), "-x", "-f", "png", "-s", "1", "-b", "10", "-p", str(page_index)]
-    if layers is not None:
-        cmd += ["--layers", layers]
-    res = subprocess.run(cmd + ["-o", str(out), str(src)], capture_output=True, text=True)
-    noise = ("rendezvous", "shared_memory", "Failed to", "GPU", "gpu_")
+def export_pdf(src: Path, page_index: int, out: Path) -> None:
+    """One page of a .drawio file as a PDF cropped to the diagram. page_index is 1-based."""
+    cmd = [drawio_cli(), "-x", "-f", "pdf", "--crop", "-b", "10", "-p", str(page_index), "-o", str(out), str(src)]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    noise = ("rendezvous", "shared_memory", "Failed to", "GPU", "gpu_", "task_policy_set")
     errors = [l for l in (res.stderr + res.stdout).splitlines()
               if l.strip() and not any(n in l for n in noise) and "->" not in l]
     if res.returncode != 0 or not out.exists():
-        raise BuildError(f"export of page {page_index} failed:\n" + "\n".join(errors))
+        raise BuildError(f"PDF export of page {page_index} failed:\n" + "\n".join(errors))
     print(f"exported {out}")
 
 
 # ----------------------------------------------------------------------------- main
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--frames", nargs="*", metavar="ID",
-                    help="also export one PNG per frame to export/frames/ (all frames, or only these)")
     ap.add_argument("--no-export", action="store_true", help="build storyboard.drawio, export nothing")
     ap.add_argument("--beats", type=Path, default=BEATS, help="beat data (default: docs/storyboard/beats.toml)")
-    ap.add_argument("--out", type=Path, default=OUT, help="output .drawio (exports go next to it, in export/)")
+    ap.add_argument("--out", type=Path, default=OUT, help="output .drawio (the PDF goes next to it, in export/)")
     args = ap.parse_args()
 
     beats_path, out = args.beats.resolve(), args.out.resolve()
     data = tomllib.loads(beats_path.read_text(encoding="utf-8"))
     meta = data.get("meta", {})
     mm = data.get("minimap", {})
-    size_m, scene = float(mm.get("size_m", 12)), mm.get("scene", [])
+    size_m, scene, sets = float(mm.get("size_m", 12)), mm.get("scene", []), mm.get("sets", {})
     # [meta] values are defaults for every beat (a beat can override them).
     beats = [{**meta, "minimap_m": f"{size_m:g}", **b} for b in data.get("beat", [])]
     if not beats:
@@ -802,9 +814,8 @@ def main() -> None:
     pages = load_template(TEMPLATE)
     symbols = load_symbols(pages["symbols"])
     with tempfile.TemporaryDirectory() as tmp:
-        frames = [build_frame(pages["frame"], b, scene, size_m, symbols, beats_path.parent, Path(tmp))
+        frames = [build_frame(pages["frame"], b, scene, sets, size_m, symbols, beats_path.parent, Path(tmp))
                   for b in beats]
-        solo = {fr.beat["id"]: copy.deepcopy(fr) for fr in frames}   # for per-frame exports
         board, (x0, y0, x1, y1) = build_board(pages, frames, board_values, symbols)
     for fr in frames:
         unused = set(fr.beat) - fr.used - STRUCTURAL_KEYS - set(meta) - {"id", "minimap_m"}
@@ -819,29 +830,9 @@ def main() -> None:
         return
     export_dir = out.parent / "export"
     export_dir.mkdir(parents=True, exist_ok=True)
-    export_png(out, 1, export_dir / f"{out.stem}.png")
-    export_png(out, 1, export_dir / f"{out.stem}-no-notes.png", layers="0")
-    if args.frames is not None:
-        wanted = args.frames or ids
-        unknown = set(wanted) - set(ids)
-        if unknown:
-            raise BuildError(f"unknown beat ids: {', '.join(sorted(unknown))}")
-        (export_dir / "frames").mkdir(exist_ok=True)
-        with tempfile.TemporaryDirectory() as tmp:
-            src = Path(tmp) / "frames.drawio"
-            diagrams = []
-            for i in wanted:
-                fr = solo[i]
-                fr.place(0, 0, "1")
-                r = ET.Element("root")
-                ET.SubElement(r, "mxCell", {"id": "0"})
-                ET.SubElement(r, "mxCell", {"id": "1", "parent": "0"})
-                r.extend(fr.cells)
-                diagrams.append(diagram(i, r, *fr.size))
-            write_drawio(src, diagrams)
-            for n, i in enumerate(wanted, 1):
-                export_png(src, n, export_dir / "frames" / f"{i}.png")
-
+    # One vector PDF of the whole board (page 1), open-decision notes included. Unlike PNG it has no
+    # size limit, and text stays sharp at any zoom.
+    export_pdf(out, 1, export_dir / f"{out.stem}.pdf")
 
 if __name__ == "__main__":
     try:
