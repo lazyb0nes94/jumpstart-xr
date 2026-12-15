@@ -74,3 +74,66 @@ One entry per session: what was done · what AI did well · where AI failed · t
 **Open:** the sedan and the scene have no source script in the repo (the Blender scene wasn't saved), so neither can be rebuilt yet. `NightParkingLot` isn't in the build settings.
 
 **Time:** about 15 min.
+
+---
+
+## 2026-12-14 · Storyboard review round 1 (PD-011 to PD-044)
+
+**Done**
+- Added `tools/storyboard/feedback.html`, a local page for writing storyboard review notes one at a time (optional frame id + note). Notes are saved in the browser as you type, with an optional mirror file, a visible save status and Markdown/JSON export. Its frame list now matches storyboard v0.3.
+- Turned the maintainer's 35 review notes into 34 decision-log entries (PD-011 to PD-044), confirmed them, logged them, then applied them to the content spec (v0.4), the BRD, the asset list (v0.3) and `beats.toml`.
+- Storyboard v0.3 (68 frames):
+  - The shared-mechanics row is now a skippable solo tutorial (T-T01 to T-T08). Mistake and hint rules moved to the board rules.
+  - The cars are nose to nose at a right angle, and every minimap was redone for that layout.
+  - Jewellery comes off first, and the gear is in the dead car's trunk (new frame T-A02 Open the trunk).
+  - Time passes only when the trainee asks the partner to wait.
+  - New mistakes: M14 Wrong connect order and M15 Too many tries.
+  - Analytics are recorded only inside a session; a solo session also gets a 4-digit code.
+
+**What AI did well**
+- Followed the confirm → log → change order. It asked about the ambiguous notes and proposed defaults instead of guessing silently.
+- Did the bulk `beats.toml` rework with one scripted pass that fails on any edit it can't apply exactly once. The build's id/name checks then caught the remaining bare ids.
+
+**Where AI failed**
+- Read PD-011 as allowing analytics outside a session. The maintainer corrected this (PD-044).
+- The full-board PNG export used for checking the minimaps came out distorted (the drawio renderer ran out of tile memory). A small sample board had to be built to check the minimaps properly.
+
+**Time:** not recorded.
+
+---
+
+## 2026-12-15 · Storyboard open decisions (PD-045 to PD-049)
+
+**Done**
+- Resolved all four open decisions and logged them (PD-045 to PD-049): the F02 refusal stays a partner-menu request; the M03 hydrogen callout is not shown in Check; M05 Cars touching is removed (its id is retired); M07 ends a Check run.
+- Removing M05 also made the gap check redundant. T-A05 was dropped, its line merged into the dead car's controls voice-over, and Phase A renumbered. Storyboard v0.4 has 66 frames; content spec v0.5, asset list v0.4.
+
+**What AI did well**
+- Traced M05 through every artifact (spec, asset list, tutorial requests, frames) before proposing the removal, so the redundant gap check came up in the draft entries rather than after.
+
+**Where AI failed**
+- Its first scripted pass stopped on a false alarm (its own comment mentioned the removed id); the guard was narrowed to non-comment lines.
+
+**Time:** not recorded.
+
+---
+
+## 2026-12-15 · Storyboard frame previews (PD-050)
+
+**Done**
+- Logged PD-050: the game and its storyboard use low-poly 3D with natural, real-world colours. The prompts describe the style in words and name no game.
+- Rewrote `docs/storyboard/prompts.json`: a shared style and scene description (the L layout, the neighbour, the gear, the batteries) and one prompt per frame built from its `shot`.
+- Made a style key image, `STYLE01`, in four tries: smooth cars, then chunky cars, then a top-down view for the L layout, then an edit moving the blue car back. Every frame uses it as a reference image so the cars and the neighbour stay consistent.
+- Generated all 66 frame previews, linked them in `beats.toml` and rebuilt the board. The first batch stopped after 19 frames with HTTP 429 (the Gemini project hit its monthly spending cap); the maintainer raised the cap and the other 47 ran without failures. Cost: $3.91 ($0.20 key images, $3.70 frames).
+- Regenerated 8 frames that had made-up UI labels ($0.45) after adding a no-extra-text rule to the shared prompt; T-T06 now shows only the real request and T-P05 placeholder answers. Total spend: $4.36.
+
+**What AI did well**
+- Staged the spend: one cheap key image to approve before 66 frames, and an image edit (not a new image) to fix the car position while keeping the rest.
+- Kept every image reproducible: prompts in `prompts.json`, a sidecar per image, and `STYLE01-base` kept as the source of the `STYLE01` edit.
+
+**Where AI failed**
+- The first batch run passed 66 ids as one argument (zsh does not split an unquoted variable). The script refused before calling the API, so nothing was spent.
+- The model added UI labels the shots don't ask for (T-T02, T-T05, T-A06, T-C03, T-X15), one of them misleading (T-C06 tells the trainee to put the clamp on the inner fender), made up partner-menu items (T-T06) and quiz answers (T-P05, T-E01), and drew most two-car views as a V rather than the L layout.
+- `sips` ignored the crop offset and the Swift toolchain failed, so a headless Blender script did the image cropping and the review contact sheet.
+
+**Time:** not recorded.

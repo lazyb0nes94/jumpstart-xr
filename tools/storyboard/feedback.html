@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard feedback · JumpStart</title>
+<!--
+  Review notes for the trainee storyboard, one at a time: an optional frame id + a text note.
+  Open this file straight from disk (no server needed). Every change is saved at once in the
+  browser's local storage and read back to check it; the header shows the result.
+  Optional: "Save to a file too" (Chrome / Edge) mirrors the notes into a JSON file on disk.
+  The frame list below (FRAMES) is copied from docs/storyboard/beats.toml (v0.4, 66 frames);
+  refresh it when frames are added or renamed. Ids typed that are not in the list are kept as typed.
+-->
+<style>
+  :root {
+    --bg: #f5f4f0; --card: #ffffff; --ink: #1c1c1e; --muted: #6a6a70; --line: #dedbd3;
+    --accent: #2c5d8f; --accent-ink: #ffffff; --ok: #2b7a4b; --busy: #a86400; --err: #b3261e;
+    --chip: #eceae4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17171a; --card: #222226; --ink: #ececef; --muted: #9b9ba3; --line: #36363c;
+      --accent: #7fb2e5; --accent-ink: #10161d; --ok: #5cc48c; --busy: #e2a54b; --err: #ff7b70;
+      --chip: #2d2d33;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar { max-width: 900px; margin: 0 auto; padding: 12px 20px; display: flex; gap: 12px 16px;
+         align-items: center; flex-wrap: wrap; }
+  h1 { font-size: 17px; margin: 0; font-weight: 650; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .status { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line);
+          background: var(--card); border-radius: 999px; padding: 4px 11px; font-size: 13px; }
+  .pill[hidden] { display: none; }
+  .pill .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
+  .pill.ok .dot { background: var(--ok); }
+  .pill.busy .dot { background: var(--busy); }
+  .pill.err { border-color: var(--err); color: var(--err); font-weight: 600; }
+  .pill.err .dot { background: var(--err); }
+  .pill button { border: 0; background: none; color: var(--accent); padding: 0 0 0 4px; cursor: pointer;
+                 text-decoration: underline; font-size: 13px; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 20px 20px 80px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  label.lbl { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .opt { color: var(--muted); font-weight: 400; }
+  input[type=text], textarea { width: 100%; border: 1px solid var(--line); border-radius: 7px;
+         background: var(--bg); padding: 8px 10px; }
+  input[type=text]:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  textarea { resize: vertical; min-height: 96px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row > input { flex: 1; }
+  .hint { font-size: 12.5px; color: var(--muted); margin: 4px 0 12px; min-height: 1.2em; }
+  .hint.warn { color: var(--busy); }
+  .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .btn { border: 1px solid var(--line); background: var(--card); border-radius: 7px; padding: 6px 12px;
+         cursor: pointer; font-size: 14px; }
+  .btn:hover { border-color: var(--muted); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .btn.small { padding: 3px 9px; font-size: 13px; }
+  .btn.danger { color: var(--err); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .kbd { font-size: 12px; color: var(--muted); }
+
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 22px 0 10px; }
+  .toolbar .count { font-weight: 600; margin-right: auto; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+  .seg button { border: 0; background: var(--card); padding: 5px 10px; cursor: pointer; font-size: 13px; }
+  .seg button[aria-pressed=true] { background: var(--chip); font-weight: 600; }
+
+  .group-h { margin: 18px 0 6px; font-size: 14px; font-weight: 650; }
+  .group-h .phase { color: var(--muted); font-weight: 400; }
+  .entry { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px;
+           margin-bottom: 8px; }
+  .entry .head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .no { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .chip { background: var(--chip); border-radius: 5px; padding: 1px 7px; font-size: 13px; }
+  .chip.general { font-style: italic; }
+  .meta { color: var(--muted); font-size: 12px; margin-left: auto; }
+  .note { white-space: pre-wrap; margin-top: 6px; overflow-wrap: anywhere; }
+  .entry .btns { display: flex; gap: 6px; margin-top: 8px; }
+  .empty { color: var(--muted); text-align: center; padding: 30px 0; }
+  .storage-note { font-size: 12.5px; color: var(--muted); margin-top: 26px; }
+
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink);
+           color: var(--bg); border-radius: 8px; padding: 9px 14px; display: none; gap: 12px; align-items: center;
+           box-shadow: 0 4px 18px rgba(0,0,0,.25); z-index: 10; font-size: 14px; }
+  .toast.show { display: flex; }
+  .toast button { background: none; border: 0; color: var(--bg); font-weight: 700; text-decoration: underline; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div>
+      <h1>Storyboard feedback</h1>
+      <div class="sub" id="boardName">Trainee storyboard v0.4</div>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="pill" id="localPill"><span class="dot"></span><span id="localText">Loading…</span></span>
+      <span class="pill" id="filePill" hidden><span class="dot"></span><span id="fileText"></span><span id="fileBtns"></span></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-label="New note">
+    <label class="lbl" for="target">Frame <span class="opt">(optional: leave empty for the whole storyboard or several frames)</span></label>
+    <div class="row">
+      <input type="text" id="target" list="targets" autocomplete="off" spellcheck="false"
+             placeholder="e.g. T-A01, A01 or a frame title">
+      <button class="btn small" id="clearTarget" title="Clear the frame">Clear</button>
+    </div>
+    <div class="hint" id="targetHint"></div>
+    <label class="lbl" for="note">Note</label>
+    <textarea id="note" placeholder="Your feedback…"></textarea>
+    <div class="actions">
+      <button class="btn primary" id="add">Add note</button>
+      <span class="kbd">⌘ / Ctrl + Enter</span>
+      <span class="kbd" id="draftState" style="margin-left:auto"></span>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <span class="count" id="count"></span>
+    <div class="seg" role="group" aria-label="Order">
+      <button id="viewRecent" aria-pressed="true">Newest first</button>
+      <button id="viewFrame" aria-pressed="false">By frame</button>
+    </div>
+    <button class="btn small" id="copyMd" title="Copy all notes as Markdown, grouped by frame">Copy as Markdown</button>
+    <button class="btn small" id="download" title="Download all notes as a JSON file">Download JSON</button>
+    <button class="btn small" id="import" title="Replace the notes with a JSON file saved from this page">Import JSON…</button>
+    <button class="btn small danger" id="clearAll">Clear all…</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+  <div id="list"></div>
+
+  <p class="storage-note" id="storageNote"></p>
+</main>
+
+<datalist id="targets"></datalist>
+<div class="toast" id="toast" role="status"><span id="toastText"></span><button id="toastUndo" hidden>Undo</button></div>
+
+<script>
+"use strict";
+
+// ---------------------------------------------------------------- frames (from docs/storyboard/beats.toml)
+const STORYBOARD = "Trainee storyboard v0.4";
+const FRAMES = [["T-T01","Tutorial prompt","Tutorial"],["T-T02","Move to a standpoint","Tutorial"],["T-T03","Navigation arrow","Tutorial"],["T-T04","Inspect something","Tutorial"],["T-T05","Pick up, carry and put down","Tutorial"],["T-T06","Ask the partner","Tutorial"],["T-T07","Wait with the partner","Tutorial"],["T-T08","Pause menu","Tutorial"],["T-P01","Start screen","Before the scenario"],["T-P02","Choose how to play","Before the scenario"],["T-P03","Join a room","Before the scenario"],["T-P04","Choose the mode","Before the scenario"],["T-P05","Pre-quiz (optional)","Before the scenario"],["T-P06","Scenario intro","Before the scenario"],["T-A01","Take off the ring and watch","Phase A: Safety check"],["T-A02","Open the trunk","Phase A: Safety check"],["T-A03","Put on the gloves","Phase A: Safety check"],["T-A04","Put on the safety glasses","Phase A: Safety check"],["T-A05","Check the dead car's controls","Phase A: Safety check"],["T-A06","Turn off the headlights (tip)","Phase A: Safety check"],["T-A07","Check the donor car's controls","Phase A: Safety check"],["T-A08","Inspect the jumper cables","Phase A: Safety check"],["T-A09","Open the dead car's hood","Phase A: Safety check"],["T-A10","Open the donor car's hood","Phase A: Safety check"],["T-A11","Read the owner's manual","Phase A: Safety check"],["T-A12","Inspect the dead battery","Phase A: Safety check"],["T-A13","Check the donor battery's label","Phase A: Safety check"],["T-B01","Lay out the cables","Phase B: Connect"],["T-B02","Red clamp → dead +","Phase B: Connect"],["T-B03","Red clamp → donor +","Phase B: Connect"],["T-B04","Black clamp → donor −","Phase B: Connect"],["T-B05","Last black clamp → ground","Phase B: Connect"],["T-B06","Check the cable route","Phase B: Connect"],["T-C01","Ask the partner to start the donor","Phase C: Start"],["T-C02","Wait for the donor to charge","Phase C: Start"],["T-C03","Reach in at the driver's door","Phase C: Start"],["T-C04","Crank the dead car","Phase C: Start"],["T-C05","Wait before the next try","Phase C: Start"],["T-C06","Stop after three failed tries","Phase C: Start"],["T-C07","Let both cars run connected","Phase C: Start"],["T-D01","Black clamp off the ground","Phase D: Disconnect"],["T-D02","Black clamp off donor −","Phase D: Disconnect"],["T-D03","Red clamp off donor +","Phase D: Disconnect"],["T-D04","Red clamp off dead +","Phase D: Disconnect"],["T-D05","Procedure complete","Phase D: Disconnect"],["T-E01","Post-quiz","After the scenario"],["T-E02","Debrief","After the scenario"],["T-E03","Real-world card","After the scenario"],["T-X01","M01 Reversed polarity","Mistakes"],["T-X02","M02 Clamps touching","Mistakes"],["T-X03","M03 Last clamp on the dead battery's −","Mistakes"],["T-X04","M04 Ground on painted metal","Mistakes"],["T-X06","M06 Starting before all clamps are attached","Mistakes"],["T-X07","M07 Jumping a damaged/frozen battery (v1.1)","Mistakes"],["T-X08","M08 Wrong disconnect order","Mistakes"],["T-X09","M09 Not prepared","Mistakes"],["T-X10","M10 Ground on a fuel line","Mistakes"],["T-X11","M11 Ground on a moving part","Mistakes"],["T-X12","M12 Cranking too long or too soon","Mistakes"],["T-X13","M13 Cable near the fan or belts","Mistakes"],["T-X14","M14 Wrong connect order","Mistakes"],["T-X15","M15 Too many tries","Mistakes"],["T-F01","Corroded terminal (v1.1)","Faults"],["T-F02","Cracked or frozen battery (v1.1)","Faults"],["T-F03","Weak donor (v1.1)","Faults"],["T-F04","Remote jump points under a cover (v1.1)","Faults"]];
+// Board-level parts that are not frames.
+const BOARD_PARTS = ["Board: title block", "Board: How to read", "Board: Analytics · every step",
+                     "Board: Board rules", "Board: open-decision notes", "Board: minimap", "Board: frame layout"];
+
+const FRAME_BY_ID = new Map(FRAMES.map(([id, title, phase], i) => [id, { id, title, phase, order: i }]));
+
+// ---------------------------------------------------------------- storage keys
+const KEY = "jumpstart.storyboard-feedback.v1";
+const DRAFT_KEY = KEY + ".draft";
+const BACKUP_KEY = KEY + ".backup";
+
+const $ = (id) => document.getElementById(id);
+const fmtTime = (iso) => new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+const fmtDateTime = (iso) => new Date(iso).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+
+// ---------------------------------------------------------------- targets (frame ids)
+/** Turns what was typed into a stored target: "" (general), a frame id, a board part, or free text. */
+function resolveTarget(text) {
+  const t = text.trim();
+  if (!t) return "";
+  const m = t.match(/^(?:T\s*-?\s*)?([GPABCDEXF])\s*-?\s*(\d{1,2})(?!\d)/i);
+  if (m) {
+    const id = "T-" + m[1].toUpperCase() + m[2].padStart(2, "0");
+    if (FRAME_BY_ID.has(id)) return id;
+  }
+  const lower = t.toLowerCase();
+  const part = BOARD_PARTS.find((p) => p.toLowerCase() === lower);
+  if (part) return part;
+  const byTitle = FRAMES.find(([, title]) => title.toLowerCase() === lower);
+  if (byTitle) return byTitle[0];
+  return t;
+}
+function targetLabel(target) {
+  if (!target) return "General (whole storyboard or several frames)";
+  const f = FRAME_BY_ID.get(target);
+  return f ? `${f.id} ${f.title}` : target;
+}
+/** Sort key: general first, board parts next, then frames in board order, then free text. */
+function targetOrder(target) {
+  if (!target) return [0, 0, ""];
+  const bi = BOARD_PARTS.indexOf(target);
+  if (bi >= 0) return [1, bi, ""];
+  const f = FRAME_BY_ID.get(target);
+  if (f) return [2, f.order, ""];
+  return [3, 0, target.toLowerCase()];
+}
+function cmpTargets(a, b) {
+  const x = targetOrder(a), y = targetOrder(b);
+  return x[0] - y[0] || x[1] - y[1] || x[2].localeCompare(y[2]);
+}
+function describeTarget(text) {
+  const t = resolveTarget(text);
+  if (!t) return { text: "→ General: the whole storyboard or several frames", warn: false };
+  const f = FRAME_BY_ID.get(t);
+  if (f) return { text: `→ ${f.id} ${f.title} · ${f.phase}`, warn: false };
+  if (BOARD_PARTS.includes(t)) return { text: `→ ${t}`, warn: false };
+  return { text: "Not a frame id in the v0.4 list: kept as typed.", warn: true };
+}
+
+// ---------------------------------------------------------------- state + local storage
+let storageOk = true;
+let dirty = false;        // true while the latest change is not confirmed saved in local storage
+
+function blankState() {
+  return { schema: 1, storyboard: STORYBOARD, nextNo: 1, entries: [], savedAt: null };
+}
+function readStored() {
+  let raw;
+  try { raw = localStorage.getItem(KEY); }
+  catch (e) { storageOk = false; return { state: blankState(), error: e }; }
+  if (!raw) return { state: blankState() };
+  try {
+    const s = JSON.parse(raw);
+    if (!s || !Array.isArray(s.entries)) throw new Error("unexpected format");
+    s.nextNo = Math.max(s.nextNo || 1, ...s.entries.map((e) => e.no + 1), 1);
+    return { state: s };
+  } catch (e) {
+    // Keep the unreadable data aside instead of overwriting it.
+    try { localStorage.setItem(KEY + ".unreadable-" + Date.now(), raw); } catch (_) {}
+    return { state: blankState(), error: e };
+  }
+}
+let { state, error: loadError } = readStored();
+
+function save() {
+  state.savedAt = new Date().toISOString();
+  const json = JSON.stringify(state);
+  if (!storageOk) {
+    dirty = true;
+    setLocal("err", "NOT saved: browser storage is off for this page");
+  } else {
+    try {
+      localStorage.setItem(KEY, json);
+      if (localStorage.getItem(KEY) !== json) throw new Error("read-back check failed");
+      dirty = false;
+      setLocal("ok", `All changes saved in this browser · ${fmtTime(state.savedAt)}`);
+    } catch (e) {
+      dirty = true;
+      setLocal("err", "NOT saved in this browser: " + e.message);
+    }
+  }
+  queueFileWrite();
+}
+
+function setLocal(kind, text) {
+  $("localPill").className = "pill " + kind;
+  $("localText").textContent = text;
+}
+
+// ---------------------------------------------------------------- optional mirror file (Chrome / Edge)
+const fsSupported = "showSaveFilePicker" in window;
+let fileHandle = null;
+let fileWriting = Promise.resolve();
+let fileBusy = false;
+
+function idb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open("jumpstart-storyboard-feedback", 1);
+    req.onupgradeneeded = () => req.result.createObjectStore("kv");
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbDo(mode, fn) {
+  const db = await idb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("kv", mode);
+    const req = fn(tx.objectStore("kv"));
+    tx.oncomplete = () => resolve(req && req.result);
+    tx.onerror = () => reject(tx.error);
+  });
+}
+const idbGet = (k) => idbDo("readonly", (s) => s.get(k));
+const idbSet = (k, v) => idbDo("readwrite", (s) => s.put(v, k));
+const idbDel = (k) => idbDo("readwrite", (s) => s.delete(k));
+
+function setFile(kind, text, buttons) {
+  const pill = $("filePill");
+  pill.hidden = false;
+  pill.className = "pill " + kind;
+  $("fileText").textContent = text;
+  const box = $("fileBtns");
+  box.textContent = "";
+  for (const [label, fn] of buttons || []) {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.addEventListener("click", fn);
+    box.appendChild(b);
+  }
+}
+function showFileIdle() {
+  if (!fsSupported) { $("filePill").hidden = true; return; }
+  setFile("", "No file copy", [["Save to a file too…", linkFile]]);
+}
+async function linkFile() {
+  try {
+    const h = await window.showSaveFilePicker({
+      suggestedName: "storyboard-feedback.json",
+      types: [{ description: "JSON", accept: { "application/json": [".json"] } }],
+    });
+    fileHandle = h;
+    try { await idbSet("fileHandle", h); } catch (_) {}
+    queueFileWrite();
+  } catch (e) {
+    if (e.name !== "AbortError") setFile("err", "File not linked: " + e.message, [["Try again", linkFile]]);
+  }
+}
+async function reconnectFile() {
+  try {
+    if ((await fileHandle.requestPermission({ mode: "readwrite" })) === "granted") queueFileWrite();
+  } catch (e) { setFile("err", "File: " + e.message, [["Reconnect", reconnectFile], ["Unlink", unlinkFile]]); }
+}
+async function unlinkFile() {
+  fileHandle = null;
+  try { await idbDel("fileHandle"); } catch (_) {}
+  showFileIdle();
+}
+function queueFileWrite() {
+  if (!fileHandle) return;
+  fileWriting = fileWriting.then(writeFileNow, writeFileNow);
+}
+async function writeFileNow() {
+  if (!fileHandle) return;
+  const name = fileHandle.name;
+  try {
+    if ((await fileHandle.queryPermission({ mode: "readwrite" })) !== "granted") {
+      setFile("err", `File ${name}: not updated, needs permission`, [["Reconnect", reconnectFile], ["Unlink", unlinkFile]]);
+      return;
+    }
+    fileBusy = true;
+    setFile("busy", `Writing ${name}…`);
+    const w = await fileHandle.createWritable();
+    await w.write(JSON.stringify(state, null, 2) + "\n");
+    await w.close();
+    setFile("ok", `Also saved to ${name} · ${fmtTime(new Date().toISOString())}`, [["Unlink", unlinkFile]]);
+  } catch (e) {
+    setFile("err", `File ${name}: NOT saved (${e.message})`, [["Retry", queueFileWrite], ["Unlink", unlinkFile]]);
+  } finally {
+    fileBusy = false;
+  }
+}
+async function restoreFileLink() {
+  if (!fsSupported) return;
+  showFileIdle();
+  let h;
+  try { h = await idbGet("fileHandle"); } catch (_) { return; }
+  if (!h) return;
+  fileHandle = h;
+  queueFileWrite();   // writes if permission persisted, otherwise shows "Reconnect"
+}
+
+// ---------------------------------------------------------------- mutations
+let lastRemoved = null;
+
+function addEntry() {
+  const note = $("note").value.trim();
+  if (!note) { $("note").focus(); return; }
+  const now = new Date().toISOString();
+  state.entries.push({ no: state.nextNo++, target: resolveTarget($("target").value), note, created: now, updated: now });
+  save();
+  $("note").value = "";
+  saveDraft();
+  render();
+  toast(`Note #${state.nextNo - 1} added`);
+  $("note").focus();
+}
+function updateEntry(no, targetText, note) {
+  const e = state.entries.find((x) => x.no === no);
+  if (!e) return;
+  e.target = resolveTarget(targetText);
+  e.note = note.trim();
+  e.updated = new Date().toISOString();
+  save();
+  render();
+}
+function deleteEntry(no) {
+  const i = state.entries.findIndex((x) => x.no === no);
+  if (i < 0) return;
+  lastRemoved = { entry: state.entries[i], index: i };
+  state.entries.splice(i, 1);
+  save();
+  render();
+  toast(`Note #${no} deleted`, () => {
+    if (!lastRemoved) return;
+    state.entries.splice(Math.min(lastRemoved.index, state.entries.length), 0, lastRemoved.entry);
+    lastRemoved = null;
+    save();
+    render();
+  });
+}
+function backupCurrent() {
+  try { localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); } catch (_) {}
+}
+
+// ---------------------------------------------------------------- draft (the note being typed)
+let draftTimer = null;
+function saveDraft() {
+  clearTimeout(draftTimer);
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ target: $("target").value, note: $("note").value }));
+    $("draftState").textContent = $("note").value.trim() ? "Draft kept" : "";
+  } catch (_) {
+    $("draftState").textContent = "Draft not saved";
+  }
+}
+function restoreDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    if (d) { $("target").value = d.target || ""; $("note").value = d.note || ""; }
+  } catch (_) {}
+  $("draftState").textContent = $("note").value.trim() ? "Draft restored" : "";
+  updateTargetHint();
+}
+
+// ---------------------------------------------------------------- rendering
+let view = "recent";
+let editingNo = null;
+
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) n.append(k);
+  return n;
+}
+
+function entryCard(e, showTarget) {
+  if (editingNo === e.no) return editCard(e);
+  const meta = e.updated !== e.created ? `added ${fmtDateTime(e.created)} · edited ${fmtTime(e.updated)}`
+                                       : `added ${fmtDateTime(e.created)}`;
+  return el("div", { class: "entry" },
+    el("div", { class: "head" },
+      el("span", { class: "no" }, "#" + e.no),
+      showTarget ? el("span", { class: "chip" + (e.target ? "" : " general") }, targetLabel(e.target)) : null,
+      el("span", { class: "meta" }, meta)),
+    el("div", { class: "note" }, e.note),
+    el("div", { class: "btns" },
+      el("button", { class: "btn small", onclick: () => { editingNo = e.no; render(); } }, "Edit"),
+      el("button", { class: "btn small danger", onclick: () => deleteEntry(e.no) }, "Delete")));
+}
+
+function editCard(e) {
+  const t = el("input", { type: "text", list: "targets", autocomplete: "off", spellcheck: "false" });
+  t.value = e.target ? targetLabel(e.target) : "";
+  const hint = el("div", { class: "hint" });
+  const showHint = () => { const d = describeTarget(t.value); hint.textContent = d.text; hint.className = "hint" + (d.warn ? " warn" : ""); };
+  t.addEventListener("input", showHint);
+  showHint();
+  const n = el("textarea");
+  n.value = e.note;
+  const commit = () => { if (n.value.trim()) { editingNo = null; updateEntry(e.no, t.value, n.value); } else n.focus(); };
+  const cancel = () => { editingNo = null; render(); };
+  const keys = (ev) => {
+    if (ev.key === "Enter" && (ev.metaKey || ev.ctrlKey)) { ev.preventDefault(); commit(); }
+    if (ev.key === "Escape") cancel();
+  };
+  t.addEventListener("keydown", keys);
+  n.addEventListener("keydown", keys);
+  const card = el("div", { class: "entry" },
+    el("div", { class: "head" }, el("span", { class: "no" }, "#" + e.no + " · editing")),
+    el("label", { class: "lbl" }, "Frame ", el("span", { class: "opt" }, "(optional)")), t, hint,
+    el("label", { class: "lbl" }, "Note"), n,
+    el("div", { class: "btns" },
+      el("button", { class: "btn small primary", onclick: commit }, "Save"),
+      el("button", { class: "btn small", onclick: cancel }, "Cancel"),
+      el("span", { class: "kbd" }, "⌘ / Ctrl + Enter saves · Esc cancels")));
+  setTimeout(() => n.focus(), 0);
+  return card;
+}
+
+function render() {
+  const list = $("list");
+  list.textContent = "";
+  const n = state.entries.length;
+  const targets = new Set(state.entries.map((e) => e.target));
+  $("count").textContent = n ? `${n} note${n === 1 ? "" : "s"} · ${targets.size} target${targets.size === 1 ? "" : "s"}` : "No notes yet";
+  for (const id of ["copyMd", "download", "clearAll"]) $(id).disabled = !n;
+  $("viewRecent").setAttribute("aria-pressed", view === "recent");
+  $("viewFrame").setAttribute("aria-pressed", view === "frame");
+
+  if (!n) { list.append(el("div", { class: "empty" }, "Notes you add appear here.")); return; }
+
+  if (view === "recent") {
+    [...state.entries].sort((a, b) => b.no - a.no).forEach((e) => list.append(entryCard(e, true)));
+    return;
+  }
+  for (const target of [...targets].sort(cmpTargets)) {
+    const f = FRAME_BY_ID.get(target);
+    const items = state.entries.filter((e) => e.target === target).sort((a, b) => a.no - b.no);
+    list.append(el("div", { class: "group-h" }, targetLabel(target),
+      f ? el("span", { class: "phase" }, ` · ${f.phase}`) : null,
+      el("span", { class: "phase" }, ` (${items.length})`)));
+    items.forEach((e) => list.append(entryCard(e, false)));
+  }
+}
+
+function updateTargetHint() {
+  const d = describeTarget($("target").value);
+  $("targetHint").textContent = d.text;
+  $("targetHint").className = "hint" + (d.warn ? " warn" : "");
+}
+
+// ---------------------------------------------------------------- export / import
+function toMarkdown() {
+  const lines = [`# Storyboard feedback: ${state.storyboard || STORYBOARD}`, "",
+                 `Exported ${fmtDateTime(new Date().toISOString())} · ${state.entries.length} note${state.entries.length === 1 ? "" : "s"}`];
+  const targets = [...new Set(state.entries.map((e) => e.target))].sort(cmpTargets);
+  for (const target of targets) {
+    lines.push("", `## ${targetLabel(target)}`, "");
+    for (const e of state.entries.filter((x) => x.target === target).sort((a, b) => a.no - b.no)) {
+      const [first, ...rest] = e.note.split("\n");
+      lines.push(`- **#${e.no}** ${first}`, ...rest.map((l) => "  " + l));
+    }
+  }
+  return lines.join("\n") + "\n";
+}
+async function copyMarkdown() {
+  const md = toMarkdown();
+  try { await navigator.clipboard.writeText(md); }
+  catch (_) {
+    const ta = el("textarea");
+    ta.value = md;
+    document.body.append(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  toast("Copied as Markdown");
+}
+function downloadJson() {
+  const blob = new Blob([JSON.stringify(state, null, 2) + "\n"], { type: "application/json" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: `storyboard-feedback-${new Date().toISOString().slice(0, 10)}.json` });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function importJson(file) {
+  try {
+    const s = JSON.parse(await file.text());
+    if (!s || !Array.isArray(s.entries)) throw new Error("not a feedback file from this page");
+    for (const e of s.entries) if (typeof e.no !== "number" || typeof e.note !== "string") throw new Error("an entry is malformed");
+    if (state.entries.length &&
+        !confirm(`Replace the ${state.entries.length} current notes with the ${s.entries.length} notes in ${file.name}?`)) return;
+    backupCurrent();
+    s.nextNo = Math.max(s.nextNo || 1, ...s.entries.map((e) => e.no + 1), 1);
+    s.entries.forEach((e) => { e.target = e.target || ""; e.created = e.created || new Date().toISOString(); e.updated = e.updated || e.created; });
+    state = s;
+    save();
+    render();
+    toast(`Imported ${s.entries.length} notes`);
+  } catch (e) {
+    alert("Import failed: " + e.message);
+  }
+}
+function clearAll() {
+  if (!confirm(`Delete all ${state.entries.length} notes? Download JSON first if you want to keep them.`)) return;
+  backupCurrent();
+  state = blankState();
+  save();
+  render();
+  toast("All notes deleted");
+}
+
+// ---------------------------------------------------------------- toast
+let toastTimer = null;
+function toast(text, undo) {
+  $("toastText").textContent = text;
+  const b = $("toastUndo");
+  b.hidden = !undo;
+  b.onclick = () => { hideToast(); undo(); };
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, undo ? 8000 : 2500);
+}
+function hideToast() { $("toast").classList.remove("show"); }
+
+// ---------------------------------------------------------------- wiring
+function init() {
+  const dl = $("targets");
+  for (const p of BOARD_PARTS) dl.append(el("option", { value: p }));
+  for (const [id, title, phase] of FRAMES) dl.append(el("option", { value: `${id} ${title}`, label: phase }));
+
+  $("add").addEventListener("click", addEntry);
+  $("note").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); addEntry(); } });
+  $("target").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); addEntry(); } });
+  $("target").addEventListener("input", () => { updateTargetHint(); clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 300); });
+  $("note").addEventListener("input", () => { clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 300); });
+  $("clearTarget").addEventListener("click", () => { $("target").value = ""; updateTargetHint(); saveDraft(); $("target").focus(); });
+  $("viewRecent").addEventListener("click", () => { view = "recent"; render(); });
+  $("viewFrame").addEventListener("click", () => { view = "frame"; render(); });
+  $("copyMd").addEventListener("click", copyMarkdown);
+  $("download").addEventListener("click", downloadJson);
+  $("import").addEventListener("click", () => $("importFile").click());
+  $("importFile").addEventListener("change", (e) => { const f = e.target.files[0]; e.target.value = ""; if (f) importJson(f); });
+  $("clearAll").addEventListener("click", clearAll);
+
+  // Another tab of this page changed the notes: show them.
+  window.addEventListener("storage", (e) => {
+    if (e.key !== KEY) return;
+    state = readStored().state;
+    editingNo = null;
+    render();
+    setLocal("ok", `Updated from another tab · ${fmtTime(new Date().toISOString())}`);
+  });
+  // Warn before closing while a change is unsaved, the draft timer is pending, or the file is being written.
+  window.addEventListener("beforeunload", (e) => {
+    if (draftTimer) saveDraft();
+    if (dirty || fileBusy) { e.preventDefault(); e.returnValue = ""; }
+  });
+
+  $("storageNote").textContent =
+    "Where the notes live: this browser's local storage for this file. They survive closing the tab, the browser " +
+    "and a restart, but not clearing the browser's site data, and another browser or a private window won't see them. " +
+    (fsSupported ? "For a copy on disk, use “Save to a file too…” in the header (it stays linked; after a browser restart you may need to click Reconnect once). "
+                 : "This browser can't keep a linked file on disk (Chrome or Edge can); use Download JSON for a copy. ") +
+    "To hand the notes to Claude: Copy as Markdown and paste it, or give the path of the JSON file.";
+
+  restoreDraft();
+  render();
+
+  if (!storageOk) setLocal("err", "Browser storage is off for this page: notes will be lost on close. Download JSON or link a file.");
+  else if (loadError) setLocal("err", "Saved notes could not be read (kept aside, not overwritten): " + loadError.message);
+  else if (state.savedAt) setLocal("ok", `${state.entries.length} notes loaded · last saved ${fmtDateTime(state.savedAt)}`);
+  else setLocal("ok", "Ready · nothing saved yet");
+
+  restoreFileLink();
+}
+init();
+</script>
+</body>
+</html>

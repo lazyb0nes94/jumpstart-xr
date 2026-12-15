@@ -1,0 +1,42 @@
+{
+  "id": "T-A03",
+  "model": "gemini-nano-banana-3",
+  "response_format": {
+    "type": "image",
+    "mime_type": "image/jpeg",
+    "aspect_ratio": "16:9",
+    "image_size": "1K"
+  },
+  "prompt": "Storyboard frame for a training simulation about jump-starting a car (PD-050 art style). Art style: chunky low-poly 3D game art, like a low-budget indie survival game. Everything, cars included, is built from few, large, visible flat-shaded polygons with hard edges and crisp facets: car bodies are boxy and faceted (flat panels, angular wheel arches, wheels with about 8 sides, flat-colour windows, headlights as simple flat shapes); nothing is smooth, glossy or rounded. slightly blocky, simplified people with simple faces and no fine detail; very little texture (mostly one flat colour per face, a little grit at most). Colours are realistic and natural, not candy or toy colours: grey asphalt with faded white bay lines, real car-paint grey and blue, warm street-lamp light against a dusky blue evening sky. Soft, readable lighting and clear silhouettes. Not photoreal, no cartoon outlines.\n\nScene (the same in every frame): an evening suburban parking lot. The car that won't start is a small, generic, boxy grey five-door hatchback parked in a marked bay. The neighbour's donor car is a blue four-door sedan standing in the aisle. The two cars are nose to nose at a right angle (seen from above they form an L), their front corners about half a metre apart, never touching. The neighbour is an adult in a dark green jacket and jeans. The trainee's gear is yellow work gloves, clear safety glasses and a red and a black jumper cable with metal clamps. Each battery is a black 12 V box with a red-capped + terminal and a black-capped \u2212 terminal.\n\nRules: no logos, badges, brand names or number-plate text; no real-world car model may be recognisable. The only text allowed is the short UI wording the frame quotes, on clean floating light-blue panels or simple icons. Unless the frame says otherwise, the camera is a first-person view from a standing adult's eye height (about 1.7 m), looking slightly down, with a natural field of view (about 60 degrees horizontal) and no hands or body visible. Hands, when the frame shows them, are the viewer's own, seen in first person.\n\nThe attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Looking into the grey hatchback's open trunk: a pair of work gloves on top of the coiled cables, clear safety glasses beside them; a bare hand reaching in.",
+  "refs": [
+    "docs/storyboard/img/STYLE01.jpg"
+  ],
+  "interaction_id": "v1_ChdJWk1nYTl5cU84T1FrZFVQaTUzRW9RbxIXSVpNZ2E5eXFPOE9Ra2RVUGk1M0VvUW8",
+  "usage": {
+    "total_tokens": 4597,
+    "total_input_tokens": 1672,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 552
+      },
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1120,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 1805,
+    "initial_input_tokens": 1672
+  },
+  "cost_usd": 0.0496,
+  "generated": "2026-12-15T01:09:03+00:00"
+}

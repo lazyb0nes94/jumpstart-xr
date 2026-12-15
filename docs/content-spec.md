@@ -1,6 +1,6 @@
 # Content spec: jump-starting a car
 
-- **Status:** draft v0.3 (2026-12-05). Cross-checked against the sources ([§8](#8-sources-and-disclaimer)); decisions recorded in [§9](#9-decision-log).
+- **Status:** draft v0.5 (2026-12-15). Cross-checked against the sources ([§8](#8-sources-and-disclaimer)); decisions up to 2026-12-05 in [§9](#9-decision-log), later ones in the [product decision log](product-decision-log.md) (v0.4: PD-017, PD-025, PD-027, PD-028, PD-030, PD-033, PD-034, PD-036, PD-038 to PD-040, PD-043; v0.5: PD-045 to PD-048).
 - **Owner:** Stas · ideally reviewed by a mechanic before M5 playtests.
 - **Purpose:** the single source of truth for *what* the trainee learns: learning objectives, the ideal procedure, the mistake catalogue, instructor faults, scoring rules, the quiz and the real-world card. It says nothing about *how* any of it is built. IDs (`LO*`, `S*`, `M*`, `F*`, `Q*`) are stable, so other documents and the debrief can refer to them.
 
@@ -10,7 +10,7 @@
 
 | ID | Objective | Observable in the sim |
 |---|---|---|
-| **LO1** | **Decide if it's safe.** Wear gloves and eye protection; remove metal jewellery. Secure both cars. Check the cables. Don't jump a cracked, leaking, swollen or frozen battery, or one that smells of rotten eggs. Both systems must be 12 V. Check the owner's manual (designated remote jump points, hybrids/EVs). | Puts on PPE and removes jewellery; checks both cars; inspects the cables; inspects the battery before connecting; refuses a damaged/frozen battery; checks the voltage labels; opens the manual |
+| **LO1** | **Decide if it's safe.** Remove metal jewellery, then wear gloves and eye protection. Secure both cars. Check the cables. Don't jump a cracked, leaking, swollen or frozen battery, or one that smells of rotten eggs (smell cue: v1.1). Both systems must be 12 V. Check the owner's manual (designated remote jump points, hybrids/EVs). | Removes jewellery and puts on PPE; checks both cars; inspects the cables; inspects the battery before connecting; refuses a damaged/frozen battery; checks the voltage labels; opens the manual |
 | **LO2** | **Connect correctly:** red → dead **+**, red → donor **+**, black → donor **−**, last black → **unpainted metal on the dead car, away from the battery**. Clamps never touch. Cables stay clear of the fan and belts. | Order of the connections; where the last black clamp goes; whether clamps touch; where the cables lie |
 | **LO3** | **Start correctly:** start the donor first and let it run 3–5 minutes, then try the dead car. Crank for no more than 5 seconds, wait at least 2 minutes between attempts, and stop after 3 failed attempts. | Asks the partner to start the donor; how long the donor runs before the first attempt; crank length; gap between attempts; number of attempts |
 | **LO4** | **Disconnect safely:** let both cars run connected for a few minutes, then remove the clamps in reverse order (black from ground → black from donor − → red from donor + → red from dead +) with the revived engine running. Clamps never touch. | Order of the disconnections; whether clamps touch |
@@ -23,11 +23,11 @@ Phases: safety check → connect → start → disconnect. Aftercare (LO5) is co
 ### Phase A: Safety check (LO1)
 | ID | Step | Done when | Notes |
 |---|---|---|---|
-| S01 | Put on gloves and eye protection; take off metal jewellery (rings, watch) | PPE is worn and jewellery is off | Required before any clamp is picked up (M09 otherwise) |
-| S02 | Secure both cars: close but **not touching**, ignitions off, parking brakes on, transmission in **Park** (automatic) or **Neutral** (manual) | The trainee has checked the gap and both cars' controls | Turning off lights and accessories in the dead car is good practice: shown as a tip, never penalised |
+| S01 | Take off metal jewellery (ring, watch), then put on gloves and eye protection | Jewellery is off and PPE is worn | Required before any clamp is picked up (M09 otherwise). Jewellery comes off first: sources list it first, none states an order (PD-027). The gear is in the dead car's trunk |
+| S02 | Secure both cars: close but **not touching**, ignitions off, parking brakes on, transmission in **Park** (automatic) or **Neutral** (manual) | The trainee has checked both cars' controls (the Learn VO says the cars must not touch, PD-047) | Turning off lights and accessories in the dead car is good practice: shown as a tip, never penalised. v1: both cars' controls start in the right position; v1.1 starts them wrong (PD-028) |
 | S03 | Inspect the jumper cables: no fraying, cuts or corroded clamps | The cables have been inspected | |
 | S04 | Open both hoods; find the batteries / jump points; **consult the owner's manual** | The manual (a booklet in the glovebox) has been opened at least once | Fault F04 hides the jump points under a cover |
-| S05 | Inspect the dead battery: no cracks, leaks, swelling, ice or **rotten-egg smell**; both batteries labelled **12 V** | The battery and both voltage labels have been inspected | If damaged/frozen (F02), the correct action is **Refuse**, which ends the scenario as a success for LO1 |
+| S05 | Inspect the dead battery: no cracks, leaks, swelling, ice or **rotten-egg smell** (smell cue: v1.1, PD-030); both batteries labelled **12 V** | The battery and both voltage labels have been inspected | If damaged/frozen (F02), the correct action is **Refuse**, which ends the scenario as a success for LO1 |
 
 ### Phase B: Connect (LO2)
 | ID | Step | Done when |
@@ -35,16 +35,16 @@ Phases: safety check → connect → start → disconnect. Aftercare (LO5) is co
 | S06 | Red clamp → **dead battery +** | A red clamp is on the dead battery's + terminal |
 | S07 | Other red clamp → **donor battery +** | The other red clamp is on the donor battery's + terminal |
 | S08 | Black clamp → **donor battery −** | A black clamp is on the donor battery's − terminal |
-| S09 | Last black clamp → **unpainted metal on the dead car, away from the battery** (engine block / frame / designated ground point) | The last black clamp is on unpainted metal on the dead car |
+| S09 | Last black clamp → **unpainted metal on the dead car, away from the battery** (engine block / frame / designated ground point) | The last black clamp is on unpainted metal on the dead car. The sim has one valid ground point, a clearly visible bare bracket; painted metal, the fuel line and moving parts can still be clamped (PD-034) |
 
 Rules that apply throughout: free clamps must never touch each other or any metal (M02); cables are kept clear of the fan and belts (M13).
 
 ### Phase C: Start (LO3)
 | ID | Step | Done when | Notes |
 |---|---|---|---|
-| S10 | **Ask the partner** to start the donor engine; let it run **3–5 minutes** | The partner has been asked; the donor has run for at least 2 minutes of sim time | Time in the sim is compressed (e.g. a visible timer and the partner saying "it's been a few minutes"). F03 (weak donor) needs another 5 minutes |
-| S11 | Start the dead car: crank for **no more than 5 s**; if it doesn't start, **wait at least 2 minutes** before trying again; **stop after 3 failed attempts** | The engine starts, or the trainee stops after 3 attempts and troubleshoots | F01 (corrosion) prevents cranking until the terminal is cleaned. Cranking too long or too soon is M12 |
-| S12 | Let both cars run, still connected, for a few minutes | Both engines have run connected for the set time (compressed) | |
+| S10 | **Ask the partner** to start the donor engine; let it run **3–5 minutes** | The partner has been asked; the donor has run for at least 2 minutes of sim time | Sim time passes only when the trainee asks the partner "Let's wait for 3 minutes" (PD-017). F03 (weak donor) needs another wait |
+| S11 | Start the dead car: crank for **no more than 5 s**; if it doesn't start, **wait at least 2 minutes** before trying again; **stop after 3 failed attempts** | The engine starts, or the trainee stops after 3 attempts and troubleshoots | v1: the dead car starts on the second try in every mode; v1.1 randomises the tries in Practice and Check (PD-038). F01 (corrosion) prevents cranking until the terminal is cleaned. Cranking too long or too soon is M12; a fourth try is M15 |
+| S12 | Let both cars run, still connected, for a few minutes | Both engines have run connected through one wait | Removing clamps earlier is not a mistake: the debrief shows S12 as not done (PD-040). AAA: 3–5 min, to let the electrical system stabilise |
 
 ### Phase D: Disconnect (LO4), reverse order
 | ID | Step |
@@ -61,7 +61,7 @@ Clamps never touch while they're being removed. The revived car's engine keeps r
 Each mistake has **exactly one** visible in-sim consequence, **one** short "why" card (the real-world explanation), the objective it affects and **exactly one** severity. If a mistake would need two consequences or two severities, it is split into separate mistakes.
 
 **Severity** drives scoring and Check-mode behaviour:
-- **Critical:** real risk of injury or serious damage. In Check mode the step fails. In Learn/Practice, play pauses on the why-card, then the trainee recovers.
+- **Critical:** real risk of injury or serious damage. In Check mode the step fails (M07 ends the run). In Learn/Practice, play pauses on the why-card, then the trainee recovers.
 - **Major:** damage or a failed jump is likely.
 - **Minor:** poor practice with low immediate risk.
 
@@ -69,19 +69,22 @@ Each mistake has **exactly one** visible in-sim consequence, **one** short "why"
 |---|---|---|---|---|---|---|
 | M01 | **Reversed polarity** | A red clamp goes on a − terminal, or a black clamp on a + terminal | Spark plus a blown-fuse warning; the dashboard flickers | Reversed polarity can blow fuses and damage electronics such as the ECU, alternator and battery | LO2 | Critical |
 | M02 | **Clamps touching** | Two clamps of opposite polarity meet while any clamp is attached | A big spark and a hiss; the clamp glows; the partner shouts | This short-circuits the battery: large currents, heat, molten metal, possible burns or a battery explosion | LO2 / LO4 | Critical |
-| M03 | **Last clamp on the dead battery's −** | The last black clamp goes on the dead battery's − terminal | A small spark at the terminal; a hydrogen-hazard callout | Batteries give off hydrogen gas. The final connection sparks, so it must be made away from the battery | LO2 | Major |
+| M03 | **Last clamp on the dead battery's −** | The last black clamp goes on the dead battery's − terminal | A small spark at the terminal; a hydrogen-hazard callout in Learn and Practice only (PD-045) | Batteries give off hydrogen gas. The final connection sparks, so it must be made away from the battery | LO2 | Major |
 | M04 | **Ground on painted metal** | The last black clamp goes on a painted surface | No circuit: the dead car won't crank | Paint insulates, so the circuit isn't completed | LO2 | Major |
-| M05 | **Cars touching** | The cars' bodies are touching when the circuit is completed (set up by the scenario) | A stray spark at the contact point | Bodies touching create an unintended ground path and can arc | LO1 | Major |
 | M06 | **Starting before all clamps are attached** | The trainee tries to start the dead car before all four clamps are attached | Click, no crank; the partner comments | No circuit means no help. Finishing the connections while an engine runs raises the spark risk | LO3 | Minor |
-| M07 | **Jumping a damaged/frozen battery** | Any clamp is attached while F02 is active | Hiss; the battery case bulges; a stop prompt | A cracked or frozen battery can leak acid or explode when current is forced through it | LO1 | Critical |
+| M07 | **Jumping a damaged/frozen battery** | Any clamp is attached while F02 is active | Hiss; the battery case bulges; a stop prompt. In Check mode the run ends (PD-048) | A cracked or frozen battery can leak acid or explode when current is forced through it | LO1 | Critical |
 | M08 | **Wrong disconnect order** | Clamps are removed in any order other than S13 → S16 | Spark at the terminal if a red clamp is removed while a black one is still on | Removing the ground first keeps the last disconnection away from the battery and avoids shorts | LO4 | Major |
 | M09 | **Not prepared: no PPE, or jewellery still on** | A clamp is picked up without gloves and eye protection on, or with jewellery still on | The partner reminds; a brief flash at the edge of the view | Battery acid and sparks are a real eye and skin hazard, and metal jewellery can short a terminal and burn | LO1 | Minor |
 | M10 | **Ground on a fuel line** | The last black clamp goes on a fuel line | A fire-hazard warning; the partner stops the trainee | A spark near fuel is a fire risk | LO2 | Critical |
 | M11 | **Ground on a moving part** | The last black clamp goes on a moving part (fan, belt, pulley) | The clamp is ripped off when the engine starts | Moving parts can catch and throw the cable | LO2 | Critical |
-| M12 | **Cranking too long or too soon** | A crank lasts longer than 5 s, or a new attempt starts less than 2 minutes after the last | A starter-overheating warning | Long cranking overheats the starter; waiting lets the donor put charge back into the dead battery | LO3 | Minor |
+| M12 | **Cranking too long or too soon** | A crank lasts longer than 5 s; a new attempt starts without a wait since the last; or the dead car is cranked before the donor is started or before a wait has passed since starting it (PD-036) | A starter-overheating warning | Long cranking overheats the starter; waiting lets the donor put charge back into the dead battery | LO3 | Minor |
 | M13 | **Cable near the fan or belts** | A cable lies in the path of the fan or belts while an engine is running | The cable snags and is tugged; the partner shouts | Fans and belts can catch a cable, damage it and pull clamps loose | LO2 | Major |
+| M14 | **Wrong connect order** | A clamp is attached out of the S06 → S09 order (e.g. a black clamp first) | The partner comments; the debrief shows the trainee's order next to the ideal one | Reds first and the last black away from the battery keeps the final spark away from the battery and avoids shorts | LO2 | Minor |
+| M15 | **Too many tries** | A fourth crank after three failed tries, with no fix in between | A starter-overheating warning | After three failed tries something else is wrong (connections, battery); more cranking overheats the starter and drains both batteries | LO3 | Minor |
 
-**PPE in other why-cards:** when a spark or acid event (M01, M02, M03, M05, M07, M08) happens while M09 is active, its why-card also points out the missing PPE.
+M14 and M15 were added on 2026-12-14 (PD-033, PD-039). M05 Cars touching was removed on 2026-12-15 (PD-046); its id is not reused.
+
+**PPE in other why-cards:** when a spark or acid event (M01, M02, M03, M07, M08) happens while M09 is active, its why-card also points out the missing PPE.
 
 ## 4. Instructor fault injection
 
@@ -93,6 +96,13 @@ _Fault injection ships in v1.1 ([BRD §2](brd.md#2-general-overview-)). It is sp
 | F02 | **Cracked or frozen battery** | Visible crack / ice / swelling on inspection | **Refuse** to jump; suggest a tow or replacement. Proceeding is M07 | LO1 |
 | F03 | **Weak donor** | The donor battery is low | If the dead car cranks slowly, let the donor run **another 5 minutes** before the next attempt | LO3 |
 | F04 | **Remote jump points under a cover** | The dead car's battery is not reachable; jump posts are under a cover | Trainee checks the **manual**, finds and opens the cover, uses the posts | LO1 / LO2 |
+
+### Parked for v1.1 (PD-028, PD-030)
+Ideas to specify as faults or variants in v1.1; none of them is in v1:
+- Car controls start in the wrong position: always in Learn, at random in Practice and Check. A manual-gearbox car (Neutral instead of Park).
+- A damaged cable (e.g. frayed insulation), found in S03.
+- An owner's manual with useful information the trainee can't easily get otherwise (e.g. a different ground point).
+- The rotten-egg smell as an S05 inspect cue, shown as a text cue.
 
 ### Choosing faults
 - **Manual:** the instructor enables faults before the session or, for F01 and F03, during it.
@@ -118,6 +128,8 @@ The same 5 questions are asked before the session (pre-quiz) and after it (post-
   - Every question offers a **"Skip (I don't know)"** option. A skipped question counts as **incorrect**.
   - The trainee can skip the whole pre-quiz. Before they confirm, they are told: _"Skipping counts as 0 — as if every answer were wrong."_ It is then scored as 0 / 5.
 - **Post-quiz: required.** It ends every session and has no skip option.
+- **Format:** single choice. Each question shows 4 answers and the trainee picks the one correct answer; Q2 lists 4 connection orders (PD-025).
+- **When:** the pre-quiz is offered on every run, since the app does not identify users. *Play again* skips it: the first pre-quiz is the baseline (PD-043).
 
 | ID | Question | Answer | LO |
 |---|---|---|---|
@@ -131,7 +143,7 @@ The same 5 questions are asked before the session (pre-quiz) and after it (post-
 
 > **Jump-starting a car: the short version**
 > _Always follow your car's owner's manual first. Hybrid or EV? Check the manual._
-> 1. **Check:** gloves + eye protection, jewellery off · cars not touching, engines off, parking brakes on, in Park/Neutral · cables not frayed · battery not cracked, leaking, swollen, frozen or smelling of rotten eggs · both 12 V · don't lean over the battery, no smoking
+> 1. **Check:** jewellery off, then gloves + eye protection · cars not touching, engines off, parking brakes on, in Park/Neutral · cables not frayed · battery not cracked, leaking, swollen, frozen or smelling of rotten eggs · both 12 V · don't lean over the battery, no smoking
 > 2. **Connect:** 🔴 dead **+** → 🔴 donor **+** → ⚫ donor **−** → ⚫ **unpainted metal** on the dead car, away from the battery. Keep cables clear of the fan and belts
 > 3. **Start:** donor first, let it run 3–5 min → crank the dead car for max 5 s → wait 2 min between tries, stop after 3
 > 4. **Disconnect in reverse**, engine running: ⚫ metal → ⚫ donor − → 🔴 donor + → 🔴 dead +. **Never let the clamps touch.**
@@ -174,7 +186,7 @@ _This log is closed. From 2026-12-11, new content decisions go to the [product d
 | D5 | M09 severity | Minor; later spark/acid why-cards mention missing PPE | AAA: eye protection "not optional"; Interstate, VSP: PPE; RAC, Midtronics: silent |
 | D6 | New mistakes | Added M12 (cranking too long / too soon, Minor) and M13 (cable near fan/belts, Major) | Both supported by AAA, RAC, VSP |
 | D7 | M04 severity | Major (a failed jump matches the definition) | All sources: ground must be unpainted |
-| D8 | M05 consequence | A stray spark at the contact point | Design choice |
+| D8 | M05 consequence | Removed: M05 Cars touching was dropped (PD-046) | Design choice |
 | D9 | Quiz | Pre-quiz optional: each question has "Skip (I don't know)" = incorrect; skipping the whole pre-quiz scores 0 / 5, and the trainee is told so first. Post-quiz required, no skip | Design choice: LO5 is measured only by the post-quiz; a skipped pre-quiz still gives a baseline for learning gain |
 | D10 | Quiz size | 5 questions, one per LO. "Why does the last clamp go away from the battery?" was dropped; M03's why-card and the real-world card teach it | Design choice |
 | D11 | Random faults: count | 0 or 1 per session; "no fault" can be drawn | Design choice |

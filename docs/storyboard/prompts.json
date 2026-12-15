@@ -3,12 +3,485 @@
     "model": "gemini-nano-banana-3",
     "aspect_ratio": "16:9",
     "image_size": "1K",
-    "style_prefix": "Storyboard frame for a training simulation about jump-starting a car. Clean, slightly stylised 3D game look (not photoreal), soft evening light, readable shapes. No text, no logos, no brand names, no people's faces in close-up. All cars, tools and buildings are generic and unbranded: no real-world car model, badge or grille design should be recognisable. Unless the frame says otherwise, the camera is a first-person view from a standing adult's eye height (about 1.7 m), looking slightly down, with a natural field of view (about 60 degrees horizontal) and no hands or body visible."
+    "style_prefix": "Storyboard frame for a training simulation about jump-starting a car (PD-050 art style). Art style: chunky low-poly 3D game art, like a low-budget indie survival game. Everything, cars included, is built from few, large, visible flat-shaded polygons with hard edges and crisp facets: car bodies are boxy and faceted (flat panels, angular wheel arches, wheels with about 8 sides, flat-colour windows, headlights as simple flat shapes); nothing is smooth, glossy or rounded. slightly blocky, simplified people with simple faces and no fine detail; very little texture (mostly one flat colour per face, a little grit at most). Colours are realistic and natural, not candy or toy colours: grey asphalt with faded white bay lines, real car-paint grey and blue, warm street-lamp light against a dusky blue evening sky. Soft, readable lighting and clear silhouettes. Not photoreal, no cartoon outlines.\n\nScene (the same in every frame): an evening suburban parking lot. The car that won't start is a small, generic, boxy grey five-door hatchback parked in a marked bay. The neighbour's donor car is a blue four-door sedan standing in the aisle. The two cars are nose to nose at a right angle (seen from above they form an L), their front corners about half a metre apart, never touching. The neighbour is an adult in a dark green jacket and jeans. The trainee's gear is yellow work gloves, clear safety glasses and a red and a black jumper cable with metal clamps. Each battery is a black 12 V box with a red-capped + terminal and a black-capped − terminal.\n\nRules: no logos, badges, brand names or number-plate text; no real-world car model may be recognisable. The only text allowed is the short UI wording the frame quotes, on clean floating light-blue panels or simple icons. Never add captions, labels, instructions, tooltips, HUD text or menu items that the frame does not quote word for word. Unless the frame says otherwise, the camera is a first-person view from a standing adult's eye height (about 1.7 m), looking slightly down, with a natural field of view (about 60 degrees horizontal) and no hands or body visible. Hands, when the frame shows them, are the viewer's own, seen in first person."
   },
   "images": [
     {
       "id": "TEST01",
       "prompt": "Evening, a quiet suburban parking lot under street lamps, dusky blue sky. Two cars are parked nose to nose with their front bumpers about half a metre apart, not touching, both hoods closed: on the left a small grey hatchback (the car that won't start), on the right a blue sedan (the neighbour's donor car). The viewer stands about three metres from the gap between the two cars, to one side, so both front ends and the gap between them are clearly visible. On the ground near the viewer's feet: a coiled pair of red and black jumper cables, a pair of work gloves and safety glasses."
+    },
+    {
+      "id": "STYLE01-base",
+      "prompt": "Style and scene key image, used as the reference for every other frame. Camera for this image only: high above the lot, looking steeply down (about 70 degrees below the horizon), like a drone shot, so the layout reads like a map. Both cars with hoods and trunk closed. Layout, exactly: the grey hatchback is parked in a marked bay with its nose pointing DOWN the image (toward the bottom edge). The blue sedan stands in the aisle below and to the right of it, lying sideways across the image, its nose pointing LEFT, toward the hatchback's nose. The two noses meet at a right angle with a clear half-metre gap, never touching: together the cars form a sharp L shape. The neighbour stands next to the gap between the two noses. Street lamps, a low hedge and the edge of a few suburban roofs around the lot; the rest of the lot empty. The cars have plain grilles with no badge."
+    },
+    {
+      "id": "STYLE01",
+      "refs": [
+        "docs/storyboard/img/STYLE01-base.jpg"
+      ],
+      "prompt": "Edit the attached image and keep everything else exactly the same: the same camera, art style, lighting, grey hatchback, neighbour (same spot), hedges, lamps and houses. Two changes only: (1) move the blue sedan straight backward along its own length (toward the upper right of the image) by about half a metre to a metre, so its nose no longer sits in front of the grey hatchback: the space directly in front of the hatchback's bumper is empty, and the sedan's nose ends just beside the hatchback's front-right corner, still at a right angle to it, still not touching. (2) Remove the text label in the top-left corner; the image has no text at all."
+    },
+    {
+      "id": "T-T01",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Dusk parking lot, the grey hatchback and the blue sedan parked nose to nose at a right angle, hoods closed; the neighbour standing nearby; a light-blue panel floating at chest height asking Play the tutorial? with two buttons."
+    },
+    {
+      "id": "T-T02",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Standing at the start spot facing the two cars parked nose to nose; flat white rings on the asphalt at the work spots; in VR a teleport arc lands on the ring in front of the grey hatchback.\n\nThis frame has no text, labels or captions anywhere."
+    },
+    {
+      "id": "T-T03",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Standing at the start spot, turned away from the cars toward the empty parking lot; a white arrow at the left edge of the view pointing back toward the grey hatchback's open trunk."
+    },
+    {
+      "id": "T-T04",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Standing at the grey hatchback's open trunk, looking at the coiled red and black jumper cables inside; a small circle beside the coil, two-thirds filled."
+    },
+    {
+      "id": "T-T05",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Standing at the grey hatchback's open trunk, a hand lifting the coiled cables out; the neighbour a few metres away, pointing at the asphalt next to them.\n\nThis frame has no text, labels or captions anywhere."
+    },
+    {
+      "id": "T-T06",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The neighbour standing near the two cars, turned toward the viewer, the cable coil on the asphalt at their feet; a small floating light-blue menu next to them with exactly one large button reading Let's wait for 3 minutes, and no other text."
+    },
+    {
+      "id": "T-T07",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The two cars quiet in the dusk, the neighbour beside the viewer; a round timer icon floating above the grey hatchback's hood, almost full, as the view starts to fade to black."
+    },
+    {
+      "id": "T-T08",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The neighbour next to the two cars giving a thumbs-up; no menu on screen."
+    },
+    {
+      "id": "T-P01",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Dusk parking lot, the two cars nose to nose ahead with hoods closed; a light-blue panel floating at chest height reading JumpStart with Start and Play tutorial buttons and a one-line disclaimer."
+    },
+    {
+      "id": "T-P02",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The same floating panel, now with two large buttons: Solo and With a partner, each with a small icon."
+    },
+    {
+      "id": "T-P03",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The floating panel showing a large four-digit room code, 4821, and the line Ask your partner to enter this code; the neighbour's avatar just appearing by the blue sedan."
+    },
+    {
+      "id": "T-P04",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Three large cards side by side on the floating panel: Learn (green), Practice (blue), Check (orange), each with a one-line description."
+    },
+    {
+      "id": "T-P05",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The floating panel with a question, You open the hood and the dead battery's case is cracked. What do you do?, four answer buttons, each showing two short grey placeholder lines instead of words, and a smaller Skip (I don't know) button; 1/5 at the top. Both cars have their hoods closed."
+    },
+    {
+      "id": "T-P06",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The neighbour walking toward the viewer from the blue sedan, which is parked nose to nose with the grey hatchback, waving; the grey hatchback's headlights glowing dimly."
+    },
+    {
+      "id": "T-A01",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Looking down at the bare left hand: a metal ring on a finger and a wristwatch on the wrist; beyond it the two cars nose to nose in the dusk, hoods and trunk closed."
+    },
+    {
+      "id": "T-A02",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Behind the grey hatchback, its trunk lid swinging up: inside, a pair of work gloves, clear safety glasses and coiled red and black jumper cables."
+    },
+    {
+      "id": "T-A03",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Looking into the grey hatchback's open trunk: a pair of work gloves on top of the coiled cables, clear safety glasses beside them; a bare hand reaching in."
+    },
+    {
+      "id": "T-A04",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Looking into the grey hatchback's open trunk: clear safety glasses next to the coiled red and black cables; gloved hands at the bottom of the view."
+    },
+    {
+      "id": "T-A05",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Looking into the grey hatchback through its open driver door: key in the ignition at OFF, parking brake lever up, automatic gear lever at P, a headlight switch turned on."
+    },
+    {
+      "id": "T-A06",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Close-up of the grey hatchback's headlight switch next to the steering wheel, set to on; the dim glow of the headlights on the asphalt in front.\n\nThis frame has no text, labels or captions anywhere."
+    },
+    {
+      "id": "T-A07",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Looking through the blue sedan's open driver window: key at OFF, parking brake lever up, gear lever at P; the neighbour's arm resting on the roof."
+    },
+    {
+      "id": "T-A08",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: At the grey hatchback's open trunk, the coiled red and black jumper cables held at chest height in gloved hands: four clean clamps, intact insulation."
+    },
+    {
+      "id": "T-A09",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: At the front of the grey hatchback, gloved hands under the hood's front edge, the hood starting to rise; the blue sedan's front corner close by on the right."
+    },
+    {
+      "id": "T-A10",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: At the front of the blue sedan, its hood rising; the grey hatchback's hood already open on the left, at a right angle."
+    },
+    {
+      "id": "T-A11",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Inside the grey hatchback from the open passenger door: the glovebox open, and a booklet held open at a page with a battery diagram and 12 V."
+    },
+    {
+      "id": "T-A12",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Close-up over the grey hatchback's open engine bay: a black battery with a red-capped + terminal and a black-capped − terminal, a clean case, a label reading 12V."
+    },
+    {
+      "id": "T-A13",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Close-up into the blue sedan's engine bay: its battery with a 12V label, terminals with red and black caps."
+    },
+    {
+      "id": "T-B01",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Standing between the two open hoods at the cars' noses, looking down: the red and black leads laid out on the asphalt by hand, four clamps lying apart, none touching."
+    },
+    {
+      "id": "T-B02",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Looking down into the grey hatchback's engine bay, a gloved hand holding a red clamp with open jaws just above the battery's + terminal (red cap, plus sign)."
+    },
+    {
+      "id": "T-B03",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Looking into the blue sedan's engine bay, a red clamp in hand above the battery's + terminal; the red lead runs across the gap to the grey hatchback's battery."
+    },
+    {
+      "id": "T-B04",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The blue sedan's engine bay with a red clamp on the + terminal; a gloved hand bringing a black clamp to the − terminal (black cap, minus sign)."
+    },
+    {
+      "id": "T-B05",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The grey hatchback's engine bay: the unpainted metal bracket on the engine block, about a metre from the battery, a gloved hand bringing the last black clamp to it."
+    },
+    {
+      "id": "T-B06",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The grey hatchback's engine bay with all four clamps on; the red and black leads draped over the front edge, clear of the radiator fan and the drive belt."
+    },
+    {
+      "id": "T-C01",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The neighbour by the blue sedan's front corner, turned toward the viewer; a floating menu next to them with the button Start your engine."
+    },
+    {
+      "id": "T-C02",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Both hoods up, cables connected, the blue sedan idling with light exhaust vapour; the neighbour by its front, a small floating menu next to them showing Let's wait for 3 minutes."
+    },
+    {
+      "id": "T-C03",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Leaning in at the grey hatchback's open driver door: steering wheel, the key in the ignition at OFF, the raised hood through the windscreen.\n\nThis frame has no text, labels or captions anywhere."
+    },
+    {
+      "id": "T-C04",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Close-up, leaning in at the grey hatchback's open driver door: a gloved hand turning the key in the ignition; dashboard lights lit."
+    },
+    {
+      "id": "T-C05",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Leaning in at the grey hatchback's open driver door, the dashboard dim; through the windscreen a round timer icon floating above the raised hood, almost full."
+    },
+    {
+      "id": "T-C06",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Standing at the grey hatchback's open hood, looking at the clamps; the black clamp sits on a painted part of the inner fender.\n\nThis frame has no text, labels or captions anywhere."
+    },
+    {
+      "id": "T-C07",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Leaning in at the grey hatchback's open driver door, engine running, dashboard lit; through the windscreen the raised hood with a round timer icon above it."
+    },
+    {
+      "id": "T-D01",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The running grey hatchback's engine bay: the black clamp on the bare bracket, the drive belt spinning nearby; a gloved hand reaching for the clamp."
+    },
+    {
+      "id": "T-D02",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The running blue sedan's engine bay: black clamp on the − terminal, red clamp on the +; a gloved hand on the black clamp."
+    },
+    {
+      "id": "T-D03",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The blue sedan's engine bay with only the red clamp left on the + terminal; a gloved hand on it."
+    },
+    {
+      "id": "T-D04",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The running grey hatchback's engine bay with the last red clamp on the battery's + terminal; a gloved hand on it."
+    },
+    {
+      "id": "T-D05",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Both hoods up, the grey hatchback running, the cables lying on the asphalt, the neighbour giving a thumbs-up."
+    },
+    {
+      "id": "T-E01",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The floating panel in front of the two cars, question 5/5, The car started and the cables are off. What should you do now?, with four answer buttons and no skip button."
+    },
+    {
+      "id": "T-E02",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: A larger floating panel with five score bars, one per learning objective, a list of two mistakes with short why lines, and a pre vs post quiz score 2/5 → 5/5."
+    },
+    {
+      "id": "T-E03",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The floating panel showing a one-page checklist with five numbered sections, red and black clamp icons with + and − symbols, and a QR code in the corner."
+    },
+    {
+      "id": "T-X01",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Close-up of the grey hatchback's battery: a red clamp on the minus terminal, a bright spark; through the windscreen the dashboard flickers."
+    },
+    {
+      "id": "T-X02",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Between the two car noses: a red clamp and a black clamp touching in mid-air, a big shower of sparks, the metal jaws glowing orange."
+    },
+    {
+      "id": "T-X03",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Close-up of the grey hatchback's battery with a red clamp on + and a black clamp just placed on −; a small spark at the minus terminal and a faint shimmer above the battery."
+    },
+    {
+      "id": "T-X04",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The grey hatchback's engine bay: the black clamp on the painted grey inner fender instead of the bare bracket; no spark."
+    },
+    {
+      "id": "T-X06",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Leaning in at the grey hatchback's open driver door, the key turned; the dashboard dark; through the windscreen only two clamps are on."
+    },
+    {
+      "id": "T-X07",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Close-up of a cracked grey battery case with a red clamp on its plus terminal; a hiss of vapour and the case bulging at the side."
+    },
+    {
+      "id": "T-X08",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The running grey hatchback's engine bay: a gloved hand pulling the red clamp off the + terminal while the black clamp is still on the bracket; a spark at the terminal."
+    },
+    {
+      "id": "T-X09",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Bare hands picking up a red clamp from the asphalt, a ring and a wristwatch visible; a thin orange flash at the edges of the view."
+    },
+    {
+      "id": "T-X10",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The grey hatchback's engine bay: a black clamp about to close on a thin metal fuel line running along the engine; the neighbour's hand reaching in from the side."
+    },
+    {
+      "id": "T-X11",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Leaning in at the grey hatchback's open driver door as the engine catches: under the raised hood, a black clamp flying up off the belt pulley, the cable whipping."
+    },
+    {
+      "id": "T-X12",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Leaning in at the grey hatchback's open driver door, the key held turned; a small orange temperature icon lit on the dashboard."
+    },
+    {
+      "id": "T-X13",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The running grey hatchback's engine bay: a loop of the black lead caught near the spinning belt, being tugged in jerks."
+    },
+    {
+      "id": "T-X14",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The two open engine bays nose to nose: a black clamp on the blue sedan's minus terminal while both red clamps still lie on the asphalt; the neighbour raising a hand."
+    },
+    {
+      "id": "T-X15",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Leaning in at the grey hatchback's open driver door, the key turned for a fourth time; a small orange temperature icon lit on the dashboard.\n\nThis frame has no text, labels or captions anywhere."
+    },
+    {
+      "id": "T-F01",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Close-up of the grey hatchback's battery: white-green crust around the + terminal under the red clamp; a wire brush in a gloved hand."
+    },
+    {
+      "id": "T-F02",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Close-up of the grey hatchback's battery: a crack down the side of the case, frost on top, a faint haze."
+    },
+    {
+      "id": "T-F03",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: Leaning in at the grey hatchback's open driver door, key turned, the dashboard lights dim and flickering; the raised hood through the windscreen."
+    },
+    {
+      "id": "T-F04",
+      "refs": [
+        "docs/storyboard/img/STYLE01.jpg"
+      ],
+      "prompt": "The attached image is the style and scene reference: match its art style, colours, lighting, the two cars and the neighbour exactly, but use this frame's own camera and moment.\n\nThis frame: The grey hatchback's engine bay with no battery visible; a black plastic cover marked with a plus sign near the fender, half open, showing a red jump post."
     }
   ]
 }

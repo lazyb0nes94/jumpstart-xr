@@ -67,9 +67,14 @@
             <mxGeometry x="618" y="468" width="298" height="40" as="geometry" />
           </mxCell>
         </object>
-        <object id="t18" label="&lt;b&gt;PARTNER:&lt;/b&gt; {{partner}}" fit="1">
+        <object id="t18" label="&lt;b&gt;🤝 PARTNER&lt;/b&gt;&lt;br&gt;{{partner}}" fit="1">
           <mxCell style="fontFamily=Helvetica;rounded=1;arcSize=2;whiteSpace=wrap;html=1;align=left;fontColor=#1F2937;fontSize=11;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;verticalAlign=top;fillColor=#F5F3FF;strokeColor=#7C3AED;" vertex="1" parent="1">
-            <mxGeometry x="8" y="516" width="908" height="24" as="geometry" />
+            <mxGeometry x="8" y="516" width="450" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="analytics" label="&lt;b&gt;📊 ANALYTICS&lt;/b&gt;&lt;br&gt;{{analytics}}" fit="1">
+          <mxCell style="fontFamily=Helvetica;rounded=1;arcSize=2;whiteSpace=wrap;html=1;align=left;fontColor=#1F2937;fontSize=11;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;verticalAlign=top;fillColor=#ECFEFF;strokeColor=#0891B2;" vertex="1" parent="1">
+            <mxGeometry x="466" y="516" width="450" height="24" as="geometry" />
           </mxCell>
         </object>
         <object id="prev" label="← Previous: {{prev}}" fit="1">
@@ -103,6 +108,16 @@
         <object id="guide" label="&lt;b&gt;HOW TO READ&lt;/b&gt;&lt;br&gt;{{reading_guide}}" fit="1">
           <mxCell style="fontFamily=Helvetica;rounded=1;arcSize=2;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;spacingRight=12;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontSize=12;fontColor=#1F2937;fontSize=11;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
             <mxGeometry x="0" y="92" width="320" height="60" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="analytics" label="&lt;b&gt;📊 ANALYTICS · EVERY STEP&lt;/b&gt;&lt;br&gt;{{analytics_common}}" fit="1">
+          <mxCell style="fontFamily=Helvetica;rounded=1;arcSize=2;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;spacingRight=12;fontSize=12;fontColor=#1F2937;fontSize=11;spacingLeft=10;spacingRight=10;fillColor=#ECFEFF;strokeColor=#0891B2;" vertex="1" parent="1">
+            <mxGeometry x="0" y="164" width="320" height="60" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="rules" label="&lt;b&gt;📐 BOARD RULES&lt;/b&gt; (apply to every frame)&lt;br&gt;{{board_rules}}" fit="1">
+          <mxCell style="fontFamily=Helvetica;rounded=1;arcSize=2;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;spacingRight=12;fontSize=12;fontColor=#1F2937;fontSize=11;spacingLeft=10;spacingRight=10;fillColor=#FFF7ED;strokeColor=#EA580C;" vertex="1" parent="1">
+            <mxGeometry x="0" y="236" width="320" height="60" as="geometry" />
           </mxCell>
         </object>
         <object id="grid" label="Frames start here&lt;br&gt;(top-left of the first row)" slot="grid" col_gap="40" row_gap="60">

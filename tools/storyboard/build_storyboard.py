@@ -64,6 +64,7 @@ SB = REPO / "docs" / "storyboard"
 TEMPLATE = SB / "frame-template.drawio"
 BEATS = SB / "beats.toml"
 OUT = SB / "storyboard.drawio"
+ASSET_LIST = REPO / "docs" / "asset-list.md"
 
 SYMBOL_PX_PER_M = 36.0        # scale the symbols page is drawn at
 FPV_MAX_WIDTH = 800           # embedded image width (keeps storyboard.drawio small)
@@ -373,7 +374,17 @@ def fill_all(cells: list[ET.Element], values: dict, used: set[str], where: str) 
 
 
 # ----------------------------------------------------------------------------- id check
-ID = re.compile(r"(?<![\w-])(LO\d+|S\d{2}|M\d{2}|F\d{2}|Q\d+|D\d+|T-[A-Z]\d{2})(?![\w-])")
+ID = re.compile(r"(?<![\w-])(LO\d+|S\d{2}|M\d{2}|F\d{2}|Q\d+|D\d+|T-[A-Z]\d{2}"
+                r"|AST(?:3D|ANIM|VFX|SFX|VO|UI|MUS)-\d{3})(?![\w-])")
+ASSET_ROW = re.compile(r"^\|\s*(AST[A-Z0-9]+-\d{3})\s*\|\s*([^|]+?)\s*\|", re.M)
+
+
+def load_assets(path: Path) -> dict[str, str]:
+    """Asset id -> name, from the tables in docs/asset-list.md."""
+    return dict(ASSET_ROW.findall(path.read_text(encoding="utf-8"))) if path.exists() else {}
+
+
+ASSETS: dict[str, str] = {}
 
 
 def bare_ids(text: str) -> list[str]:
@@ -383,14 +394,31 @@ def bare_ids(text: str) -> list[str]:
             if not re.match(r" +[^\W\d_]", plain[m.end():])]
 
 
+def asset_problems(text: str) -> list[str]:
+    """Asset ids that are not in the asset list, or not followed by the list's name."""
+    plain = html.unescape(re.sub(r"<[^>]+>", "", text))
+    out = []
+    for m in ID.finditer(plain):
+        aid = m.group(1)
+        if not aid.startswith("AST"):
+            continue
+        if aid not in ASSETS:
+            out.append(f"{aid} is not in {ASSET_LIST.relative_to(REPO)}")
+        elif not plain[m.end():].lstrip(" ").startswith(ASSETS[aid]):
+            out.append(f"{aid} should be followed by its name '{ASSETS[aid]}'")
+    return out
+
+
 def check_ids(values: dict, where: str) -> None:
     for key, value in values.items():
-        if key == "id":
+        if key == "id" or key in STRUCTURAL_KEYS:
             continue
         for text in value if isinstance(value, list) else [value]:
             if isinstance(text, str):
                 for i in bare_ids(text):
                     print(f"  warning: {where} '{key}': {i} has no name after it", file=sys.stderr)
+                for problem in asset_problems(text):
+                    print(f"  warning: {where} '{key}': {problem}", file=sys.stderr)
 
 
 # ----------------------------------------------------------------------------- images
@@ -807,9 +835,10 @@ def main() -> None:
         raise BuildError(f"duplicate beat ids in {beats_path.name}")
     storyboard = meta.get("storyboard", "Storyboard")
     board_values = {**meta, "frame_count": len(beats)}
+    ASSETS.update(load_assets(ASSET_LIST))
     check_ids(meta, "[meta]")
     for b in beats:
-        check_ids({k: v for k, v in b.items() if k not in meta}, f"beat {b['id']}")
+        check_ids({k: v for k, v in b.items() if k not in meta or v != meta[k]}, f"beat {b['id']}")
 
     pages = load_template(TEMPLATE)
     symbols = load_symbols(pages["symbols"])

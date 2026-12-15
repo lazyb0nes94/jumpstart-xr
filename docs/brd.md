@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Draft v0.1, filled in interview-style |
 | **Owner** | Stas |
-| **Last updated** | 2026-12-04 |
+| **Last updated** | 2026-12-14 |
 | **Related** | [Content spec](content-spec.md) · [UX flows](ux-flows.md) · [ADRs](adr/) |
 
 > **How to read this.** One page per section, tables over prose. Each section starts with the question it answers.
@@ -53,12 +53,15 @@ _What is it, who is it for, and where does it run?_
 **In scope (v1):**
 - Both platforms.
 - Solo play with a scripted partner.
-- Basic multiplayer out of the box: VR or browser trainee + browser partner in one room. That means joining a room by short code, choosing a role, shared procedure state, the trainee asking the partner to start the donor engine, and the partner seeing the trainee's progress live.
+- A skippable tutorial, offered at every launch and from a *Play tutorial* button ([PD-011](product-decision-log.md)).
+- Basic multiplayer out of the box: VR or browser trainee + browser partner in one room. That means joining a room by short code, choosing a role, shared procedure state, the trainee asking the partner to start the donor engine, voice chat between trainee and partner ([PD-015](product-decision-log.md)), and the partner seeing the trainee's progress live.
 - The full procedure (safety check → connect → start → disconnect; aftercare is taught by the quiz and the real-world card), with the mistakes and consequences in the [content spec](content-spec.md).
 - Debrief and real-world card.
-- Anonymous session analytics, with a basic stats dashboard for trainers, looked up by room code.
+- Anonymous session analytics, with a basic stats dashboard for trainers, looked up by room code. Analytics exist only inside a session; solo sessions get a 4-digit code too ([PD-044](product-decision-log.md)).
 
 **Out of scope (v1):** fault injection and the full instructor console (v1.1) · LLM voice instructor · other scenarios (tyre change, AED…) · EV/hybrid specifics beyond "check the owner's manual" · rewind · hand tracking · languages other than English · user accounts.
+
+**Parked for v1.1:** controls that start in the wrong position, a manual-gearbox car, a damaged cable, a manual with information found nowhere else, the rotten-egg smell cue ([content spec §4](content-spec.md#parked-for-v11-pd-028-pd-030), PD-028, PD-030).
 
 ---
 
@@ -141,7 +144,7 @@ Likelihood / impact: **H** / **M** / **L**.
 ## Open questions
 _Parked during the interview; each one is answered or moved into a section._
 
-- **§2 → §5:** dashboard lookup by room code. Solo sessions have no room, so how does a trainer see them? Short codes get reused over time, so how do we keep one trainer's sessions apart from a later room with the same code?
+- **§2 → §5:** dashboard lookup by room code. Solo sessions now get a 4-digit session code too (PD-044). Short codes get reused over time, so how do we keep one trainer's sessions apart from a later room with the same code?
 
 ## Changelog
 | Date | Change |
@@ -152,3 +155,4 @@ _Parked during the interview; each one is answered or moved into a section._
 | 2026-12-04 | §2 General overview drafted: pitch, 2 users, both platforms + basic multiplayer in v1 |
 | 2026-12-04 | §1 learning target set to ≥ +1. §2: basic multiplayer defined, fault injection → v1.1, Trainer (dashboard) added as a user |
 | 2026-12-04 | Sections reordered: storyboard → features → architecture. Dashboard access by room code. Hosting on Azure. Tentative tech stack recorded |
+| 2026-12-14 | §2: tutorial, voice chat, session codes for solo, parked v1.1 list (PD-011, PD-015, PD-030, PD-044) |
